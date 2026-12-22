@@ -627,3 +627,235 @@ body {
   .hotel-table th, .pass-table th, .bike-table th,
   .hotel-table td, .pass-table td, .bike-table td { padding: 0.5rem 0.5rem; }
 }
+
+/* ══════════ v0.7 additions ══════════ */
+
+/* 全域雨備控制列 */
+.days-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin: 0 0 1.1rem;
+  flex-wrap: wrap;
+}
+.rain-toggle-global {
+  background: #fff;
+  border: 1.5px solid rgba(46,95,138,0.4);
+  color: var(--fuji-navy);
+  font-family: 'Noto Sans TC', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 700;
+  padding: 0.45rem 1rem;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+.rain-toggle-global:hover { background: var(--fuji-ice); }
+.rain-toggle-global.on {
+  background: var(--fuji-navy);
+  border-color: var(--fuji-navy);
+  color: #fff;
+}
+.rain-hint { font-size: 0.78rem; color: #5b7a99; }
+
+/* Modal（折價券圖／訂票圖） */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(10, 25, 40, 0.74);
+  display: none;
+  z-index: 1000;
+  padding: 1rem;
+  overflow: auto;
+}
+.modal-overlay.open { display: block; }
+.modal-box {
+  background: #fff;
+  border-radius: 12px;
+  max-width: 900px;
+  margin: 1.5rem auto;
+  padding: 1rem 1rem 1.2rem;
+  position: relative;
+  box-shadow: 0 12px 40px rgba(10,25,40,0.4);
+}
+.modal-close {
+  position: absolute;
+  top: 0.6rem;
+  right: 0.6rem;
+  background: var(--fuji-navy);
+  color: #fff;
+  border: none;
+  border-radius: 999px;
+  padding: 0.35rem 0.85rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+  z-index: 2;
+}
+.modal-title { margin: 0 1rem 0.75rem 0; color: var(--fuji-deep); font-size: 1rem; }
+.modal-img {
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--fuji-ice);
+  border-radius: 8px;
+  display: block;
+}
+.modal-link { margin: 0.7rem 0 0; font-size: 0.85rem; }
+.modal-link a { color: var(--fuji-mid); font-weight: 700; }
+
+/* 飯店訂單展開 */
+.hotel-detail-btn {
+  background: var(--fuji-ice);
+  border: 1px solid rgba(46,95,138,0.35);
+  color: var(--fuji-navy);
+  border-radius: 999px;
+  padding: 0.22rem 0.7rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.hotel-detail-btn:hover { background: var(--fuji-sky); color: #fff; }
+.hotel-detail-row td { background: #f2f7fb; border-bottom: 1px solid var(--fuji-ice); }
+.hotel-detail-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 0.45rem 1rem;
+  font-size: 0.84rem;
+  padding: 0.55rem 0.2rem;
+  color: #2c4a68;
+}
+.hotel-detail-grid strong { color: var(--fuji-deep); }
+.hotel-hint { font-size: 0.76rem; color: #5b7a99; margin-top: 0.5rem; }
+
+/* Day 9 腳踏車摺疊區 */
+.bike-collapse {
+  margin: 0.8rem 0;
+  border: 1px solid var(--fuji-ice);
+  border-radius: 10px;
+  background: var(--snow);
+  overflow: hidden;
+}
+.bike-collapse summary {
+  cursor: pointer;
+  padding: 0.65rem 0.95rem;
+  font-weight: 700;
+  color: var(--fuji-deep);
+  font-size: 0.9rem;
+  background: #eef6fb;
+}
+.bike-collapse[open] summary { border-bottom: 1px solid var(--fuji-ice); }
+.bike-inner { padding: 0.8rem 0.95rem 1rem; overflow-x: auto; }
+.bike-inner .bike-routes { margin-top: 0.8rem; font-size: 0.85rem; color: #2c4a68; }
+.bike-inner .bike-routes h4 { margin: 0.6rem 0 0.3rem; color: var(--fuji-deep); }
+.bike-inner .bike-routes p { margin: 0.25rem 0; }
+
+/* 行前筆記區 */
+.notes-section { background: #f2f7fb; padding: 2.6rem 0 2.2rem; }
+.notes-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+  gap: 1rem;
+}
+.note-card {
+  background: #fff;
+  border: 1px solid var(--fuji-ice);
+  border-radius: 10px;
+  padding: 1rem 1.05rem;
+}
+.note-card h4 { margin: 0 0 0.65rem; color: var(--fuji-deep); font-size: 0.95rem; }
+.note-kv {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.6rem;
+  font-size: 0.85rem;
+  padding: 0.22rem 0;
+  color: #2c4a68;
+}
+.note-kv strong { color: var(--fuji-deep); }
+.note-status-row {
+  display: flex;
+  gap: 0.5rem;
+  align-items: baseline;
+  font-size: 0.85rem;
+  padding: 0.22rem 0;
+  color: #2c4a68;
+}
+.note-traveler { font-size: 0.86rem; padding: 0.28rem 0; color: #2c4a68; }
+.note-sub { display: block; font-size: 0.76rem; color: #5b7a99; }
+.note-img-btns { display: flex; gap: 0.5rem; margin-top: 0.7rem; flex-wrap: wrap; }
+.note-img-btn {
+  background: var(--fuji-ice);
+  border: 1px solid rgba(46,95,138,0.35);
+  color: var(--fuji-navy);
+  border-radius: 999px;
+  padding: 0.3rem 0.8rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.note-img-btn:hover { background: var(--fuji-sky); color: #fff; }
+.pack-group {
+  border: 1px solid var(--fuji-ice);
+  border-radius: 8px;
+  margin: 0.4rem 0;
+  background: #fff;
+}
+.pack-group summary {
+  cursor: pointer;
+  padding: 0.45rem 0.7rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--fuji-navy);
+}
+.pack-items {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 0.7rem;
+  padding: 0.2rem 0.75rem 0.6rem;
+  font-size: 0.8rem;
+  color: #2c4a68;
+}
+.note-source { font-size: 0.76rem; color: #5b7a99; margin-top: 1rem; }
+.note-source a { color: var(--fuji-mid); }
+
+/* 折價券區 */
+.coupons-section { padding: 2.4rem 0; }
+.coupon-list { display: flex; flex-wrap: wrap; gap: 0.55rem; }
+.coupon-chip {
+  display: flex;
+  flex-direction: column;
+  gap: 0.12rem;
+  border: 1px solid var(--fuji-sky);
+  background: #eef6fb;
+  border-radius: 12px;
+  padding: 0.45rem 0.9rem;
+  cursor: pointer;
+  text-align: left;
+  transition: all 0.15s ease;
+}
+.coupon-chip:hover { background: var(--fuji-ice); transform: translateY(-1px); }
+.coupon-name { font-weight: 700; color: var(--fuji-deep); font-size: 0.84rem; }
+.coupon-disc { font-size: 0.74rem; color: var(--fuji-mid); }
+.coupon-source { font-size: 0.76rem; color: #5b7a99; margin-top: 0.8rem; }
+.coupon-source a { color: var(--fuji-mid); }
+
+/* 手機版：nav 單列橫向捲動、縮小 */
+@media (max-width: 620px) {
+  .day-nav {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    justify-content: flex-start;
+    gap: 0.3rem;
+    padding: 0.45rem 0.6rem;
+  }
+  .day-nav::-webkit-scrollbar { display: none; }
+  .nav-btn { flex: 0 0 auto; padding: 0.28rem 0.55rem; font-size: 0.72rem; gap: 0.25rem; }
+  .nav-btn .nav-day { font-size: 0.66rem; }
+  .nav-btn .nav-date { display: none; }
+  .days-controls { gap: 0.5rem; }
+  .rain-hint { font-size: 0.72rem; }
+  .modal-box { margin: 0.6rem auto; padding: 0.7rem; }
+  .hotel-detail-grid { grid-template-columns: 1fr; }
+  .notes-grid { grid-template-columns: 1fr; }
+}
