@@ -1,0 +1,629 @@
+/* 東京・富士 12 日 - 風格 C：富士藍白 */
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700;900&family=Noto+Serif+TC:wght@400;600;900&display=swap');
+
+:root {
+  --fuji-deep: #16324f;
+  --fuji-navy: #1e3a5f;
+  --fuji-mid: #2e5f8a;
+  --fuji-sky: #7fb3d5;
+  --fuji-ice: #d8e8f0;
+  --snow: #f7fafc;
+  --white: #ffffff;
+  --ink: #1a2733;
+  --muted: #5a7184;
+  --line: #dce7ef;
+  --accent-red: #c0392b;
+  --accent-gold: #b8860b;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--snow);
+  font-family: 'Noto Sans TC', sans-serif;
+  color: var(--ink);
+  overflow-x: hidden;
+}
+
+/* ── Hero ── */
+.hero {
+  position: relative;
+  height: 92vh;
+  min-height: 560px;
+  background: linear-gradient(165deg, #0d2438 0%, #16324f 35%, #2e5f8a 70%, #7fb3d5 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 90% 55% at 50% 62%, rgba(255,255,255,0.07) 0%, transparent 70%);
+}
+
+/* Fuji silhouette */
+.fuji-silhouette {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 220px;
+  pointer-events: none;
+}
+
+.hero-inner {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  padding: 0 1.5rem;
+}
+
+.hero-sub {
+  font-family: 'Noto Serif TC', serif;
+  font-weight: 600;
+  font-size: 1.05rem;
+  color: rgba(255,255,255,0.85);
+  letter-spacing: 0.45em;
+  text-transform: uppercase;
+  margin-bottom: 1.1rem;
+}
+
+.hero-title {
+  font-family: 'Noto Serif TC', serif;
+  font-weight: 900;
+  font-size: clamp(3rem, 9vw, 6rem);
+  color: #fff;
+  line-height: 1.05;
+  letter-spacing: 0.02em;
+}
+
+.hero-title span {
+  display: block;
+  font-size: 0.34em;
+  font-weight: 600;
+  letter-spacing: 0.3em;
+  color: var(--fuji-ice);
+  margin-top: 0.6rem;
+}
+
+.hero-date {
+  font-family: 'Noto Serif TC', serif;
+  font-size: 1.35rem;
+  font-weight: 600;
+  color: #ffd97a;
+  letter-spacing: 0.18em;
+  margin-top: 1.8rem;
+}
+
+.hero-tags {
+  display: flex;
+  gap: 0.7rem;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-top: 1.8rem;
+}
+
+.tag {
+  background: rgba(255,255,255,0.12);
+  border: 1px solid rgba(255,255,255,0.28);
+  color: #fff;
+  padding: 0.38rem 1.1rem;
+  border-radius: 999px;
+  font-size: 0.83rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  backdrop-filter: blur(8px);
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(22px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.hero-inner > * { animation: fadeUp 0.9s ease both; }
+.hero-sub { animation-delay: 0.05s; }
+.hero-title { animation-delay: 0.15s; }
+.hero-date { animation-delay: 0.3s; }
+.hero-tags { animation-delay: 0.42s; }
+
+/* ── Sticky Nav ── */
+.day-nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(247, 250, 252, 0.94);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(46,95,138,0.16);
+  padding: 0.7rem 1rem;
+  display: flex;
+  justify-content: center;
+  gap: 0.45rem;
+  flex-wrap: wrap;
+  box-shadow: 0 2px 14px rgba(22,50,79,0.08);
+}
+
+.nav-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  background: #fff;
+  border: 1.5px solid rgba(46,95,138,0.28);
+  color: var(--fuji-navy);
+  font-family: 'Noto Sans TC', sans-serif;
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 0.38rem 0.85rem;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 0.18s ease;
+  white-space: nowrap;
+}
+
+.nav-btn:hover {
+  background: var(--fuji-mid);
+  border-color: var(--fuji-mid);
+  color: #fff;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(46,95,138,0.3);
+}
+
+.nav-btn .nav-day { font-size: 0.68rem; opacity: 0.72; font-weight: 600; }
+.nav-btn .nav-date { font-family: 'Noto Serif TC', serif; font-size: 0.82rem; font-weight: 700; }
+.nav-btn.nav-extra { background: var(--fuji-navy); border-color: var(--fuji-navy); color: #fff; }
+.nav-btn.nav-extra:hover { background: #0d2438; }
+
+/* ── Layout ── */
+.container {
+  max-width: 920px;
+  margin: 0 auto;
+  padding: 0 1.25rem;
+}
+
+.section-title {
+  font-family: 'Noto Serif TC', serif;
+  font-size: 0.82rem;
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 0.4rem;
+}
+
+.section-heading {
+  font-size: 1.9rem;
+  font-weight: 900;
+  color: var(--fuji-deep);
+  margin-bottom: 2rem;
+}
+
+/* ── Hotels summary ── */
+.hotel-section { padding: 3.5rem 0 1rem; }
+
+.hotel-table, .pass-table, .bike-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #fff;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 3px 18px rgba(22,50,79,0.07);
+  font-size: 0.88rem;
+}
+
+.hotel-table th, .pass-table th, .bike-table th {
+  background: var(--fuji-navy);
+  color: #fff;
+  padding: 0.7rem 0.8rem;
+  text-align: left;
+  font-weight: 700;
+  font-size: 0.82rem;
+}
+
+.hotel-table td, .pass-table td, .bike-table td {
+  padding: 0.65rem 0.8rem;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+}
+
+.hotel-table tr:last-child td, .pass-table tr:last-child td, .bike-table tr:last-child td { border-bottom: none; }
+.hotel-tbd { background: #fff8e6; }
+.bike-rec { background: #eaf6ff; }
+.rec-tag {
+  background: var(--fuji-mid);
+  color: #fff;
+  font-size: 0.68rem;
+  padding: 0.1rem 0.5rem;
+  border-radius: 999px;
+  margin-left: 0.3rem;
+}
+
+/* ── Day cards ── */
+.days-section { padding: 4rem 0; }
+
+.day-card {
+  display: grid;
+  grid-template-columns: 84px 1fr;
+  margin-bottom: 2.2rem;
+  background: #fff;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 4px 22px rgba(22,50,79,0.08);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.day-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 36px rgba(22,50,79,0.13);
+}
+
+.day-number {
+  background: linear-gradient(180deg, var(--fuji-navy), var(--fuji-mid));
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 1.4rem 0.6rem;
+  gap: 0.15rem;
+}
+
+.day-number .day-label {
+  font-family: 'Noto Serif TC', serif;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  opacity: 0.9;
+}
+
+.day-number .day-num { font-size: 2.1rem; font-weight: 900; line-height: 1; }
+.day-number .day-date { font-size: 0.74rem; opacity: 0.95; font-weight: 600; }
+.day-number .day-week { font-size: 0.72rem; opacity: 0.85; font-weight: 600; }
+
+.day-content { padding: 1.7rem 1.9rem; }
+
+.day-content h3 {
+  font-size: 1.18rem;
+  font-weight: 900;
+  margin-bottom: 0.9rem;
+  color: var(--fuji-navy);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.day-content h3::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--fuji-ice);
+}
+
+.day-meta {
+  display: flex;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.9rem;
+  font-size: 0.8rem;
+}
+
+.day-meta .area {
+  background: var(--fuji-ice);
+  color: var(--fuji-navy);
+  padding: 0.2rem 0.7rem;
+  border-radius: 999px;
+  font-weight: 600;
+}
+
+.day-meta .hotel-tag {
+  background: #e8f5e9;
+  color: #1b5e20;
+  padding: 0.2rem 0.7rem;
+  border-radius: 999px;
+  font-weight: 600;
+}
+
+/* Flight / hotel-move / metro-pass boxes */
+.flight-box {
+  background: linear-gradient(135deg, var(--fuji-deep) 0%, var(--fuji-mid) 100%);
+  color: #fff;
+  border-radius: 10px;
+  padding: 0.85rem 1.3rem;
+  margin-bottom: 0.9rem;
+  font-size: 0.85rem;
+}
+
+.flight-row { display: flex; gap: 0.8rem; align-items: baseline; }
+.flight-code { font-weight: 800; letter-spacing: 0.06em; color: #ffd97a; }
+.flight-route { opacity: 0.9; }
+
+.hotel-move {
+  background: #fff3e0;
+  border-left: 4px solid var(--accent-gold);
+  border-radius: 8px;
+  padding: 0.7rem 1rem;
+  margin-bottom: 0.9rem;
+  font-size: 0.84rem;
+  color: #7a5b00;
+}
+
+.metro-pass {
+  background: #e3f2fd;
+  border-left: 4px solid var(--fuji-mid);
+  border-radius: 8px;
+  padding: 0.7rem 1rem;
+  margin-bottom: 0.9rem;
+  font-size: 0.84rem;
+  color: var(--fuji-navy);
+}
+
+.vis-hint {
+  background: #ede7f6;
+  border-left: 4px solid #7e57c2;
+  border-radius: 8px;
+  padding: 0.7rem 1rem;
+  margin-bottom: 0.9rem;
+  font-size: 0.82rem;
+  color: #4527a0;
+}
+
+/* Toggle buttons */
+.rain-toggle, .swap-toggle {
+  display: inline-block;
+  border: 1.5px solid var(--fuji-mid);
+  background: #fff;
+  color: var(--fuji-navy);
+  font-family: 'Noto Sans TC', sans-serif;
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 0.4rem 1rem;
+  border-radius: 999px;
+  cursor: pointer;
+  margin: 0 0.5rem 0.9rem 0;
+  transition: all 0.18s ease;
+}
+
+.rain-toggle:hover, .swap-toggle:hover { background: var(--fuji-ice); }
+
+.rain-toggle.on, .swap-toggle.on {
+  background: var(--fuji-mid);
+  border-color: var(--fuji-mid);
+  color: #fff;
+}
+
+/* Timeline */
+.timeline { display: flex; flex-direction: column; gap: 0.55rem; }
+
+.tl-item {
+  display: grid;
+  grid-template-columns: 58px 1fr;
+  gap: 0.8rem;
+  align-items: start;
+  font-size: 0.9rem;
+}
+
+.tl-time {
+  color: var(--fuji-mid);
+  font-family: 'Noto Serif TC', serif;
+  font-size: 0.88rem;
+  font-weight: 700;
+  padding-top: 0.08rem;
+}
+
+.tl-place { line-height: 1.55; color: var(--ink); font-weight: 600; }
+
+.tl-place .note {
+  font-size: 0.76rem;
+  color: var(--muted);
+  font-weight: 400;
+  display: block;
+  margin-top: 0.08rem;
+}
+
+.tl-place .map-link {
+  color: var(--fuji-mid);
+  text-decoration: none;
+  font-size: 0.74rem;
+  font-weight: 600;
+  margin-left: 0.4rem;
+}
+
+.tl-place .map-link:hover { text-decoration: underline; }
+
+.tl-item.rain-active {
+  background: #e3f2fd;
+  border-radius: 8px;
+  padding: 0.4rem 0.5rem;
+  margin: 0 -0.5rem;
+}
+
+.rain-swap { color: #1565c0; font-weight: 700; }
+
+/* Badges */
+.badge {
+  display: inline-block;
+  font-size: 0.68rem;
+  font-weight: 700;
+  padding: 0.08rem 0.5rem;
+  border-radius: 999px;
+  margin-left: 0.35rem;
+  vertical-align: middle;
+}
+
+.badge-flight { background: #e0f2f1; color: #00695c; }
+.badge-transport { background: #eceff1; color: #455a64; }
+.badge-hotel { background: #dcfce7; color: #166534; }
+.badge-meal { background: #fef3c7; color: #92400e; }
+.badge-ticket { background: #fee2e2; color: #991b1b; }
+.badge-shop { background: #ede9fe; color: #5b21b6; }
+.badge-sight { background: #e0f2fe; color: #075985; }
+.badge-bike { background: #fff7ed; color: #9a3412; }
+.badge-bus { background: #f0fdf4; color: #166534; }
+
+.stay {
+  font-size: 0.72rem;
+  color: var(--muted);
+  font-weight: 500;
+  margin-left: 0.4rem;
+}
+
+.moved-tag {
+  background: #fce4ec;
+  color: #ad1457;
+  font-size: 0.66rem;
+  font-weight: 700;
+  padding: 0.08rem 0.45rem;
+  border-radius: 999px;
+  margin-left: 0.35rem;
+}
+
+.ticket-tag {
+  background: #fff3e0;
+  color: #e65100;
+  font-size: 0.66rem;
+  font-weight: 700;
+  padding: 0.08rem 0.45rem;
+  border-radius: 999px;
+  margin-left: 0.35rem;
+}
+
+/* Visibility reorder controls */
+.vis-ctrl { display: inline-flex; gap: 0.25rem; margin-left: 0.5rem; }
+
+.vis-btn {
+  width: 24px;
+  height: 24px;
+  border: 1.5px solid #7e57c2;
+  background: #fff;
+  color: #7e57c2;
+  border-radius: 6px;
+  font-size: 0.8rem;
+  font-weight: 800;
+  cursor: pointer;
+  line-height: 1;
+  transition: all 0.15s ease;
+}
+
+.vis-btn:hover { background: #7e57c2; color: #fff; }
+
+/* Day notes */
+.day-notes {
+  margin-top: 1rem;
+  background: var(--fuji-ice);
+  border-radius: 8px;
+  padding: 0.8rem 1.1rem;
+  font-size: 0.8rem;
+  color: var(--fuji-navy);
+  line-height: 1.7;
+}
+
+/* ── Pass / Bike / Info sections ── */
+.pass-section, .bike-section, .info-section { padding: 3.5rem 0; }
+
+.pass-section { background: var(--fuji-deep); }
+.pass-section .section-title { color: rgba(255,255,255,0.5); }
+.pass-section .section-heading { color: #fff; }
+
+.pass-buy { background: #e8f5e9; }
+.pass-skip { background: #fbe9e7; }
+.pass-save { font-weight: 800; color: var(--fuji-navy); }
+.pass-note { font-size: 0.74rem; color: var(--muted); margin-top: 0.15rem; }
+
+.pass-summary {
+  margin-top: 1.2rem;
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.15);
+  border-radius: 10px;
+  padding: 1rem 1.3rem;
+  color: #fff;
+  font-size: 0.88rem;
+  line-height: 1.7;
+}
+
+.bike-routes {
+  margin-top: 1.4rem;
+  background: #fff;
+  border-radius: 12px;
+  padding: 1.3rem 1.5rem;
+  box-shadow: 0 3px 18px rgba(22,50,79,0.07);
+  font-size: 0.88rem;
+  line-height: 1.8;
+}
+
+.bike-routes h4 { color: var(--fuji-navy); margin: 0.8rem 0 0.4rem; font-size: 1rem; }
+.bike-routes h4:first-child { margin-top: 0; }
+.bike-routes .warn { color: var(--accent-red); font-weight: 600; }
+
+.info-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.2rem;
+  margin-bottom: 1.2rem;
+}
+
+.info-card {
+  background: #fff;
+  border-radius: 12px;
+  padding: 1.3rem 1.5rem;
+  box-shadow: 0 3px 18px rgba(22,50,79,0.07);
+}
+
+.info-card h4 { color: var(--fuji-navy); margin-bottom: 0.8rem; font-size: 1rem; }
+
+.em-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.45rem 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 0.88rem;
+}
+
+.em-row:last-child { border-bottom: none; }
+.em-row strong { color: var(--accent-red); }
+
+.coupons-card .coupon-list { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+
+.coupon {
+  background: var(--fuji-ice);
+  color: var(--fuji-navy);
+  padding: 0.3rem 0.8rem;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+/* ── Footer ── */
+.footer {
+  background: #0d2438;
+  color: rgba(255,255,255,0.45);
+  text-align: center;
+  padding: 2.4rem;
+  font-size: 0.78rem;
+  letter-spacing: 0.1em;
+}
+
+.divider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--fuji-ice), transparent);
+  margin: 2.5rem 0;
+}
+
+/* ── Responsive ── */
+@media (max-width: 620px) {
+  .day-nav { gap: 0.3rem; padding: 0.55rem 0.7rem; }
+  .nav-btn { font-size: 0.7rem; padding: 0.32rem 0.6rem; }
+  .nav-btn .nav-date { font-size: 0.74rem; }
+
+  .day-card { grid-template-columns: 64px 1fr; }
+  .day-content { padding: 1.2rem 1.1rem; }
+  .day-number .day-num { font-size: 1.6rem; }
+  .tl-item { grid-template-columns: 50px 1fr; }
+  .hotel-table, .pass-table, .bike-table { font-size: 0.78rem; }
+  .hotel-table th, .pass-table th, .bike-table th,
+  .hotel-table td, .pass-table td, .bike-table td { padding: 0.5rem 0.5rem; }
+}

@@ -1,0 +1,28 @@
+# 東京・富士 12 日 - Netlify 部署設定
+# 純靜態網站，無 build 步驟
+
+[build]
+  publish = "."
+
+# 快取設定：HTML 不快取（行程常改），css/js 短快取
+[[headers]]
+  for = "/*.html"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+
+[[headers]]
+  for = "/css/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"
+
+[[headers]]
+  for = "/js/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"
+
+# 行動裝置視圖＋PWA 友好
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"

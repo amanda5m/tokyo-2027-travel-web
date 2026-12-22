@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>東京・富士 12 日自助遊 | 2027.02.14–02.25</title>
+<meta name="description" content="東京市區＋富士河口湖 12 日自助旅行行程表">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- Hero -->
+<section class="hero">
+  <svg class="fuji-silhouette" viewBox="0 0 1440 220" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M0,220 L0,200 Q200,190 380,150 Q560,110 660,60 Q700,40 720,38 Q740,40 780,60 Q880,110 1060,150 Q1240,190 1440,200 L1440,220 Z" fill="#f7fafc" opacity="0.10"/>
+    <path d="M620,80 Q680,50 720,38 Q760,50 820,80 Q780,95 720,95 Q660,95 620,80 Z" fill="#ffffff" opacity="0.16"/>
+  </svg>
+  <div class="hero-inner">
+    <p class="hero-sub">2027 · TOKYO &amp; MT. FUJI</p>
+    <h1 class="hero-title" id="hero-title"></h1>
+    <p class="hero-date" id="hero-dates"></p>
+    <div class="hero-tags" id="hero-tags"></div>
+  </div>
+</section>
+
+<!-- Sticky Nav -->
+<nav class="day-nav" id="day-nav"></nav>
+
+<!-- Hotels -->
+<section class="hotel-section">
+  <div class="container">
+    <p class="section-title">Accommodation</p>
+    <h2 class="section-heading">住宿總覽（5 段）</h2>
+    <div id="hotel-table"></div>
+  </div>
+</section>
+
+<!-- Days -->
+<section class="days-section">
+  <div class="container">
+    <p class="section-title">Day by Day</p>
+    <h2 class="section-heading">每日行程</h2>
+    <div id="days-container"></div>
+  </div>
+</section>
+
+<!-- Passes -->
+<section class="pass-section" id="sec-pass">
+  <div class="container">
+    <p class="section-title">Transit Passes</p>
+    <h2 class="section-heading">交通票券分析</h2>
+    <div id="pass-table"></div>
+  </div>
+</section>
+
+<!-- Bike -->
+<section class="bike-section" id="sec-bike">
+  <div class="container">
+    <p class="section-title">Cycling</p>
+    <h2 class="section-heading">河口湖腳踏車</h2>
+    <div id="bike-table"></div>
+  </div>
+</section>
+
+<!-- Info -->
+<section class="info-section" id="sec-info">
+  <div class="container">
+    <p class="section-title">Practical Info</p>
+    <h2 class="section-heading">實用資訊</h2>
+    <div id="info-content"></div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+  <p>東京・富士 12 日自助遊 · 2027.02.14 — 02.25</p>
+  <p style="margin-top:0.5rem; opacity:0.55;">富士看得見，一切都值得 🗻</p>
+</footer>
+
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
