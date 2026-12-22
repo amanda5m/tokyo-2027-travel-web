@@ -61,8 +61,10 @@ const TRIP_DATA = {
       area: "小港 → 成田 → 日暮里 → 大塚", hotel: "APA 飯店-山手大塚站塔",
       flight: "IT280 小港 08:00 → 成田 T2 12:10（建議 06:00 前到小港）",
       items: [
-        { time: "06:00", name: "高雄國際航空站", type: "flight", stay: "2 小時", note: "虎航 IT280 報到（PNR UDKPXK）", map: "高雄國際航空站" },
-        { time: "12:10", name: "成田機場 空港第二ビル駅", type: "transport", stay: "1 小時", note: "京成 Skyliner 或 N'EX 進市區", map: "成田空港 空港第二ビル駅" },
+        { time: "06:00", name: "高雄國際航空站", type: "flight", stay: "2 小時", note: "虎航 IT280 報到（PNR UDKPXK）", map: "高雄國際航空站",
+          noteDraft: "託運額度：陳姿依 去程 15kg／回程 35kg；王景穗 無託運行李（僅手提）。PNR UDKPXK 已開票" },
+        { time: "12:10", name: "成田機場 空港第二ビル駅", type: "transport", stay: "1 小時", note: "京成 Skyliner 或 N'EX 進市區", map: "成田空港 空港第二ビル駅",
+          noteDraft: "Skyliner 尚未訂票（Notion 待辦）；備選：N'EX 或京成本線＋普通車（較便宜但較慢）" },
         { time: "14:02", name: "日暮里站", type: "transport", stay: "15 分鐘", note: "轉車", map: "日暮里駅" },
         { time: "14:32", name: "大塚站", type: "transport", stay: "5 分鐘", note: "", map: "大塚駅" },
         { time: "14:42", name: "APA 飯店-山手大塚站塔", type: "hotel", stay: "30 分鐘", note: "Check-in／寄行李", map: "APA Hotel Yamanote Otsuka Eki Tower" },
@@ -82,6 +84,7 @@ const TRIP_DATA = {
         { time: "08:00", name: "APA 飯店出發", type: "transport", stay: "", note: "JR 中央線 大塚→川越 approx 46 分", map: "APA Hotel Yamanote Otsuka Eki Tower" },
         { time: "08:46", name: "川越車站", type: "transport", stay: "10 分鐘", note: "", map: "川越駅" },
         { time: "09:10", name: "川越冰川神社", type: "sight", stay: "1.5 小時", note: "因緣神社・緣結樹", map: "川越冰川神社",
+          noteDraft: "以因緣（緣結）聞名；境內「緣結樹」與緣結鈴是人氣拍照點；早上人較少",
           rainAlt: { name: "川越一番街（屋簷下）", note: "雨天改走有屋簷的一番街商店，跳過露天神社" } },
         { time: "10:53", name: "菓子屋橫丁", type: "shop", stay: "1 小時", note: "江戶 Street 老街", map: "菓子屋横丁",
           rainAlt: { name: "菓子屋橫丁（帶傘）", note: "部分店舖有屋簷；雨大改室内採購" } },
@@ -160,6 +163,7 @@ const TRIP_DATA = {
     {
       id: "day7", date: "02/20", weekday: "六", title: "明治神宮（澀谷）",
       area: "千代田區 → 新宿區 → 澀谷區", hotel: "Okubohoteruhawai", swapGroup: "ab",
+      hotelNote: "今天換飯店：Mystays 神田 → Okubo Hawaii（澀谷）",
       items: [
         { time: "08:00", name: "Hotel Mystays Kanda 出發", type: "transport", stay: "", note: "", map: "Hotel Mystays Kanda" },
         { time: "08:30", name: "Okubohoteruhawai", type: "hotel", stay: "1 小時", note: "Check-in／寄行李（澀谷）", map: "Okubohoteruhawai 澀谷" },
@@ -176,7 +180,8 @@ const TRIP_DATA = {
       area: "新宿區 → 三鷹市 → 武藏野市", hotel: "Okubohoteruhawai", swapGroup: "ab",
       items: [
         { time: "08:00", name: "Okubohoteruhawai 出發", type: "transport", stay: "", note: "JR 中央線 澀谷→三鷹", map: "Okubohoteruhawai 澀谷" },
-        { time: "09:32", name: "三鷹之森吉卜力美術館", type: "ticket", stay: "1 小時", note: "門票需抽選！期望 2/21 早＞2/21 下午＞2/20 下午（1/10 確認結果）", map: "三鷹之森吉卜力美術館", ticket: true },
+        { time: "09:32", name: "三鷹之森吉卜力美術館", type: "ticket", stay: "1 小時", note: "門票 1/10 10:00 Lawson Ticket 開賣！期望 2/21 早＞2/21 下午＞2/20 下午", map: "三鷹之森吉卜力美術館", ticket: true,
+          noteDraft: "2027/2 入場券 1/10 10:00 於 Lawson Ticket（l-tike.com/ghibli）開賣；記名式門票，每人用自己的 Lawson Ticket 帳號購買（不可代購、當日驗身分）；大人 ¥1,000＋系統費 ¥110/張；每日 7 個入場時段（10–16 點整點），指定時間起 1 小時內入場；2026/11 起票務系統改版，購買前依官網公告" },
         { time: "10:43", name: "井之頭池", type: "sight", stay: "1 小時", note: "黑天鵝＋湖泊", map: "井之頭公園",
           rainAlt: { name: "吉祥寺 Harmonica Yokocho", note: "有頂棚巷弄食堂街；湖邊散步改室內" } },
         { time: "11:54", name: "吉祥寺 Petit 村", type: "shop", stay: "1 小時", note: "", map: "吉祥寺 Petit 村" },
@@ -184,16 +189,18 @@ const TRIP_DATA = {
         { time: "14:05", name: "Coppice 吉祥寺", type: "shop", stay: "1 小時", note: "", map: "コピス吉祥寺" },
         { time: "15:31", name: "Okubohoteruhawai", type: "hotel", stay: "", note: "返回", map: "Okubohoteruhawai 澀谷" }
       ],
-      notes: ["與 Day 7 可對調（吉卜力門票 1/10 確認）", "吉卜力門票 ¥1,000 需先抽選"]
+      notes: ["與 Day 7 可對調（吉卜力門票 1/10 確認）", "吉卜力門票 ¥1,000：2027/2 入場分 1/10 10:00 Lawson Ticket 開賣（記名式、各自購買）"]
     },
     {
       id: "day9", date: "02/22", weekday: "一", title: "河口湖・富士五湖",
-      area: "澀谷 → 河口湖町 → 富士吉田市", hotel: "東橫 INN 富士河口湖大橋", bikeSection: true, bikeOpen: true,
+      area: "澀谷 → 河口湖町 → 富士吉田市", hotel: "東橫 INN 富士河口湖大橋", bikeSection: true,
+      hotelNote: "今天換飯店：Okubo Hawaii（澀谷）→ 東橫 INN 河口湖大橋",
       items: [
         { time: "06:00", name: "Okubohoteruhawai 出發", type: "transport", stay: "", note: "今天最早出發", map: "Okubohoteruhawai 澀谷" },
         { time: "06:06", name: "新宿站", type: "transport", stay: "", note: "富士急行線 特急 富士號", map: "新宿駅" },
         { time: "07:44", name: "河口湖站", type: "transport", stay: "10 分鐘", note: "特急 approx 1h40m", map: "河口湖駅" },
         { time: "08:06", name: "新倉山淺間公園", type: "sight", stay: "1 小時", note: "五重塔＋富士山 經典視角（能見度差時優先此項）", map: "新倉山淺間公園", vis: true,
+          noteDraft: "至五重塔展望區約 598 級石階；清晨人少光線好，最易拍「五重塔＋富士山」經典構圖；能見度差時優先此項、遊覽船／纜車往後排",
           rainAlt: { name: "河口湖 Muse Museum（室內）", note: "雨天／濃霧看不到富士；改站附近美術館" } },
         { time: "09:36", name: "河口湖站", type: "transport", stay: "10 分鐘", note: "", map: "河口湖駅" },
         { time: "09:58", name: "河口湖遊覽船 天晴", type: "ticket", stay: "1 小時", note: "湖上游船看富士", map: "河口湖遊覧船", vis: true,
@@ -202,7 +209,8 @@ const TRIP_DATA = {
           rainAlt: { name: "河口湖纜車（大風停開）", note: "強風／雷雨停開；小雨可搭" } },
         { time: "12:04", name: "河口湖天上山公園", type: "sight", stay: "1 小時", note: "缆車上方 展望公園", map: "河口湖天上山公園", vis: true,
           rainAlt: { name: "河口湖 Muse Museum（室內）", note: "展望公園雨天無視角；改美術館" } },
-        { time: "13:28", name: "ほうとう 不動 河口湖站前店", type: "meal", stay: "1 小時", note: "餺飥 午餐（地方名物）", map: "ほうとう不動 河口湖駅前店" },
+        { time: "13:28", name: "ほうとう 不動 河口湖站前店", type: "meal", stay: "1 小時", note: "餺飥 午餐（地方名物）", map: "ほうとう不動 河口湖駅前店",
+          noteDraft: "大家幾乎都點招牌「不動ほうとう」¥1,320（鐵鍋扁平麵＋白味噌湯，南瓜／高麗菜／里芋）； Popular 加點：黑糖炊りいなり寿司 ¥550（建議搭ほうとう一起吃）；只收現金、不可預約；用餐時段有排隊但輪轉快（約 5–20 分）；11:00–19:00 麵賣完即收；店內有售自家製七味／生麵當伴手禮" },
         { time: "14:35", name: "東橫 INN 富士河口湖大橋", type: "hotel", stay: "20 分鐘", note: "Check-in", map: "東橫INN 富士河口湖大橋" },
         { time: "15:06", name: "租腳踏車（Puu-san 河口湖駅前）", type: "bike", stay: "20 分鐘", note: "暫時先找的租車店；其他租車店比較見本頁「河口湖腳踏車資訊」", map: "レンタサイクルぷーさん 河口湖",
           rainAlt: { name: "Red Line 環湖巴士", note: "雨天改搭巴士（單程 ¥570）" } },
@@ -228,6 +236,7 @@ const TRIP_DATA = {
           rainAlt: { name: "北口本宮富士淺間神社（帶傘）", note: "參道有部分屋簷；雨大縮短" } },
         { time: "11:45", name: "淺間茶屋", type: "meal", stay: "45 分鐘", note: "簡餐／小吃", map: "淺間茶屋 富士吉田" },
         { time: "12:30", name: "富士急樂園", type: "ticket", stay: "5 小時", note: "富士急 2 日券 ¥2,500（含特急）", map: "富士急ハイランド", ticket: true,
+          noteDraft: "2 日券 ¥2,500 含富士急行線特急搭乘（新宿↔河口湖）；人氣：Dodonpa、Takabisha、Eejanaika；2 月屬淡季排隊較短，但部分設施可能歲修，出發前查官網運轉情報",
           rainAlt: { name: "富士急室內設施＋屋簷區", note: "小雨正常營運；強風／雷停雲霄飛車" } },
         { time: "17:34", name: "大池公園", type: "sight", stay: "1 小時", note: "", map: "大池公園 富士宮",
           rainAlt: { name: "大池公園（帶傘）", note: "公園散步；雨大跳過直接回飯店" } },
@@ -241,6 +250,7 @@ const TRIP_DATA = {
     {
       id: "day11", date: "02/24", weekday: "三", title: "上野半日・下町",
       area: "河口湖 → 東京 上野", hotel: "APA 飯店 上野御徒町 駅前",
+      hotelNote: "今天換飯店：東橫 INN 河口湖大橋 → APA 上野御徒町 駅前（預設，可改）",
       items: [
         { time: "07:30", name: "東橫 INN 檢查結帳", type: "hotel", stay: "", note: "", map: "東橫INN 富士河口湖大橋" },
         { time: "08:00", name: "河口湖站 → 東京", type: "transport", stay: "", note: "富士急行線 approx 2h（河口湖→大月→轉車）approx ¥3,000-3,340", map: "河口湖駅" },
@@ -263,7 +273,8 @@ const TRIP_DATA = {
       flight: "IT281 成田 T2 13:00 → 小港 16:40（建議 11:00 前到成田 T2）",
       items: [
         { time: "10:00", name: "飯店 檢查結帳", type: "hotel", stay: "", note: "", map: "上野" },
-        { time: "10:30", name: "京成 Skyliner 上野 → 成田 T2", type: "transport", stay: "41 分鐘", note: "¥2,570", map: "京成上野駅" },
+        { time: "10:30", name: "京成 Skyliner 上野 → 成田 T2", type: "transport", stay: "41 分鐘", note: "¥2,570", map: "京成上野駅",
+          noteDraft: "¥2,570／人；Notion 狀態：尚未訂票——建議提前線上購票（京成官網／KKday／Klook）；41 分到成田 T2" },
         { time: "11:15", name: "成田機場 T2", type: "flight", stay: "", note: "虎航 IT281 報到", map: "成田空港 第二ターミナル" },
         { time: "13:00", name: "IT281 起飛", type: "flight", stay: "", note: "", map: "" },
         { time: "16:40", name: "高雄國際航空站", type: "flight", stay: "", note: "賦歸", map: "高雄國際航空站" }

@@ -1,5 +1,5 @@
-// 東京・富士 12 日 - 渲染與互動（v0.8）
-// 功能：Day 渲染、Day7↔8 對調、per-day 雨備切換、景點備注欄（localStorage）、
+// 東京・富士 12 日 - 渲染與互動（v0.9）
+// 功能：Day 渲染、Day7↔8 對調（含標題）、per-day 雨備切換、景點備注欄（收合/編輯/儲存、noteDraft 草稿）、
 //       飯店訂單展開、折價券直連官網＋總圖、nav 折價券 TAB
 // 注意：bindEvents 只綁一次（container 事件委派），renderAll 不重綁，避免監聽器疊加
 (function () {
@@ -29,15 +29,24 @@
     try { localStorage.setItem(LS_KEY, JSON.stringify(state)); } catch (e) { /* ignore */ }
   }
 
-  // ---------- User notes (per attraction) ----------
-  function getUserNote(uid) {
-    try { return localStorage.getItem(LS_NOTE_PREFIX + uid) || ""; } catch (e) { return ""; }
+  // ---------- User notes (per attraction; noteDraft = 資料內建草稿) ----------
+  let noteUi = { expanded: null, editing: null };
+
+  function getSavedNote(uid) {
+    try {
+      const v = localStorage.getItem(LS_NOTE_PREFIX + uid);
+      return v === null ? null : v;
+    } catch (e) { return null; }
   }
   function saveUserNote(uid, text) {
-    try {
-      if (text.trim()) localStorage.setItem(LS_NOTE_PREFIX + uid, text);
-      else localStorage.removeItem(LS_NOTE_PREFIX + uid);
-    } catch (e) { /* ignore */ }
+    try { localStorage.setItem(LS_NOTE_PREFIX + uid, text); } catch (e) { /* ignore */ }
+  }
+  function focusNoteEditor(uid) {
+    const ta = document.querySelector('.note-edit[data-uid="' + uid + '"]');
+    if (ta) {
+      ta.focus();
+      try { const len = ta.value.length; ta.setSelectionRange(len, len); } catch (e) { /* ignore */ }
+    }
   }
 
   // ---------- Helpers ----------
@@ -75,8 +84,30 @@
     const ticket = item.ticket ? `<span class="ticket-tag">需門票</span>` : "";
     const note = item.note ? `<span class="note">${esc(item.note)}</span>` : "";
     const mapLink = item.map ? `<a class="map-link" href="${mapUrl(item.map)}" target="_blank" rel="noopener">📍 地圖</a>` : "";
-    const userNote = getUserNote(item.uid);
-    const userNoteHtml = userNote ? `<span class="user-note">📝 ${esc(userNote)}</span>` : "";
+
+    // 備注欄：有內容預設收合（pill）；編輯中顯示 textarea＋儲存/取消
+    const savedNote = getSavedNote(item.uid);
+    const noteText = savedNote !== null ? savedNote : (item.noteDraft || "");
+    let noteHtml = "";
+    if (noteUi.editing === item.uid) {
+      noteHtml = `
+          <textarea class="note-edit" data-uid="${esc(item.uid)}" rows="2" placeholder="輸入備注，編輯完點 💾 儲存">${esc(noteText)}</textarea>
+          <button class="note-save-btn" data-uid="${esc(item.uid)}" type="button">💾 儲存</button>
+          <button class="note-cancel-btn" data-uid="${esc(item.uid)}" type="button">✕ 取消</button>`;
+    } else if (noteText) {
+      const expanded = noteUi.expanded === item.uid;
+      noteHtml = `<button class="note-pill" data-uid="${esc(item.uid)}" type="button">📝 備注 ${expanded ? "▾" : "▸"}</button>`;
+      if (expanded) {
+        noteHtml += `
+          <span class="user-note-open">
+            <span class="user-note-text">${esc(noteText)}</span>
+            <button class="note-edit-btn" data-uid="${esc(item.uid)}" type="button">✏️ 編輯</button>
+            <button class="note-collapse-btn" data-uid="${esc(item.uid)}" type="button">▾ 收合</button>
+          </span>`;
+      }
+    } else {
+      noteHtml = `<button class="note-edit-btn" data-uid="${esc(item.uid)}" type="button">✏️ 備注</button>`;
+    }
 
     // per-day rain mode
     if (state.rainDays[dayId] && item.rainAlt) {
@@ -87,7 +118,7 @@
             <span class="rain-swap">☔ ${esc(item.name)}</span>
             <span class="note">雨備 → ${esc(item.rainAlt.name)}（${esc(item.rainAlt.note || "")}）</span>
             ${badge}
-            ${userNoteHtml}
+            ${noteHtml}
           </span>
         </div>`;
     }
@@ -99,9 +130,7 @@
           ${esc(item.name)} ${badge}${ticket}${stay}
           ${note}
           ${mapLink}
-          ${userNoteHtml}
-          <button class="note-edit-btn" data-uid="${esc(item.uid)}" type="button">✏️ 備注</button>
-          <textarea class="note-edit" data-uid="${esc(item.uid)}" rows="2" placeholder="輸入備注（自動保存在這支瀏覽器）" hidden>${esc(userNote)}</textarea>
+          ${noteHtml}
         </span>
       </div>`;
   }
@@ -207,9 +236,12 @@
       const i7 = days.findIndex(d => d.swapGroup === "ab" && d.date === "02/20");
       const i8 = days.findIndex(d => d.swapGroup === "ab" && d.date === "02/21");
       if (i7 !== -1 && i8 !== -1) {
-        const tmp = days[i7].items;
-        days[i7].items = days[i8].items;
-        days[i8].items = tmp;
+        const a = days[i7], b = days[i8];
+        let t;
+        t = a.items; a.items = b.items; b.items = t;
+        t = a.title; a.title = b.title; b.title = t;
+        t = a.area; a.area = b.area; b.area = t;
+        t = a.notes; a.notes = b.notes; b.notes = t;
       }
     }
     container.innerHTML = days.map((d, i) => renderDayCard(d, i + 1)).join("");
@@ -306,20 +338,43 @@
       if (swap) { doSwap(); return; }
       const rain = e.target.closest(".rain-toggle");
       if (rain) { doRainDay(rain.dataset.rain); return; }
-      const editBtn = e.target.closest(".note-edit-btn");
-      if (editBtn) {
-        const ta = document.querySelector('.note-edit[data-uid="' + CSS.escape(editBtn.dataset.uid) + '"]');
-        if (ta) { ta.hidden = false; ta.focus(); editBtn.hidden = true; }
+      const pill = e.target.closest(".note-pill");
+      if (pill) {
+        noteUi.expanded = (noteUi.expanded === pill.dataset.uid) ? null : pill.dataset.uid;
+        noteUi.editing = null;
+        renderDays();
         return;
       }
-    });
-
-    // save note on blur (delegated via focusout)
-    document.getElementById("days-container").addEventListener("focusout", function (e) {
-      const ta = e.target.closest(".note-edit");
-      if (!ta) return;
-      saveUserNote(ta.dataset.uid, ta.value);
-      renderAll();
+      const editBtn = e.target.closest(".note-edit-btn");
+      if (editBtn) {
+        noteUi.editing = editBtn.dataset.uid;
+        noteUi.expanded = editBtn.dataset.uid;
+        renderDays();
+        focusNoteEditor(editBtn.dataset.uid);
+        return;
+      }
+      const saveBtn = e.target.closest(".note-save-btn");
+      if (saveBtn) {
+        const uid = saveBtn.dataset.uid;
+        const ta = document.querySelector('.note-edit[data-uid="' + uid + '"]');
+        if (ta) saveUserNote(uid, ta.value);
+        noteUi.editing = null;
+        noteUi.expanded = null;
+        renderDays();
+        return;
+      }
+      const cancelBtn = e.target.closest(".note-cancel-btn");
+      if (cancelBtn) {
+        noteUi.editing = null;
+        renderDays();
+        return;
+      }
+      const collapseBtn = e.target.closest(".note-collapse-btn");
+      if (collapseBtn) {
+        noteUi.expanded = null;
+        renderDays();
+        return;
+      }
     });
 
     document.getElementById("hotel-table").addEventListener("click", function (e) {
