@@ -139,11 +139,11 @@ const TRIP_DATA = {
           rainAlt: { name: "東京巨蛋 City（室內）", note: "庭園改室內購物＋午餐" } },
         { time: "12:48", name: "東京巨蛋", type: "shop", stay: "2 小時", note: "City 購物＋午餐", map: "東京ドーム" },
         { time: "15:11", name: "東京站一番街", type: "shop", stay: "1 小時", note: "拉麵 street＋伴手禮", map: "東京駅一番街" },
-        { time: "16:40", name: "日枝神社", type: "sight", stay: "45 分鐘", note: "自 Day 11 移入（東京站附近）", map: "日枝神社 永田町", moved: true,
+        { time: "16:40", name: "日枝神社", type: "sight", stay: "45 分鐘", note: "東京站附近顺路", map: "日枝神社 永田町",
           rainAlt: { name: "日枝神社（帶傘）", note: "露天参道；雨大縮短" } },
         { time: "18:00", name: "Hotel Mystays Kanda", type: "hotel", stay: "", note: "返回", map: "Hotel Mystays Kanda" }
       ],
-      notes: ["日枝神社原本在 Day 11，移到今天（東京站附近顺路）"]
+      notes: []
     },
     {
       id: "day6", date: "02/19", weekday: "五", title: "烏森神社・臺場",
@@ -165,11 +165,11 @@ const TRIP_DATA = {
         { time: "08:30", name: "Okubohoteruhawai", type: "hotel", stay: "1 小時", note: "Check-in／寄行李（澀谷）", map: "Okubohoteruhawai 澀谷" },
         { time: "09:53", name: "明治神宮", type: "sight", stay: "1 小時", note: "", map: "明治神宮",
           rainAlt: { name: "澀谷室内（109／Hikarie）", note: "森林神社雨天濕滑；改澀谷室內購物" } },
-        { time: "11:30", name: "赤坂冰川神社", type: "sight", stay: "45 分鐘", note: "自 Day 11 移入（明治神宮後顺路）", map: "赤坂冰川神社", moved: true,
+        { time: "11:30", name: "赤坂冰川神社", type: "sight", stay: "45 分鐘", note: "明治神宮後顺路", map: "赤坂冰川神社",
           rainAlt: { name: "赤坂冰川神社（帶傘）", note: "露天参道；雨大縮短" } },
         { time: "12:30", name: "Okubohoteruhawai", type: "hotel", stay: "", note: "午餐＋返回", map: "Okubohoteruhawai 澀谷" }
       ],
-      notes: ["與 Day 8 可對調（依吉卜力門票結果，1/10 確認）", "赤坂冰川神社原本在 Day 11，移到今天"]
+      notes: ["與 Day 8 可對調（依吉卜力門票結果，1/10 確認）"]
     },
     {
       id: "day8", date: "02/21", weekday: "日", title: "吉卜力美術館・吉祥寺",
@@ -188,7 +188,7 @@ const TRIP_DATA = {
     },
     {
       id: "day9", date: "02/22", weekday: "一", title: "河口湖・富士五湖",
-      area: "澀谷 → 河口湖町 → 富士吉田市", hotel: "東橫 INN 富士河口湖大橋", bikeSection: true,
+      area: "澀谷 → 河口湖町 → 富士吉田市", hotel: "東橫 INN 富士河口湖大橋", bikeSection: true, bikeOpen: true,
       items: [
         { time: "06:00", name: "Okubohoteruhawai 出發", type: "transport", stay: "", note: "今天最早出發", map: "Okubohoteruhawai 澀谷" },
         { time: "06:06", name: "新宿站", type: "transport", stay: "", note: "富士急行線 特急 富士號", map: "新宿駅" },
@@ -204,7 +204,7 @@ const TRIP_DATA = {
           rainAlt: { name: "河口湖 Muse Museum（室內）", note: "展望公園雨天無視角；改美術館" } },
         { time: "13:28", name: "ほうとう 不動 河口湖站前店", type: "meal", stay: "1 小時", note: "餺飥 午餐（地方名物）", map: "ほうとう不動 河口湖駅前店" },
         { time: "14:35", name: "東橫 INN 富士河口湖大橋", type: "hotel", stay: "20 分鐘", note: "Check-in", map: "東橫INN 富士河口湖大橋" },
-        { time: "15:06", name: "Rental Cycle Puu-san", type: "bike", stay: "20 分鐘", note: "租腳踏車（1泊2日）；見下方河口湖腳踏車資訊", map: "レンタサイクルぷーさん 河口湖",
+        { time: "15:06", name: "租腳踏車（Puu-san 河口湖駅前）", type: "bike", stay: "20 分鐘", note: "暫時先找的租車店；其他租車店比較見本頁「河口湖腳踏車資訊」", map: "レンタサイクルぷーさん 河口湖",
           rainAlt: { name: "Red Line 環湖巴士", note: "雨天改搭巴士（單程 ¥570）" } },
         { time: "16:46", name: "大石公園", type: "sight", stay: "1 小時", note: "騎車前往（湖北岸 富士山絕景）", map: "大石公園 河口湖",
           rainAlt: { name: "大石公園（帶傘）", note: "湖岸散步；雨大改 Red Line 巴士直達" } },
@@ -212,7 +212,7 @@ const TRIP_DATA = {
       ],
       notes: [
         "新倉山淺間公園優先（能見度差時先排它）",
-        "遊覽船／纜車／天上山公園 依当天富士山能見度手動調整順序（↑↓ 按鈕已移除）",
+        "遊覽船／纜車／天上山公園 依当天富士山能見度調整順序",
         "下午租腳踏車騎到大石公園；太冷／下雨改搭 Red Line 環湖巴士（單程 ¥570）"
       ]
     },
@@ -253,8 +253,6 @@ const TRIP_DATA = {
         { time: "18:00", name: "APA 飯店 上野御徒町 駅前", type: "hotel", stay: "", note: "Check-in（預設，可改）", map: "APA飯店 上野御徒町駅前" }
       ],
       notes: [
-        "2 神社（日枝・赤坂冰川）已移到 Day 5／Day 7",
-        "下雨／下雪時切換雨備模式（頁首按鈕，影響全部天數）",
         "次日 13:00 IT281，建議 11:00 前到成田 T2",
         "飯店預設：APA 上野御徒町 駅前（Skyliner 上野 41 分到成田 T2）；要改其他飯店告訴我"
       ]
@@ -295,25 +293,25 @@ const TRIP_DATA = {
   ],
   bikeColdAlt: "太冷／下雨替代：Red Line 環湖巴士，河口湖站 ↔ 大石公園 單程 ¥570、approx 27 分、15 分一班。往返 ¥1,140，免租車。末班車：大石公園 18:12 回河口湖站 18:39。",
 
-  // 折價券（PDF p16-17／Funliday；page 指對應折價券圖頁）
+  // 折價券（PDF p16-17；url=該店官網，點擊直接開啟；page=折價券總圖頁）
   coupons: [
-    { name: "Bic Camera", discount: "最高 83 折", page: 16 },
-    { name: "DONKI 驚安殿堂唐吉訶德", discount: "免稅最高 10％＋優惠券最高 7％", page: 16 },
-    { name: "札幌藥妝 サツドラ", discount: "最高 83 折", page: 16 },
-    { name: "Sundrug", discount: "最高 83 折", page: 16 },
-    { name: "Edion 愛電王", discount: "最高 83 折", page: 16 },
-    { name: "多慶屋", discount: "最高 83 折", page: 16 },
-    { name: "大丸百貨／松坂屋百貨", discount: "最高 85 折", page: 16 },
-    { name: "鶴羽藥妝店", discount: "最高 83 折", page: 16 },
-    { name: "松本清 マツモトキヨシ", discount: "最高 83 折", page: 16 },
-    { name: "Drug Eleven 藥妝", discount: "最高 93 折", page: 16 },
-    { name: "東京站一番街", discount: "折抵 500 日圓", page: 16 },
-    { name: "京王百貨店 新宿", discount: "最高 95 折", page: 16 },
-    { name: "銀座樂天免税店", discount: "最高 2,000 日圓 OFF", page: 16 },
-    { name: "近鐵百貨", discount: "95 折", page: 16 },
-    { name: "JAPAN DUTY FREE 成田機場免稅", discount: "最高 85 折", page: 16 },
-    { name: "AOKI", discount: "最高 8 折", page: 16 },
-    { name: "SUIT SELECT", discount: "最高 85 折", page: 17 }
+    { name: "Bic Camera", discount: "最高 83 折", page: 16, url: "https://www.biccamera.com/" },
+    { name: "DONKI 驚安殿堂唐吉訶德", discount: "免稅最高 10％＋優惠券最高 7％", page: 16, url: "https://www.donki.com/" },
+    { name: "札幌藥妝 サツドラ", discount: "最高 83 折", page: 16, url: "https://www.satsudora.co.jp/" },
+    { name: "Sundrug", discount: "最高 83 折", page: 16, url: "https://www.sundrug.co.jp/" },
+    { name: "Edion 愛電王", discount: "最高 83 折", page: 16, url: "https://www.edion.com/" },
+    { name: "多慶屋", discount: "最高 83 折", page: 16, url: "https://www.takashimaya.co.jp/" },
+    { name: "大丸百貨／松坂屋百貨", discount: "最高 85 折", page: 16, url: "https://www.daimaru.co.jp/" },
+    { name: "鶴羽藥妝店", discount: "最高 83 折", page: 16, url: "https://www.tsruha.co.jp/" },
+    { name: "松本清 マツモトキヨシ", discount: "最高 83 折", page: 16, url: "https://www.matsumotokiyoshi.co.jp/" },
+    { name: "Drug Eleven 藥妝", discount: "最高 93 折", page: 16, url: "https://www.drug11.co.jp/" },
+    { name: "東京站一番街", discount: "折抵 500 日圓", page: 16, url: "https://tokyostationichibangai.com/" },
+    { name: "京王百貨店 新宿", discount: "最高 95 折", page: 16, url: "https://www.keio.co.jp/" },
+    { name: "銀座樂天免税店", discount: "最高 2,000 日圓 OFF", page: 16, url: "https://www.funliday.com/tw/coupons/japan" },
+    { name: "近鐵百貨", discount: "95 折", page: 16, url: "https://www.kintetsu.co.jp/" },
+    { name: "JAPAN DUTY FREE 成田機場免稅", discount: "最高 85 折", page: 16, url: "https://www.funliday.com/tw/coupons/japan" },
+    { name: "AOKI", discount: "最高 8 折", page: 16, url: "https://www.aoki.co.jp/" },
+    { name: "SUIT SELECT", discount: "最高 85 折", page: 17, url: "https://www.funliday.com/tw/coupons/japan" }
   ],
   couponSourceUrl: "https://www.funliday.com/tw/coupons/japan",
 

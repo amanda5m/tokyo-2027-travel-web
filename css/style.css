@@ -839,7 +839,60 @@ body {
 .coupon-source { font-size: 0.76rem; color: #5b7a99; margin-top: 0.8rem; }
 .coupon-source a { color: var(--fuji-mid); }
 
-/* 手機版：nav 單列橫向捲動、縮小 */
+/* ══════════ v0.8 additions ══════════ */
+
+/* 景點備注欄 */
+.note-edit-btn {
+  background: none;
+  border: 1px dashed rgba(46,95,138,0.45);
+  color: var(--fuji-mid);
+  border-radius: 999px;
+  padding: 0.1rem 0.6rem;
+  font-size: 0.72rem;
+  cursor: pointer;
+  margin-left: 0.3rem;
+}
+.note-edit-btn:hover { background: var(--fuji-ice); }
+.user-note {
+  display: block;
+  margin-top: 0.3rem;
+  padding: 0.3rem 0.55rem;
+  background: #fff8e1;
+  border-left: 3px solid #f6c344;
+  border-radius: 4px;
+  font-size: 0.82rem;
+  color: #6b5310;
+}
+.note-edit {
+  display: block;
+  width: 100%;
+  margin-top: 0.35rem;
+  padding: 0.4rem 0.55rem;
+  border: 1px solid var(--fuji-sky);
+  border-radius: 6px;
+  font-family: 'Noto Sans TC', sans-serif;
+  font-size: 0.84rem;
+  resize: vertical;
+}
+.note-edit:focus { outline: 2px solid var(--fuji-mid); }
+
+/* 折價券：連結 chips＋總圖按鈕 */
+a.coupon-chip { text-decoration: none; }
+.coupon-sheets { display: flex; gap: 0.55rem; margin-top: 0.8rem; flex-wrap: wrap; }
+.sheet-btn {
+  background: var(--fuji-navy);
+  color: #fff;
+  border: none;
+  border-radius: 999px;
+  padding: 0.4rem 0.95rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.sheet-btn:hover { background: var(--fuji-mid); }
+
+/* per-day rain toggle 與 swap 同列間距 */
+.rain-toggle { margin-right: 0.45rem; }
 @media (max-width: 620px) {
   .day-nav {
     flex-wrap: nowrap;
