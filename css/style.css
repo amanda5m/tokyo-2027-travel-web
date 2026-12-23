@@ -950,6 +950,76 @@ a.coupon-chip { text-decoration: none; }
 .hotel-summary:hover { background: var(--fuji-ice); }
 .hotel-inner { padding: 0.3rem 0.9rem 0.6rem; }
 
+/* 折價券分類卡片（v0.9：rabbitfunaround 券圖） */
+.coupon-cat { margin-bottom: 1.4rem; }
+.coupon-cat-name {
+  font-size: 0.98rem;
+  color: var(--fuji-deep);
+  border-left: 4px solid var(--fuji-mid);
+  padding-left: 0.55rem;
+  margin: 0 0 0.7rem;
+}
+.coupon-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 0.85rem;
+}
+.coupon-card {
+  border: 1.5px solid rgba(46,95,138,0.2);
+  border-radius: 12px;
+  background: #fff;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: all 0.15s ease;
+}
+.coupon-card:hover { border-color: var(--fuji-sky); box-shadow: 0 3px 10px rgba(22,50,79,0.1); }
+.coupon-card-imgwrap { position: relative; background: #f3f8fb; }
+.coupon-img {
+  width: 100%;
+  display: block;
+  cursor: zoom-in;
+  min-height: 90px;
+  object-fit: cover;
+}
+.coupon-claim {
+  position: absolute;
+  top: 0.4rem;
+  left: 0.4rem;
+  background: var(--fuji-navy);
+  color: #fff;
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 0.2rem 0.55rem;
+  border-radius: 999px;
+  text-decoration: none;
+}
+.coupon-claim:hover { background: var(--fuji-mid); }
+.coupon-card-body {
+  padding: 0.55rem 0.75rem 0.7rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+.coupon-card-body .coupon-name { font-size: 0.86rem; }
+.coupon-card-body .coupon-disc { font-size: 0.76rem; }
+.coupon-expiry {
+  font-size: 0.7rem;
+  color: #b3541e;
+  font-weight: 700;
+  background: #fff3e6;
+  align-self: flex-start;
+  padding: 0.08rem 0.45rem;
+  border-radius: 999px;
+}
+.coupon-src {
+  font-size: 0.74rem;
+  color: var(--fuji-mid);
+  text-decoration: none;
+  font-weight: 700;
+}
+.coupon-src:hover { text-decoration: underline; }
+
 @media (max-width: 620px) {
   .day-nav {
     flex-wrap: nowrap;
@@ -968,4 +1038,6 @@ a.coupon-chip { text-decoration: none; }
   .modal-box { margin: 0.6rem auto; padding: 0.7rem; }
   .hotel-detail-grid { grid-template-columns: 1fr; }
   .notes-grid { grid-template-columns: 1fr; }
+  .coupon-grid { grid-template-columns: 1fr; }
+  .coupon-card-imgwrap .coupon-img { max-height: 220px; }
 }

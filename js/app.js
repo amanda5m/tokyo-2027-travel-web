@@ -1,6 +1,6 @@
 // 東京・富士 12 日 - 渲染與互動（v0.9）
 // 功能：Day 渲染、Day7↔8 對調（含標題）、per-day 雨備切換、景點備注欄（收合/編輯/儲存、noteDraft 草稿）、
-//       飯店訂單展開、折價券直連官網＋總圖、nav 折價券 TAB
+//       飯店訂單展開、折價券分類卡片（rabbitfunaround 券圖，點圖放大＋領取/說明連結）、nav 折價券 TAB
 // 注意：bindEvents 只綁一次（container 事件委派），renderAll 不重綁，避免監聽器疊加
 (function () {
   "use strict";
@@ -276,18 +276,33 @@
   }
 
   function renderCoupons() {
-    const chips = TRIP_DATA.coupons.map(c => `
-      <a class="coupon-chip" href="${esc(c.url)}" target="_blank" rel="noopener">
-        <span class="coupon-name">${esc(c.name)}</span>
-        <span class="coupon-disc">${esc(c.discount)}</span>
-      </a>`).join("");
-    document.getElementById("coupons-content").innerHTML = `
-      <div class="coupon-list">${chips}</div>
-      <div class="coupon-sheets">
-        <button class="sheet-btn" data-page="16" type="button">🖼 折價券總圖 p16</button>
-        <button class="sheet-btn" data-page="17" type="button">🖼 折價券總圖 p17</button>
-      </div>
-      <p class="coupon-source">點折價券直接開啟該店官網；總圖為 Funliday 折價券頁轉檔（<a href="${esc(TRIP_DATA.couponSourceUrl)}" target="_blank" rel="noopener">Funliday ↗</a>）</p>`;
+    const cats = TRIP_DATA.couponCategories.map(cat => {
+      const cards = cat.coupons.map(c => {
+        const expiry = c.expiry ? `<span class="coupon-expiry">效期 ${esc(c.expiry)}</span>` : "";
+        const claim = c.claim ? `<a class="coupon-claim" href="${esc(c.claim)}" target="_blank" rel="noopener">🎟 領取券</a>` : "";
+        const src = c.source ? `<a class="coupon-src" href="${esc(c.source)}" target="_blank" rel="noopener">📖 使用說明</a>` : "";
+        return `
+        <div class="coupon-card" data-name="${esc(c.name)}">
+          <div class="coupon-card-imgwrap">
+            <img class="coupon-img" src="${esc(c.img)}" alt="${esc(c.name)} 優惠券" loading="lazy">
+            ${claim}
+          </div>
+          <div class="coupon-card-body">
+            <span class="coupon-name">${esc(c.name)}</span>
+            <span class="coupon-disc">${esc(c.discount)}</span>
+            ${expiry}
+            ${src}
+          </div>
+        </div>`;
+      }).join("");
+      return `
+      <div class="coupon-cat">
+        <h3 class="coupon-cat-name">${esc(cat.name)}</h3>
+        <div class="coupon-grid">${cards}</div>
+      </div>`;
+    }).join("");
+    document.getElementById("coupons-content").innerHTML = cats + `
+      <p class="coupon-source">優惠券圖片與整理：${esc(TRIP_DATA.couponSourceName)}（<a href="${esc(TRIP_DATA.couponSourceUrl)}" target="_blank" rel="noopener">rabbitfunaround.com ↗</a>）。點「領取券」開啟官方领券頁，「使用說明」開啟詳細用法。</p>`;
   }
 
   function renderHero() {
@@ -314,11 +329,13 @@
     ov.classList.add("open");
   }
 
-  function openSheetModal(page) {
-    showModal(`
-      <h4 class="modal-title">🎟 折價券總圖 p${esc(page)}</h4>
-      <img class="modal-img" src="img/coupons/coupons-p${esc(page)}.png" alt="折價券總圖 p${esc(page)}">
-      <p class="modal-link"><a href="${esc(TRIP_DATA.couponSourceUrl)}" target="_blank" rel="noopener">開啟 Funliday 折價券頁面 ↗</a></p>`);
+  function openCouponImg(name, src, claimHref, srcHref) {
+    let html = `
+      <h4 class="modal-title">🎟 ${esc(name)} 優惠券</h4>
+      <img class="modal-img" src="${esc(src)}" alt="${esc(name)} 優惠券">`;
+    if (claimHref) html += `<p class="modal-link"><a href="${esc(claimHref)}" target="_blank" rel="noopener">🎟 開啟領取頁面 ↗</a></p>`;
+    if (srcHref) html += `<p class="modal-link"><a href="${esc(srcHref)}" target="_blank" rel="noopener">📖 開啟使用說明 ↗</a></p>`;
+    showModal(html);
   }
 
   // ---------- Events (bound ONCE at init; delegated on containers) ----------
@@ -394,8 +411,15 @@
     });
 
     document.getElementById("coupons-content").addEventListener("click", function (e) {
-      const sheet = e.target.closest(".sheet-btn");
-      if (sheet) openSheetModal(sheet.dataset.page);
+      const img = e.target.closest(".coupon-img");
+      if (!img) return;
+      const card = img.closest(".coupon-card");
+      openCouponImg(
+        card.dataset.name,
+        img.currentSrc || img.src,
+        card.querySelector(".coupon-claim") ? card.querySelector(".coupon-claim").href : "",
+        card.querySelector(".coupon-src") ? card.querySelector(".coupon-src").href : ""
+      );
     });
   }
 

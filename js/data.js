@@ -306,27 +306,95 @@ const TRIP_DATA = {
   ],
   bikeColdAlt: "太冷／下雨替代：Red Line 環湖巴士，河口湖站 ↔ 大石公園 單程 ¥570、approx 27 分、15 分一班。往返 ¥1,140，免租車。末班車：大石公園 18:12 回河口湖站 18:39。",
 
-  // 折價券（PDF p16-17；url=該店官網，點擊直接開啟；page=折價券總圖頁）
-  coupons: [
-    { name: "Bic Camera", discount: "最高 83 折", page: 16, url: "https://www.biccamera.com/" },
-    { name: "DONKI 驚安殿堂唐吉訶德", discount: "免稅最高 10％＋優惠券最高 7％", page: 16, url: "https://www.donki.com/" },
-    { name: "札幌藥妝 サツドラ", discount: "最高 83 折", page: 16, url: "https://www.satsudora.co.jp/" },
-    { name: "Sundrug", discount: "最高 83 折", page: 16, url: "https://www.sundrug.co.jp/" },
-    { name: "Edion 愛電王", discount: "最高 83 折", page: 16, url: "https://www.edion.com/" },
-    { name: "多慶屋", discount: "最高 83 折", page: 16, url: "https://www.takashimaya.co.jp/" },
-    { name: "大丸百貨／松坂屋百貨", discount: "最高 85 折", page: 16, url: "https://www.daimaru.co.jp/" },
-    { name: "鶴羽藥妝店", discount: "最高 83 折", page: 16, url: "https://www.tsruha.co.jp/" },
-    { name: "松本清 マツモトキヨシ", discount: "最高 83 折", page: 16, url: "https://www.matsumotokiyoshi.co.jp/" },
-    { name: "Drug Eleven 藥妝", discount: "最高 93 折", page: 16, url: "https://www.drug11.co.jp/" },
-    { name: "東京站一番街", discount: "折抵 500 日圓", page: 16, url: "https://tokyostationichibangai.com/" },
-    { name: "京王百貨店 新宿", discount: "最高 95 折", page: 16, url: "https://www.keio.co.jp/" },
-    { name: "銀座樂天免税店", discount: "最高 2,000 日圓 OFF", page: 16, url: "https://www.funliday.com/tw/coupons/japan" },
-    { name: "近鐵百貨", discount: "95 折", page: 16, url: "https://www.kintetsu.co.jp/" },
-    { name: "JAPAN DUTY FREE 成田機場免稅", discount: "最高 85 折", page: 16, url: "https://www.funliday.com/tw/coupons/japan" },
-    { name: "AOKI", discount: "最高 8 折", page: 16, url: "https://www.aoki.co.jp/" },
-    { name: "SUIT SELECT", discount: "最高 85 折", page: 17, url: "https://www.funliday.com/tw/coupons/japan" }
+  // 折價券（來源：rabbitfunaround「2027日本優惠券懶人包」；img=本機券圖，claim=領取頁，source=原文）
+  couponCategories: [
+    {
+      name: "日用品／藥妝",
+      coupons: [
+        { name: "唐吉訶德（Don Quijote）", img: "img/coupons/coupon-donki.jpeg", discount: "滿 11,000(含稅) 5%／滿 33,000 7%；退稅再省 8~10%", expiry: "依券面",
+          claim: "https://japanportal.donki-global.com/coupon/?ptcd=0076002003", source: "https://rabbitfunaround.com/blog/post/donki-coupon" },
+        { name: "松本清（Matsumoto Kiyoshi）", img: "img/coupons/coupon-matsumoto-kiyoshi.jpeg", discount: "滿 10,000 3%／滿 30,000 5%／滿 50,000 7%", expiry: "2027/3/31",
+          source: "https://rabbitfunaround.com/blog/post/matsumoto-kiyoshi-coupon" },
+        { name: "SUGI 藥局", img: "img/coupons/coupon-sugi.jpeg", discount: "滿 10,000(未稅) 4%／滿 30,000 6%／滿 50,000 8%", expiry: "2027/2/28",
+          source: "https://rabbitfunaround.com/blog/post/sugi-coupon" },
+        { name: "Sundrug 尚都樂客", img: "img/coupons/coupon-sundrug.jpeg", discount: "滿 10,000 3%／滿 30,000 5%／滿 50,000 7%（限免稅櫃檯）", expiry: "依券面",
+          source: "https://rabbitfunaround.com/blog/post/sundrug-coupon" },
+        { name: "鶴羽藥妝（Tsuruha）", img: "img/coupons/coupon-tsuruha.jpeg", discount: "滿 1 萬 3%／滿 3 萬 5%／滿 5 萬 7%（含稅）", expiry: "2027/12/31",
+          source: "https://rabbitfunaround.com/blog/post/tsuruha-coupon" },
+        { name: "札幌藥妝", img: "img/coupons/coupon-satsudora.jpeg", discount: "滿 5,000(未稅) 5%／滿 38,888 7%；退稅手續費 0", expiry: "依券面",
+          source: "https://rabbitfunaround.com/blog/post/satudora-coupon" },
+        { name: "Cocokara Fine", img: "img/coupons/coupon-cocokara-fine.jpeg", discount: "滿 10,000(未稅) 3%／滿 30,000 5%／滿 50,000 7%", expiry: "2027/3/31",
+          source: "https://rabbitfunaround.com/blog/post/cocokarafine-coupon" },
+        { name: "COSMOS 科摩思", img: "img/coupons/coupon-cosmos.jpeg", discount: "滿 10,000(未稅) 5%／滿 30,000 7%／滿 50,000 9%", expiry: "2027/12/31",
+          source: "https://rabbitfunaround.com/blog/post/cosmos-coupon" },
+        { name: "大賀藥局", img: "img/coupons/coupon-ohga.jpeg", discount: "每滿 1 萬(未稅) 減 ¥500", expiry: "2028/12/31",
+          source: "https://rabbitfunaround.com/blog/post/ohga-pharmacy" },
+        { name: "Drug Eleven 藥妝", img: "img/coupons/coupon-drug-eleven.jpeg", discount: "滿 10,000(含稅) 3%／滿 30,000 5%／滿 50,000 7%", expiry: "2027/2/28",
+          source: "https://rabbitfunaround.com/blog/post/drug-eleven-coupon" },
+        { name: "福太郎藥妝店", img: "img/coupons/coupon-fukutaro.jpeg", discount: "滿 10,000(含稅) 3%／滿 30,000 5%／滿 50,000 8%；退稅手續費 0（限東京／千葉門市）", expiry: "2027/4/30",
+          source: "https://rabbitfunaround.com/blog/post/fukutaro-coupon" },
+        { name: "LADY 藥妝店", img: "img/coupons/coupon-lady-drug.jpeg", discount: "滿 10,000(含稅) 3%／滿 30,000 5%／滿 50,000 7%（限四國／關西地區門市）", expiry: "2027/2/28",
+          source: "https://rabbitfunaround.com/blog/post/lady-drug-coupon" },
+        { name: "杏林堂藥局", img: "img/coupons/coupon-kyorindou.jpeg", discount: "滿 10,000(含稅) 4%／滿 30,000 6%／滿 50,000 8%", expiry: "2027/2/28",
+          source: "https://rabbitfunaround.com/blog/post/kyorindo-coupon" },
+        { name: "KoKuMiN 國民藥妝店", img: "img/coupons/coupon-kokumin.jpeg", discount: "滿 10,000(未稅) 5%／滿 30,000 8%", expiry: "2027/12/31",
+          source: "https://rabbitfunaround.com/blog/post/kokumin-coupon" }
+      ]
+    },
+    {
+      name: "3C 家電／運動／綜合",
+      coupons: [
+        { name: "BicCamera 家電／藥妝", img: "img/coupons/coupon-biccamera.jpeg", discount: "家電／3C 7%、日用品／藥品／化妝品 5%、清酒 3%（限免稅櫃檯、券後滿 ¥5,000；退稅手續費 0）", expiry: "2027/4/30",
+          source: "https://rabbitfunaround.com/blog/post/biccamera-coupon" },
+        { name: "Yamada 山田家電", img: "img/coupons/coupon-yamada.jpeg", discount: "7%；券後滿 ¥5,000(未稅) 才可退稅", expiry: "2027/3/31",
+          source: "https://rabbitfunaround.com/blog/post/yamada-coupon" },
+        { name: "Edion 愛電王", img: "img/coupons/coupon-edion.jpeg", discount: "家電／相機 7%、食品／藥品／化妝品 5%（滿 ¥5,000 未稅）", expiry: "2027/12/31",
+          source: "https://rabbitfunaround.com/blog/post/edion-coupon" },
+        { name: "Laox 綜合免稅店", img: "img/coupons/coupon-laox.jpg", discount: "滿 ¥5,000 享 8%；不可併用其他優惠", expiry: "2026/12/31",
+          source: "https://rabbitfunaround.com/blog/post/laox-coupon" },
+        { name: "Victoria 運動用品店", img: "img/coupons/coupon-victoria.jpeg", discount: "5%", expiry: "2027/3/31",
+          source: "https://rabbitfunaround.com/blog/post/victoria-coupon" },
+        { name: "JUNGLE 密林玩具店", img: "img/coupons/coupon-jungle.jpeg", discount: "滿 ¥5,500(未稅) 5%", expiry: "依券面",
+          source: "https://rabbitfunaround.com/blog/post/jungle-coupon" },
+        { name: "BRIEFING 機能包", img: "img/coupons/coupon-briefing.jpeg", discount: "10%", expiry: "2027/2/28",
+          source: "https://rabbitfunaround.com/blog/post/briefing-coupon" },
+        { name: "Paris Miki 巴黎三城眼鏡", img: "img/coupons/coupon-paris-miki.jpeg", discount: "免稅 10%＋折扣 5%（券碼 6600-6804）", expiry: "2027/12/31",
+          source: "https://rabbitfunaround.com/blog/post/paris-miki" },
+        { name: "洋服の青山（青山洋服）", img: "img/coupons/coupon-aoyama.jpeg", discount: "10%", expiry: "2027/6/30",
+          source: "https://rabbitfunaround.com/blog/post/y-aoyama" },
+        { name: "snow peak 露營品牌", img: "img/coupons/coupon-snow-peak.jpg", discount: "滿 10,000(未稅) 贈品／滿 30,000 5%／滿 50,000 7%", expiry: "2027/3/31",
+          source: "https://rabbitfunaround.com/blog/post/snow-peak" }
+      ]
+    },
+    {
+      name: "百貨",
+      coupons: [
+        { name: "近鐵百貨", img: "img/coupons/coupon-kintetsu.jpeg", discount: "滿 ¥2,000(未稅) 95 折（券碼 MA117-40）", expiry: "2026/12/31",
+          source: "https://rabbitfunaround.com/blog/post/kintetsu-department-coupon" },
+        { name: "大丸百貨＆松坂屋", img: "img/coupons/coupon-daimaru.jpeg", discount: "滿 ¥3,000(含稅) 95 折；單筆退稅滿 ¥10 萬再贈 ¥2,000 美食券", expiry: "2027/8/31",
+          source: "https://rabbitfunaround.com/blog/post/daimaru-coupon" },
+        { name: "西武／SOGO 百貨", img: "img/coupons/coupon-sogo-seibu.jpeg", discount: "滿 ¥1,000(未稅) 95 折", expiry: "2027/12/31",
+          source: "https://rabbitfunaround.com/blog/post/sogo-seibu-coupon" },
+        { name: "京王百貨店 新宿店", img: "img/coupons/coupon-keionet-shinjuku.jpg", discount: "滿 ¥3,000(未稅) 5%（券碼 76-169；限短期訪日觀光客）", expiry: "2027/3/31",
+          source: "https://rabbitfunaround.com/blog/post/keionet-shinjuku" },
+        { name: "東武百貨 池袋店", img: "img/coupons/coupon-tobu-ikebukuro.jpeg", discount: "2F 1 號區諮詢處兌換 95 折券（滿 ¥1,000 未稅適用）", expiry: "2027/9/30",
+          source: "https://rabbitfunaround.com/blog/post/tobu-ikebukuro" }
+      ]
+    },
+    {
+      name: "機場免稅店",
+      coupons: [
+        { name: "JAPAN DUTY FREE 成田機場免稅", img: "img/coupons/coupon-japan-duty-free.jpeg", discount: "免稅價再 5%；菸酒同享（不可併用其他券）", expiry: "2027/3/31",
+          source: "https://rabbitfunaround.com/blog/post/japan-duty-free" },
+        { name: "ANA 全日空 成田機場免稅 T1", img: "img/coupons/coupon-ana-narita.jpeg", discount: "5%（券碼 6600-6804）", expiry: "2027/3/31",
+          source: "https://rabbitfunaround.com/blog/post/ana-coupon" },
+        { name: "ANA 全日空 羽田機場免稅 T2/T3", img: "img/coupons/coupon-ana-haneda.jpeg", discount: "5%（需先在 ANA 官網預約；券碼 6600-6804）", expiry: "2027/3/31",
+          source: "https://rabbitfunaround.com/blog/post/japan-hnd-coupon" }
+      ]
+    }
   ],
-  couponSourceUrl: "https://www.funliday.com/tw/coupons/japan",
+  couponSourceName: "ㄚ兔到處趣 2027日本優惠券懶人包",
+  couponSourceUrl: "https://rabbitfunaround.com/blog/post/japan-coupon",
 
   // 實用資訊（私底下評估，不渲染於頁面；詳見規劃書）
   practical: {
