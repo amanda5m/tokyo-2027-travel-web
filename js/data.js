@@ -197,10 +197,11 @@ const TRIP_DATA = {
       hotelNote: "今天換飯店：Okubo Hawaii（澀谷）→ 東橫 INN 河口湖大橋",
       items: [
         { time: "06:00", name: "Okubohoteruhawai 出發", type: "transport", stay: "", note: "今天最早出發", map: "Okubohoteruhawai 澀谷" },
-        { time: "06:06", name: "新宿站", type: "transport", stay: "", note: "富士急行線 特急 富士號", map: "新宿駅" },
+        { time: "06:06", name: "新宿站", type: "transport", stay: "", note: "富士急行線 特急 富士號", map: "新宿駅",
+          noteDraft: "新宿→河口湖 交通選項：①富士急行特急（現行程）約 1h40m；②高速巴士 京王／富士急 共同運行，バスタ新宿 4F 發、約 1h45m、¥2,200（線上訂 ¥2,000）、全車指定座位、車內 Wi-Fi＋廁所、一日 65 班以上（6:45–20:15 発）；③JR 富士回遊 特急 約 1h53m、¥4,200（全車指定）；拖行李的話，巴士免換車最輕鬆；巴士在 Fujiyama Connect／ハイウェイバスドットコム 上預訂，可訂到乘坐日前一個月同日" },
         { time: "07:44", name: "河口湖站", type: "transport", stay: "10 分鐘", note: "特急 approx 1h40m", map: "河口湖駅" },
         { time: "08:06", name: "新倉山淺間公園", type: "sight", stay: "1 小時", note: "五重塔＋富士山 經典視角（能見度差時優先此項）", map: "新倉山淺間公園", vis: true,
-          noteDraft: "至五重塔展望區約 598 級石階；清晨人少光線好，最易拍「五重塔＋富士山」經典構圖；能見度差時優先此項、遊覽船／纜車往後排",
+          noteDraft: "富士山看得見時優先此項；至五重塔展望區約 598 級石階；清晨人少光線好，最易拍「五重塔＋富士山」經典構圖",
           rainAlt: { name: "河口湖 Muse Museum（室內）", note: "雨天／濃霧看不到富士；改站附近美術館" } },
         { time: "09:36", name: "河口湖站", type: "transport", stay: "10 分鐘", note: "", map: "河口湖駅" },
         { time: "09:58", name: "河口湖遊覽船 天晴", type: "ticket", stay: "1 小時", note: "湖上游船看富士", map: "河口湖遊覧船", vis: true,
@@ -253,7 +254,8 @@ const TRIP_DATA = {
       hotelNote: "今天換飯店：東橫 INN 河口湖大橋 → APA 上野御徒町 駅前（預設，可改）",
       items: [
         { time: "07:30", name: "東橫 INN 檢查結帳", type: "hotel", stay: "", note: "", map: "東橫INN 富士河口湖大橋" },
-        { time: "08:00", name: "河口湖站 → 東京", type: "transport", stay: "", note: "富士急行線 approx 2h（河口湖→大月→轉車）approx ¥3,000-3,340", map: "河口湖駅" },
+        { time: "08:00", name: "河口湖站 → 東京", type: "transport", stay: "", note: "富士急行線 approx 2h（河口湖→大月→轉車）approx ¥3,000-3,340", map: "河口湖駅",
+          noteDraft: "河口湖→東京 回程選項：①高速巴士（富士急／京王）河口湖駅 8:30–20:15 發、約 1h45m、¥2,200（線上訂 ¥2,000），終點「バスタ新宿」南口直結，到上野再轉 JR／地鐵約 10 分鐘；②富士急行線特急 富士號 河口湖→新宿（約 ¥1,620＋運賃）；③JR 富士回遊 特急 上り（河口湖 14:08 等）；全車指定座位，回程也要先預訂" },
         { time: "10:15", name: "上野東照宮", type: "sight", stay: "1 小時", note: "神社本殿免費（冬季牡丹園 02/23 結束，看不了）", map: "上野東照宮", rainAlt: { name: "上野動物園", note: "室內展示館多，入園 ¥600" } },
         { time: "11:15", name: "上野公園 散步", type: "sight", stay: "30 分鐘", note: "不忍池周边", map: "上野公園", rainAlt: { name: "上野公園（雨具）", note: "或提前進室內" } },
         { time: "12:00", name: "木曾路 上野店", type: "meal", stay: "1.5 小時", note: "しゃぶしゃぶ 午市 11:00-15:00（週三）可預約", map: "木曽路 上野店", rainAlt: { name: "木曾路 上野店", note: "室內餐廳，不受下雨影響" } },

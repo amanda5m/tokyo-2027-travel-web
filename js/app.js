@@ -384,6 +384,15 @@
       if (row) row.hidden = !row.hidden;
     });
 
+    // 住宿總覽預設收合；保留上次展開狀態
+    try {
+      const collapse = document.querySelector(".hotel-collapse");
+      if (collapse && localStorage.getItem("hotelCollapsed") === "open") collapse.open = true;
+    } catch (e) { /* ignore */ }
+    document.querySelector(".hotel-collapse").addEventListener("toggle", function (e) {
+      try { localStorage.setItem("hotelCollapsed", e.target.open ? "open" : "closed"); } catch (err) { /* ignore */ }
+    });
+
     document.getElementById("coupons-content").addEventListener("click", function (e) {
       const sheet = e.target.closest(".sheet-btn");
       if (sheet) openSheetModal(sheet.dataset.page);

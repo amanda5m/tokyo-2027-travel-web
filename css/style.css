@@ -931,6 +931,25 @@ a.coupon-chip { text-decoration: none; }
 
 /* per-day rain toggle 與 swap 同列間距 */
 .rain-toggle { margin-right: 0.45rem; }
+
+/* 住宿總覽收合（v0.9） */
+.hotel-collapse {
+  border: 1.5px solid rgba(46,95,138,0.28);
+  border-radius: 12px;
+  background: #fff;
+  overflow: hidden;
+}
+.hotel-summary {
+  cursor: pointer;
+  padding: 0.6rem 0.9rem;
+  font-weight: 700;
+  font-size: 0.92rem;
+  color: var(--fuji-navy);
+  user-select: none;
+}
+.hotel-summary:hover { background: var(--fuji-ice); }
+.hotel-inner { padding: 0.3rem 0.9rem 0.6rem; }
+
 @media (max-width: 620px) {
   .day-nav {
     flex-wrap: nowrap;
