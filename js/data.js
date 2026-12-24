@@ -412,14 +412,14 @@ const TRIP_DATA = {
   ],
   // 騎車路線（以 Gemini 路線圖為準：北岸、11–15km、Day1 租車 Day2 還車；img=對應路線圖）
   bikeRoutes: [
-    { label: "Day1（02/22）租車 → 騎乘", text: "河口湖驛（レンタサイクルぷーさん）租車 → 湖北岸（經河口湖大橋北岸）→ 大石公園（湖北岸・富士山絕景）→ 東橫 INN 富士河口湖大橋", dist: "11–14 km・約 3–4.5 h", img: "img/bike/bike-day1.jpg" },
-    { label: "Day2（02/23）騎乘 → 還車", text: "東橫 INN 出發 → 繞湖精華段（湖北岸＋東岸）→ 河口湖驛還車", dist: "12–15 km・約 3.5–5 h", img: "img/bike/bike-day2.jpg" }
+    { day: "day9", label: "Day1（02/22）租車 → 騎乘", text: "河口湖驛（レンタサイクルぷーさん）租車 → 湖北岸（經河口湖大橋北岸）→ 大石公園（湖北岸・富士山絕景）→ 東橫 INN 富士河口湖大橋", dist: "11–14 km・約 3–4.5 h", img: "img/bike/bike-day1.jpg" },
+    { day: "day10", label: "Day2（02/23）騎乘 → 還車", text: "東橫 INN 出發 → 繞湖精華段（湖北岸＋東岸）→ 河口湖驛還車", dist: "12–15 km・約 3.5–5 h", img: "img/bike/bike-day2.jpg" }
   ],
   bikeColdAlt: "太冷／下雨替代：紅線周遊巴士（河口湖站 ↔ 大石公園）。單程 ¥570、約 27 分、15 分一班；刷 Suica 可搭。下午路線（依巴士地圖）：河口湖站 13:00 乘車 → 13:30–15:00 歐風館內避寒 → 15:10–16:15 大石公園（自然生活館）眺望富士山・日落前探購 → 16:30 東橫 INN 富士河口湖大橋 回飯店休息入住。末班車：大石公園 18:12 → 河口湖站 18:39。",
   // 雨備巴士路線圖（Day9 紅線周遊巴士／Day10 神社→富士急→本町；嵌入 bike 收合區「太冷／下雨替代方案」）
   bikeRainMaps: [
-    { label: "Day9 雨備・紅線周遊巴士路線（河口湖站→歐風館→大石公園→東橫INN）", img: "img/rain/rain-day1.jpg" },
-    { label: "Day10 雨備・北口本宮神社→富士急→本町商店街→大池公園煙火", img: "img/rain/rain-day2.jpg" }
+    { day: "day9", label: "Day9 雨備・紅線周遊巴士路線（河口湖站→歐風館→大石公園→東橫INN）", img: "img/rain/rain-day1.jpg" },
+    { day: "day10", label: "Day10 雨備・北口本宮神社→富士急→本町商店街→大池公園煙火", img: "img/rain/rain-day2.jpg" }
   ],
 
   // 折價券（來源：rabbitfunaround「2027日本優惠券懶人包」；img=本機券圖，claim=領取頁，source=原文）

@@ -147,14 +147,14 @@
         <td>${esc(s.hours)}</td>
         <td>${esc(s.note)}</td>
       </tr>`).join("");
-    const routes = TRIP_DATA.bikeRoutes.map(r => `
+    const routes = TRIP_DATA.bikeRoutes.filter(r => !r.day || r.day === day.id).map(r => `
       <div class="bike-route">
         <p class="bike-route-label">${esc(r.label)}</p>
         <p class="bike-route-text">${esc(r.text)}</p>
         <p class="bike-route-dist">📏 ${esc(r.dist)}</p>
         ${r.img ? `<button class="route-img" data-label="${esc(r.label)}" type="button"><img src="${esc(r.img)}" alt="${esc(r.label)}" loading="lazy"></button>` : ""}
       </div>`).join("");
-    const rainMaps = (TRIP_DATA.bikeRainMaps || []).map(r => `
+    const rainMaps = (TRIP_DATA.bikeRainMaps || []).filter(r => !r.day || r.day === day.id).map(r => `
       <div class="bike-route">
         <p class="bike-route-label">${esc(r.label)}</p>
         ${r.img ? `<button class="route-img" data-label="${esc(r.label)}" type="button"><img src="${esc(r.img)}" alt="${esc(r.label)}" loading="lazy"></button>` : ""}
@@ -168,11 +168,15 @@
             <tbody>${rows}</tbody>
           </table>
           <div class="bike-routes">
-            <h4>🚲 騎車路線規劃</h4>
-            ${routes}
-            <h4>🥶 太冷／下雨替代方案</h4>
-            <p>${esc(TRIP_DATA.bikeColdAlt)}</p>
-            ${rainMaps}
+            <details class="bike-sub-collapse">
+              <summary>🚲 騎車路線規劃</summary>
+              ${routes}
+            </details>
+            <details class="bike-sub-collapse">
+              <summary>🥶 太冷／下雨替代方案</summary>
+              <p>${esc(TRIP_DATA.bikeColdAlt)}</p>
+              ${rainMaps}
+            </details>
           </div>
         </div>
       </details>`;
@@ -184,7 +188,7 @@
     const sourceItems = (rainOn && rainPlan) ? rainPlan : day.items;
     const itemsHtml = sourceItems.map(it => getItemHtml(it, day.id)).join("");
     const rainBanner = (rainOn && rainPlan)
-      ? `<div class="rain-banner">☔ 雨備模式：已切換為本日雨天行程（${rainPlan.length} 項・巴士／室內替代）</div>`
+      ? `<div class="rain-banner">☔ 雨備模式：已切換為本日雨天行程</div>`
       : "";
 
     const flightHtml = day.flight
@@ -319,10 +323,10 @@
         </div>`;
       }).join("");
       return `
-      <div class="coupon-cat">
-        <h3 class="coupon-cat-name">${esc(cat.name)}</h3>
+      <details class="coupon-cat-collapse">
+        <summary>${esc(cat.name)}（${cat.coupons.length} 張）</summary>
         <div class="coupon-grid">${cards}</div>
-      </div>`;
+      </details>`;
     }).join("");
     document.getElementById("coupons-content").innerHTML = cats + `
       <p class="coupon-source">優惠券圖片與整理：${esc(TRIP_DATA.couponSourceName)}（<a href="${esc(TRIP_DATA.couponSourceUrl)}" target="_blank" rel="noopener">rabbitfunaround.com ↗</a>）。點「領取券」開啟官方領券頁，「使用說明」開啟詳細用法。</p>`;
@@ -439,15 +443,7 @@
       try { localStorage.setItem("hotelCollapsed", e.target.open ? "open" : "closed"); } catch (err) { /* ignore */ }
     });
 
-    // 折價券預設收合；保留上次展開狀態
-    try {
-      const couponCollapse = document.querySelector(".coupon-collapse");
-      if (couponCollapse && localStorage.getItem("couponCollapsed") === "open") couponCollapse.open = true;
-    } catch (e) { /* ignore */ }
-    document.querySelector(".coupon-collapse").addEventListener("toggle", function (e) {
-      try { localStorage.setItem("couponCollapsed", e.target.open ? "open" : "closed"); } catch (err) { /* ignore */ }
-    });
-
+    // 折價券改為各類別獨立收合（預設收合），無整體收合狀態需記憶
     document.getElementById("coupons-content").addEventListener("click", function (e) {
       const img = e.target.closest(".coupon-img");
       if (!img) return;
@@ -475,5 +471,13 @@
     renderHero();
     renderAll();
     bindEvents();
+    // 依本機日期跳到對應 day（MM/DD 比對 day.date；非遊玩日期停留最上面）
+    const now = new Date();
+    const mmdd = String(now.getMonth() + 1).padStart(2, "0") + "/" + String(now.getDate()).padStart(2, "0");
+    const today = TRIP_DATA.days.find(d => d.date === mmdd);
+    if (today) {
+      const el = document.getElementById(today.id);
+      if (el) el.scrollIntoView({ block: "start" });
+    }
   });
 })();

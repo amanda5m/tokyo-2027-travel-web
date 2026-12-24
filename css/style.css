@@ -756,6 +756,11 @@ body {
 .route-img { display: block; width: 100%; padding: 0; border: none; background: none; cursor: pointer; }
 .route-img img { width: 100%; max-width: 520px; border-radius: 8px; border: 1px solid var(--fuji-ice); display: block; }
 
+/* 騎車路線／替代方案子收合（v0.9.4） */
+.bike-sub-collapse { margin: 0.7rem 0; }
+.bike-sub-collapse summary { cursor: pointer; color: var(--fuji-deep); font-size: 1rem; font-weight: 700; }
+.bike-sub-collapse[open] summary { margin-bottom: 0.4rem; }
+
 /* 雨備 banner（v0.9.3） */
 .rain-banner { margin: 0.6rem 0; padding: 0.55rem 0.8rem; background: #e8f2fa; border-left: 3px solid var(--fuji-deep); border-radius: 6px; color: var(--fuji-deep); font-size: 0.85rem; font-weight: 600; }
 
@@ -1030,6 +1035,27 @@ a.coupon-chip { text-decoration: none; }
   font-weight: 700;
 }
 .coupon-src:hover { text-decoration: underline; }
+
+/* 折價券類別收合（v0.9.4） */
+.coupon-cat-collapse {
+  border: 1.5px solid rgba(46,95,138,0.28);
+  border-radius: 12px;
+  background: #fff;
+  overflow: hidden;
+  margin-bottom: 0.9rem;
+}
+.coupon-cat-collapse summary {
+  cursor: pointer;
+  padding: 0.6rem 0.9rem;
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: var(--fuji-navy);
+  user-select: none;
+  border-left: 4px solid var(--fuji-mid);
+}
+.coupon-cat-collapse summary:hover { background: var(--fuji-ice); }
+.coupon-cat-collapse[open] summary { border-bottom: 1px solid var(--fuji-ice); }
+.coupon-cat-collapse .coupon-grid { padding: 0.85rem 0.9rem; }
 
 /* 折價券收合（v0.9.3） */
 .coupon-collapse {
