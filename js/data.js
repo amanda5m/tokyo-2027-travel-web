@@ -1,4 +1,4 @@
-// 東京・富士 12 日行程資料（v0.7 — 整合 Notion 筆記＋全程雨備＋飯店訂單）
+// 東京・富士 12 日行程資料（v0.9.3 — 整合 Notion 筆記＋全程雨備＋飯店訂單＋逐日雨備行程 rainItems＋bike/雨備路線圖 bikeRoutes/bikeRainMaps）
 // 修改行程只需改此檔案，不用動版面
 const TRIP_DATA = {
   meta: {
