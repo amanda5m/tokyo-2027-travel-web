@@ -55,6 +55,14 @@ const TRIP_DATA = {
     taxRefund: { url: "https://youtu.be/AiAzC2_2tLE?si=sE86BsNZVVt0vv5q", label: "退稅筆記教學影片" }
   },
 
+  // 參與人員（id=代稱；from/to=參與起訖 MM/DD，供依身分過濾行程與逐日標註在場者）
+  participants: [
+    { id: "A", name: "翻車魚一生只愛迎戰斑馬", from: "02/18", to: "02/24" },
+    { id: "B", name: "屁股有一朵花", from: "02/18", to: "02/24" },
+    { id: "C", name: "母湯薯", from: "02/14", to: "02/25" },
+    { id: "D", name: "竭睿喵", from: "02/14", to: "02/25" }
+  ],
+
   days: [
     {
       id: "day1", date: "02/14", weekday: "日", title: "抵達・入住・巢鴨",

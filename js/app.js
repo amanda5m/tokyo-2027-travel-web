@@ -7,11 +7,13 @@
 
   const LS_KEY = "tokyo2027_state";
   const LS_NOTE_PREFIX = "tnote:";
+  const ACCESS_CODE = "fuji2027";
 
   // ---------- State ----------
   let state = {
     swapped: false,
-    rainDays: {}   // { day1: true, ... } per-day rain mode
+    rainDays: {},  // { day1: true, ... } per-day rain mode
+    person: null   // current viewer participant id (A/B/C/D); null = gated
   };
 
   function loadState() {
@@ -21,6 +23,7 @@
         const parsed = JSON.parse(raw);
         state.swapped = !!parsed.swapped;
         state.rainDays = (parsed.rainDays && typeof parsed.rainDays === "object") ? parsed.rainDays : {};
+        state.person = parsed.person || null;
       }
     } catch (e) { /* ignore */ }
   }
@@ -182,6 +185,12 @@
       </details>`;
   }
 
+  function presentHtml(day) {
+    const present = (TRIP_DATA.participants || []).filter(p => day.date >= p.from && day.date <= p.to);
+    if (!present.length) return "";
+    return `<div class="day-participants">👥 在場：${present.map(p => esc(p.name)).join("、")}</div>`;
+  }
+
   function renderDayCard(day, dayNum) {
     const rainOn = !!state.rainDays[day.id];
     const rainPlan = (day.rainItems && day.rainItems.length) ? day.rainItems : null;
@@ -223,6 +232,7 @@
             <span class="area">${esc(day.area)}</span>
             ${day.hotel ? `<span class="hotel-tag">🏨 ${esc(day.hotel)}</span>` : ""}
           </div>
+          ${presentHtml(day)}
           ${flightHtml}${hotelNote}${metroPass}${rainBtn}${swapBtn}${bike}
           ${rainBanner}
           <div class="timeline">${itemsHtml}</div>
@@ -271,7 +281,10 @@
         t = a.rainItems; a.rainItems = b.rainItems; b.rainItems = t;
       }
     }
-    container.innerHTML = days.map((d, i) => renderDayCard(d, i + 1)).join("");
+    // 依目前身分過濾可見天（A/B 僅 02/18–02/24；C/D 全程）；Day 編號保留原始序号
+    const p = (TRIP_DATA.participants || []).find(x => x.id === state.person);
+    const visible = p ? days.filter(d => d.date >= p.from && d.date <= p.to) : days;
+    container.innerHTML = visible.map(d => renderDayCard(d, days.indexOf(d) + 1)).join("");
   }
 
   function renderHotels() {
@@ -337,6 +350,21 @@
     document.getElementById("hero-title").innerHTML = `${esc(m.title)}<span>${esc(m.subtitle)}</span>`;
     document.getElementById("hero-dates").textContent = m.dates;
     document.getElementById("hero-tags").innerHTML = m.tags.map(t => `<span class="tag">${esc(t)}</span>`).join("");
+    renderHeroParticipants();
+  }
+
+  function renderHeroParticipants() {
+    const el = document.getElementById("hero-participants");
+    if (!el) return;
+    const groups = {};
+    (TRIP_DATA.participants || []).forEach(p => {
+      const k = p.from + "–" + p.to;
+      (groups[k] = groups[k] || []).push(p.name);
+    });
+    const keys = Object.keys(groups).sort();
+    const line = keys.map(k => `${k}：${groups[k].join("、")}`).join("｜");
+    el.innerHTML = `<span class="hero-people">👥 ${line}</span>` +
+      (state.person ? ` <button class="hero-switch" id="btn-switch" type="button">切換身分</button>` : "");
   }
 
   // ---------- Modal ----------
@@ -455,6 +483,55 @@
         card.querySelector(".coupon-src") ? card.querySelector(".coupon-src").href : ""
       );
     });
+
+    document.getElementById("gate-submit").addEventListener("click", submitGate);
+    document.getElementById("gate-code").addEventListener("keydown", function (e) { if (e.key === "Enter") submitGate(); });
+    document.getElementById("hero-participants").addEventListener("click", function (e) {
+      if (!e.target.closest(".hero-switch")) return;
+      state.person = null;
+      saveState();
+      renderAll();
+      renderHero();
+      showGate();
+    });
+  }
+
+  // ---------- Access gate ----------
+  function renderGatePeople() {
+    const el = document.getElementById("gate-people");
+    el.innerHTML = (TRIP_DATA.participants || []).map(p =>
+      `<label class="gate-person"><input type="radio" name="gate-person" value="${esc(p.id)}"> ${esc(p.name)}<span class="gate-period">${esc(p.from)}–${esc(p.to)}</span></label>`
+    ).join("");
+  }
+  function showGate() {
+    renderGatePeople();
+    document.getElementById("gate").classList.add("open");
+  }
+  function hideGate() {
+    document.getElementById("gate").classList.remove("open");
+  }
+  function submitGate() {
+    const code = document.getElementById("gate-code").value.trim();
+    const sel = document.querySelector('input[name="gate-person"]:checked');
+    const err = document.getElementById("gate-err");
+    if (code !== ACCESS_CODE) { err.hidden = false; err.textContent = "代碼不正確"; return; }
+    if (!sel) { err.hidden = false; err.textContent = "請選擇身分"; return; }
+    state.person = sel.value;
+    saveState();
+    err.hidden = true;
+    hideGate();
+    renderAll();
+    renderHero();
+    jumpToToday();
+  }
+  function jumpToToday() {
+    const now = new Date();
+    const mmdd = String(now.getMonth() + 1).padStart(2, "0") + "/" + String(now.getDate()).padStart(2, "0");
+    const today = TRIP_DATA.days.find(d => d.date === mmdd);
+    if (today) {
+      const el = document.getElementById(today.id);
+      if (el) el.scrollIntoView({ block: "start" });
+    }
   }
 
   // ---------- Init ----------
@@ -471,13 +548,11 @@
     renderHero();
     renderAll();
     bindEvents();
-    // 依本機日期跳到對應 day（MM/DD 比對 day.date；非遊玩日期停留最上面）
-    const now = new Date();
-    const mmdd = String(now.getMonth() + 1).padStart(2, "0") + "/" + String(now.getDate()).padStart(2, "0");
-    const today = TRIP_DATA.days.find(d => d.date === mmdd);
-    if (today) {
-      const el = document.getElementById(today.id);
-      if (el) el.scrollIntoView({ block: "start" });
+    if (state.person) {
+      hideGate();
+      jumpToToday();
+    } else {
+      showGate();
     }
   });
 })();
