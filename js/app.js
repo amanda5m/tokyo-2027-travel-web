@@ -74,7 +74,10 @@
 
   // stable id per item (swap-proof)
   function assignUids() {
-    TRIP_DATA.days.forEach(d => d.items.forEach((it, i) => { it.uid = d.id + "#" + i; }));
+    TRIP_DATA.days.forEach(d => {
+      d.items.forEach((it, i) => { it.uid = d.id + "#" + i; });
+      if (d.rainItems) d.rainItems.forEach((it, i) => { it.uid = d.id + "#r" + i; });
+    });
   }
 
   // ---------- Day card rendering ----------
@@ -144,7 +147,18 @@
         <td>${esc(s.hours)}</td>
         <td>${esc(s.note)}</td>
       </tr>`).join("");
-    const routes = TRIP_DATA.bikeRoutes.map(r => `<p>${esc(r)}</p>`).join("");
+    const routes = TRIP_DATA.bikeRoutes.map(r => `
+      <div class="bike-route">
+        <p class="bike-route-label">${esc(r.label)}</p>
+        <p class="bike-route-text">${esc(r.text)}</p>
+        <p class="bike-route-dist">📏 ${esc(r.dist)}</p>
+        ${r.img ? `<button class="route-img" data-label="${esc(r.label)}" type="button"><img src="${esc(r.img)}" alt="${esc(r.label)}" loading="lazy"></button>` : ""}
+      </div>`).join("");
+    const rainMaps = (TRIP_DATA.bikeRainMaps || []).map(r => `
+      <div class="bike-route">
+        <p class="bike-route-label">${esc(r.label)}</p>
+        ${r.img ? `<button class="route-img" data-label="${esc(r.label)}" type="button"><img src="${esc(r.img)}" alt="${esc(r.label)}" loading="lazy"></button>` : ""}
+      </div>`).join("");
     return `
       <details class="bike-collapse" ${day.bikeOpen ? "open" : ""}>
         <summary>🚲 河口湖腳踏車資訊（租車店比較・騎車路線・太冷／下雨替代）</summary>
@@ -158,13 +172,20 @@
             ${routes}
             <h4>🥶 太冷／下雨替代方案</h4>
             <p>${esc(TRIP_DATA.bikeColdAlt)}</p>
+            ${rainMaps}
           </div>
         </div>
       </details>`;
   }
 
   function renderDayCard(day, dayNum) {
-    const itemsHtml = day.items.map(it => getItemHtml(it, day.id)).join("");
+    const rainOn = !!state.rainDays[day.id];
+    const rainPlan = (day.rainItems && day.rainItems.length) ? day.rainItems : null;
+    const sourceItems = (rainOn && rainPlan) ? rainPlan : day.items;
+    const itemsHtml = sourceItems.map(it => getItemHtml(it, day.id)).join("");
+    const rainBanner = (rainOn && rainPlan)
+      ? `<div class="rain-banner">☔ 雨備模式：已切換為本日雨天行程（${rainPlan.length} 項・巴士／室內替代）</div>`
+      : "";
 
     const flightHtml = day.flight
       ? `<div class="flight-box"><div class="flight-row"><span class="flight-code">${esc(day.flight.split(" ")[0])}</span><span class="flight-route">${esc(day.flight.slice(day.flight.indexOf(" ") + 1))}</span></div></div>`
@@ -175,8 +196,8 @@
       ? `<div class="day-notes">${day.notes.map(n => `<div>· ${esc(n)}</div>`).join("")}</div>`
       : "";
 
-    const hasRainAlt = day.items.some(i => i.rainAlt);
-    const rainBtn = hasRainAlt
+    const hasRainPlan = (day.rainItems && day.rainItems.length) || day.items.some(i => i.rainAlt);
+    const rainBtn = hasRainPlan
       ? `<button class="rain-toggle ${state.rainDays[day.id] ? "on" : ""}" data-rain="${day.id}" type="button">☔ 雨備模式：${state.rainDays[day.id] ? "開" : "關"}</button>`
       : "";
     const swapBtn = day.swapGroup
@@ -199,6 +220,7 @@
             ${day.hotel ? `<span class="hotel-tag">🏨 ${esc(day.hotel)}</span>` : ""}
           </div>
           ${flightHtml}${hotelNote}${metroPass}${rainBtn}${swapBtn}${bike}
+          ${rainBanner}
           <div class="timeline">${itemsHtml}</div>
           ${notesHtml}
         </div>
@@ -242,6 +264,7 @@
         t = a.title; a.title = b.title; b.title = t;
         t = a.area; a.area = b.area; b.area = t;
         t = a.notes; a.notes = b.notes; b.notes = t;
+        t = a.rainItems; a.rainItems = b.rainItems; b.rainItems = t;
       }
     }
     container.innerHTML = days.map((d, i) => renderDayCard(d, i + 1)).join("");
@@ -302,7 +325,7 @@
       </div>`;
     }).join("");
     document.getElementById("coupons-content").innerHTML = cats + `
-      <p class="coupon-source">優惠券圖片與整理：${esc(TRIP_DATA.couponSourceName)}（<a href="${esc(TRIP_DATA.couponSourceUrl)}" target="_blank" rel="noopener">rabbitfunaround.com ↗</a>）。點「領取券」開啟官方领券頁，「使用說明」開啟詳細用法。</p>`;
+      <p class="coupon-source">優惠券圖片與整理：${esc(TRIP_DATA.couponSourceName)}（<a href="${esc(TRIP_DATA.couponSourceUrl)}" target="_blank" rel="noopener">rabbitfunaround.com ↗</a>）。點「領取券」開啟官方領券頁，「使用說明」開啟詳細用法。</p>`;
   }
 
   function renderHero() {
@@ -338,6 +361,10 @@
     showModal(html);
   }
 
+  function openMapImg(label, src) {
+    showModal(`<h4 class="modal-title">🗺 ${esc(label)}</h4><img class="modal-img" src="${esc(src)}" alt="${esc(label)}">`);
+  }
+
   // ---------- Events (bound ONCE at init; delegated on containers) ----------
   function bindEvents() {
     document.getElementById("day-nav").addEventListener("click", function (e) {
@@ -355,6 +382,8 @@
       if (swap) { doSwap(); return; }
       const rain = e.target.closest(".rain-toggle");
       if (rain) { doRainDay(rain.dataset.rain); return; }
+      const routeImg = e.target.closest(".route-img");
+      if (routeImg) { openMapImg(routeImg.dataset.label, routeImg.currentSrc || routeImg.src); return; }
       const pill = e.target.closest(".note-pill");
       if (pill) {
         noteUi.expanded = (noteUi.expanded === pill.dataset.uid) ? null : pill.dataset.uid;
@@ -408,6 +437,15 @@
     } catch (e) { /* ignore */ }
     document.querySelector(".hotel-collapse").addEventListener("toggle", function (e) {
       try { localStorage.setItem("hotelCollapsed", e.target.open ? "open" : "closed"); } catch (err) { /* ignore */ }
+    });
+
+    // 折價券預設收合；保留上次展開狀態
+    try {
+      const couponCollapse = document.querySelector(".coupon-collapse");
+      if (couponCollapse && localStorage.getItem("couponCollapsed") === "open") couponCollapse.open = true;
+    } catch (e) { /* ignore */ }
+    document.querySelector(".coupon-collapse").addEventListener("toggle", function (e) {
+      try { localStorage.setItem("couponCollapsed", e.target.open ? "open" : "closed"); } catch (err) { /* ignore */ }
     });
 
     document.getElementById("coupons-content").addEventListener("click", function (e) {

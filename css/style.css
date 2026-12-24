@@ -748,6 +748,17 @@ body {
 .bike-inner .bike-routes h4 { margin: 0.6rem 0 0.3rem; color: var(--fuji-deep); }
 .bike-inner .bike-routes p { margin: 0.25rem 0; }
 
+/* 騎車路線圖（v0.9.3） */
+.bike-route { margin: 0.7rem 0; padding: 0.6rem 0.7rem; background: #f7fbfd; border: 1px solid var(--fuji-ice); border-radius: 8px; }
+.bike-route-label { font-weight: 700; color: var(--fuji-deep); margin: 0 0 0.3rem; font-size: 0.88rem; }
+.bike-route-text { margin: 0 0 0.3rem; line-height: 1.5; }
+.bike-route-dist { margin: 0 0 0.45rem; color: #5b7a99; font-size: 0.8rem; font-weight: 600; }
+.route-img { display: block; width: 100%; padding: 0; border: none; background: none; cursor: pointer; }
+.route-img img { width: 100%; max-width: 520px; border-radius: 8px; border: 1px solid var(--fuji-ice); display: block; }
+
+/* 雨備 banner（v0.9.3） */
+.rain-banner { margin: 0.6rem 0; padding: 0.55rem 0.8rem; background: #e8f2fa; border-left: 3px solid var(--fuji-deep); border-radius: 6px; color: var(--fuji-deep); font-size: 0.85rem; font-weight: 600; }
+
 /* 行前筆記區 */
 .notes-section { background: #f2f7fb; padding: 2.6rem 0 2.2rem; }
 .notes-grid {
@@ -1019,6 +1030,24 @@ a.coupon-chip { text-decoration: none; }
   font-weight: 700;
 }
 .coupon-src:hover { text-decoration: underline; }
+
+/* 折價券收合（v0.9.3） */
+.coupon-collapse {
+  border: 1.5px solid rgba(46,95,138,0.28);
+  border-radius: 12px;
+  background: #fff;
+  overflow: hidden;
+}
+.coupon-summary {
+  cursor: pointer;
+  padding: 0.6rem 0.9rem;
+  font-weight: 700;
+  font-size: 0.92rem;
+  color: var(--fuji-navy);
+  user-select: none;
+}
+.coupon-summary:hover { background: var(--fuji-ice); }
+.coupon-inner { padding: 0.3rem 0.9rem 0.6rem; }
 
 @media (max-width: 620px) {
   .day-nav {
