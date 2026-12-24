@@ -264,7 +264,9 @@
 
   // ---------- Sections ----------
   function renderNav() {
-    const btns = TRIP_DATA.days.map((d, i) =>
+    const p = (TRIP_DATA.participants || []).find(x => x.id === state.person);
+    const days = p ? TRIP_DATA.days.filter(d => d.date >= p.from && d.date <= p.to) : TRIP_DATA.days;
+    const btns = days.map((d, i) =>
       `<button class="nav-btn" data-target="${d.id}" type="button"><span class="nav-day">Day ${i + 1}</span><span class="nav-date">${esc(d.date)}</span></button>`
     ).join("");
     const extra = `<button class="nav-btn nav-extra" data-target="sec-coupons" type="button">🎟 折價券</button>`;
@@ -289,10 +291,10 @@
         t = a.rainItems; a.rainItems = b.rainItems; b.rainItems = t;
       }
     }
-    // 依目前身分過濾可見天（A/B 僅 02/18–02/24；C/D 全程）；Day 編號保留原始序号
+    // 依目前身分過濾可見天（A/B 僅 02/18–02/24；C/D 全程）；Day 編號依可見順序重編（A/B Day1＝02/18）
     const p = (TRIP_DATA.participants || []).find(x => x.id === state.person);
     const visible = p ? days.filter(d => d.date >= p.from && d.date <= p.to) : days;
-    container.innerHTML = visible.map(d => renderDayCard(d, days.indexOf(d) + 1)).join("");
+    container.innerHTML = visible.map((d, i) => renderDayCard(d, i + 1)).join("");
   }
 
   function renderHotels() {
