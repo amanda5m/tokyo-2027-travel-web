@@ -141,7 +141,7 @@
       </div>`;
   }
 
-  function bikeHtml(day) {
+  function bikeHtml(day, rainOn) {
     const rows = TRIP_DATA.bikeShops.map(s => `
       <tr class="${s.rec ? "bike-rec" : ""}">
         <td>${esc(s.name)}${s.rec ? ' <span class="rec-tag">建議</span>' : ""}</td>
@@ -162,24 +162,28 @@
         <p class="bike-route-label">${esc(r.label)}</p>
         ${r.img ? `<button class="route-img" data-label="${esc(r.label)}" type="button"><img src="${esc(r.img)}" alt="${esc(r.label)}" loading="lazy"></button>` : ""}
       </div>`).join("");
+    // 雨備模式切換：關→騎車路線規劃；開→太冷／下雨替代方案（單一顯示）
+    const subHtml = rainOn
+      ? `<details class="bike-sub-collapse">
+              <summary>🥶 太冷／下雨替代方案</summary>
+              <p>${esc(TRIP_DATA.bikeColdAlt)}</p>
+              ${rainMaps}
+            </details>`
+      : `<details class="bike-sub-collapse">
+              <summary>🚲 騎車路線規劃</summary>
+              ${routes}
+            </details>`;
+    const headLabel = rainOn ? "租車店比較・太冷／下雨替代" : "租車店比較・騎車路線";
     return `
       <details class="bike-collapse" ${day.bikeOpen ? "open" : ""}>
-        <summary>🚲 河口湖腳踏車資訊（租車店比較・騎車路線・太冷／下雨替代）</summary>
+        <summary>🚲 河口湖腳踏車資訊（${headLabel}）</summary>
         <div class="bike-inner">
           <table class="bike-table">
             <thead><tr><th>店</th><th>位置</th><th>過夜價</th><th>營業時間</th><th>評語</th></tr></thead>
             <tbody>${rows}</tbody>
           </table>
           <div class="bike-routes">
-            <details class="bike-sub-collapse">
-              <summary>🚲 騎車路線規劃</summary>
-              ${routes}
-            </details>
-            <details class="bike-sub-collapse">
-              <summary>🥶 太冷／下雨替代方案</summary>
-              <p>${esc(TRIP_DATA.bikeColdAlt)}</p>
-              ${rainMaps}
-            </details>
+            ${subHtml}
           </div>
         </div>
       </details>`;
@@ -203,7 +207,12 @@
       return true;
     };
     const sourceItems = ((rainOn && rainPlan) ? rainPlan : day.items).filter(inWindow);
-    const itemsHtml = sourceItems.map(it => getItemHtml(it, day.id)).join("");
+    // 騎車資訊收合區錨定在「腳踏車環湖行程」項目下方；雨備開時錨定替代它的巴士／計程車項目（bikeAnchor）
+    const bikeBlock = day.bikeSection ? bikeHtml(day, rainOn) : "";
+    const itemsHtml = sourceItems.map(it => {
+      const h = getItemHtml(it, day.id);
+      return (bikeBlock && it.bikeAnchor) ? h + bikeBlock : h;
+    }).join("");
     const rainBanner = (rainOn && rainPlan)
       ? `<div class="rain-banner">☔ 雨備模式：已切換為本日雨天行程</div>`
       : "";
@@ -224,7 +233,6 @@
     const swapBtn = day.swapGroup
       ? `<button class="swap-toggle ${state.swapped ? "on" : ""}" data-swap="ab" type="button">⇄ 對調 Day 7↔8：${state.swapped ? "已對調" : "未對調"}</button>`
       : "";
-    const bike = day.bikeSection ? bikeHtml(day) : "";
 
     return `
       <div class="day-card" id="${day.id}">
@@ -241,7 +249,7 @@
             ${day.hotel ? `<span class="hotel-tag">🏨 ${esc(day.hotel)}</span>` : ""}
           </div>
           ${presentHtml(day)}
-          ${flightHtml}${hotelNote}${metroPass}${rainBtn}${swapBtn}${bike}
+          ${flightHtml}${hotelNote}${metroPass}${rainBtn}${swapBtn}
           ${rainBanner}
           <div class="timeline">${itemsHtml}</div>
           ${notesHtml}
