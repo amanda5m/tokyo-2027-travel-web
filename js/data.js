@@ -57,8 +57,8 @@ const TRIP_DATA = {
 
   // 參與人員（id=代稱；from/to=參與起訖 MM/DD，供依身分過濾行程與逐日標註在場者）
   participants: [
-    { id: "A", name: "翻車魚一生只愛迎戰斑馬", from: "02/18", to: "02/24" },
-    { id: "B", name: "屁股有一朵花", from: "02/18", to: "02/24" },
+    { id: "A", name: "翻車魚一生只愛迎戰斑馬", from: "02/18", to: "02/24", arrive: "20:00", depart: "09:00" },
+    { id: "B", name: "屁股有一朵花", from: "02/18", to: "02/24", arrive: "20:00", depart: "09:00" },
     { id: "C", name: "母湯薯", from: "02/14", to: "02/25" },
     { id: "D", name: "竭睿喵", from: "02/14", to: "02/25" }
   ],

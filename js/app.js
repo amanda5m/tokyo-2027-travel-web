@@ -188,13 +188,21 @@
   function presentHtml(day) {
     const present = (TRIP_DATA.participants || []).filter(p => day.date >= p.from && day.date <= p.to);
     if (!present.length) return "";
-    return `<div class="day-participants">👥 在場：${present.map(p => esc(p.name)).join("、")}</div>`;
+    return `<div class="day-participants">👥 閃亮登場：${present.map(p => esc(p.name)).join("、")}</div>`;
   }
 
   function renderDayCard(day, dayNum) {
     const rainOn = !!state.rainDays[day.id];
     const rainPlan = (day.rainItems && day.rainItems.length) ? day.rainItems : null;
-    const sourceItems = (rainOn && rainPlan) ? rainPlan : day.items;
+    // 個人邊界日過濾： arrival 日只留 >= arrive、departure 日只留 <= depart 的行程
+    const person = (TRIP_DATA.participants || []).find(x => x.id === state.person);
+    const inWindow = (it) => {
+      if (!person) return true;
+      if (day.date === person.from && person.arrive) return it.time >= person.arrive;
+      if (day.date === person.to && person.depart) return it.time <= person.depart;
+      return true;
+    };
+    const sourceItems = ((rainOn && rainPlan) ? rainPlan : day.items).filter(inWindow);
     const itemsHtml = sourceItems.map(it => getItemHtml(it, day.id)).join("");
     const rainBanner = (rainOn && rainPlan)
       ? `<div class="rain-banner">☔ 雨備模式：已切換為本日雨天行程</div>`
@@ -356,15 +364,10 @@
   function renderHeroParticipants() {
     const el = document.getElementById("hero-participants");
     if (!el) return;
-    const groups = {};
-    (TRIP_DATA.participants || []).forEach(p => {
-      const k = p.from + "–" + p.to;
-      (groups[k] = groups[k] || []).push(p.name);
-    });
-    const keys = Object.keys(groups).sort();
-    const line = keys.map(k => `${k}：${groups[k].join("、")}`).join("｜");
-    el.innerHTML = `<span class="hero-people">👥 ${line}</span>` +
-      (state.person ? ` <button class="hero-switch" id="btn-switch" type="button">切換身分</button>` : "");
+    const p = (TRIP_DATA.participants || []).find(x => x.id === state.person);
+    if (!p) { el.innerHTML = ""; return; }
+    el.innerHTML = `<span class="hero-people">👥 ${esc(p.name)}（${esc(p.from)}–${esc(p.to)}）</span> ` +
+      `<button class="hero-switch" id="btn-switch" type="button">切換身分</button>`;
   }
 
   // ---------- Modal ----------
