@@ -284,7 +284,7 @@ body {
 .day-number .day-date { font-size: 0.74rem; opacity: 0.95; font-weight: 600; }
 .day-number .day-week { font-size: 0.72rem; opacity: 0.85; font-weight: 600; }
 
-.day-content { padding: 1.7rem 1.9rem; }
+.day-content { padding: 1.7rem 1.9rem; min-width: 0; }
 
 .day-content h3 {
   font-size: 1.18rem;
@@ -397,6 +397,7 @@ body {
 
 /* Timeline */
 .timeline { display: flex; flex-direction: column; gap: 0.55rem; }
+.timeline > * { min-width: 0; }
 
 .tl-item {
   display: grid;
@@ -618,9 +619,13 @@ body {
   .nav-btn { font-size: 0.7rem; padding: 0.32rem 0.6rem; }
   .nav-btn .nav-date { font-size: 0.74rem; }
 
-  .day-card { grid-template-columns: 64px 1fr; }
+  .day-card { grid-template-columns: 52px 1fr; }
   .day-content { padding: 1.2rem 1.1rem; }
-  .day-number .day-num { font-size: 1.6rem; }
+  .day-number { padding: 1.1rem 0.25rem; }
+  .day-number .day-label { font-size: 0.6rem; letter-spacing: 0.12em; }
+  .day-number .day-num { font-size: 1.35rem; }
+  .day-number .day-date { font-size: 0.66rem; }
+  .day-number .day-week { font-size: 0.64rem; }
   .tl-item { grid-template-columns: 50px 1fr; }
   .hotel-table, .pass-table, .bike-table { font-size: 0.78rem; }
   .hotel-table th, .pass-table th, .bike-table th,
@@ -964,7 +969,7 @@ a.coupon-chip { text-decoration: none; }
   user-select: none;
 }
 .hotel-summary:hover { background: var(--fuji-ice); }
-.hotel-inner { padding: 0.3rem 0.9rem 0.6rem; }
+.hotel-inner { padding: 0.3rem 0.9rem 0.6rem; overflow-x: auto; }
 
 /* 折價券分類卡片（v0.9：rabbitfunaround 券圖） */
 .coupon-cat { margin-bottom: 1.4rem; }
