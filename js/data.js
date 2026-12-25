@@ -3,21 +3,21 @@
 // A／B 共用機場＋自由行時間軸（v0.9.13）
 const AB_TIMELINE = {
   "02/18": [
-    { time: "12:30", name: "出發前往桃園機場", type: "transport", stay: "", note: "國際線建議起飛前 2.5–3 小時抵達（JX804 15:00 起飛）", map: "桃園機場" },
-    { time: "15:00", name: "JX804 TPE 起飛", type: "flight", stay: "", note: "星宇航空 台北→成田", map: "" },
-    { time: "19:00", name: "JX804 落地 NRT", type: "flight", stay: "", note: "入境審查＋提行李約 1 小時", map: "成田機場" },
-    { time: "20:15", name: "N'EX／高速巴士 → 河口湖", type: "transport", stay: "", note: "N'EX 至東京站轉高速巴士，或直達巴士約 2.5 小時", map: "成田機場" },
-    { time: "22:30", name: "東橫 INN 富士河口湖大橋 Check-in", type: "hotel", stay: "", note: "移動日抵達入住", map: "東橫INN 富士河口湖大橋" }
+    { time: "12:30", name: "出發前往桃園機場", hideUi: true, type: "transport", stay: "", note: "國際線建議起飛前 2.5–3 小時抵達（JX804 15:00 起飛）", map: "桃園機場" },
+    { time: "15:00", name: "JX804 TPE 起飛", hideUi: true, type: "flight", stay: "", note: "星宇航空 台北→成田", map: "" },
+    { time: "19:00", name: "JX804 落地 NRT", hideUi: true, type: "flight", stay: "", note: "入境審查＋提行李約 1 小時", map: "成田機場" },
+    { time: "20:15", name: "N\'EX → Hotel Mystays Kanda", hideUi: true, type: "transport", stay: "", note: "N\'EX 至東京站約 45 分，再步行或計程車至飯店", map: "Hotel Mystays Kanda" },
+    { time: "21:30", name: "Hotel Mystays Kanda Check-in", hideUi: true, type: "hotel", stay: "", note: "移動日入住（與 C／D 同飯店）", map: "Hotel Mystays Kanda" }
   ],
   "02/24": [
-    { time: "07:30", name: "東橫 INN 檢查結帳", type: "hotel", stay: "", note: "", map: "東橫INN 富士河口湖大橋" },
-    { time: "08:00", name: "河口湖站 → 東京", type: "transport", stay: "", note: "預設：高速巴士（河口湖駅發）；富士急行特急僅於停駛時備援", map: "河口湖駅" },
-    { time: "10:15", name: "上野東照宮", type: "sight", stay: "1 小時", note: "神社本殿免費；之後自由安排", map: "上野東照宮" },
-    { time: "11:30", name: "自由行", type: "free", stay: "自由", note: "自由活動：阿美橫丁伴手禮、咖啡、東京車站；全員可自由約", map: "上野" },
-    { time: "17:00", name: "上野 → 成田機場（Skyliner）", type: "transport", stay: "", note: "京成 Skyliner 上野→成田約 41 分；建議起飛前 2 小時抵達機場", map: "上野駅" },
-    { time: "18:00", name: "成田機場 報到／寄艙", type: "transport", stay: "", note: "國際線 check-in 櫃檯起飛前 60 分鐘截止", map: "成田機場" },
-    { time: "20:10", name: "JX805 NRT 起飛", type: "flight", stay: "", note: "星宇航空 成田→台北", map: "" },
-    { time: "23:20", name: "JX805 TPE 落地", type: "flight", stay: "", note: "賦歸", map: "" }
+    { time: "07:30", name: "東橫 INN 檢查結帳", hideUi: true, type: "hotel", stay: "", note: "", map: "東橫INN 富士河口湖大橋" },
+    { time: "08:00", name: "河口湖站 → 東京", hideUi: true, type: "transport", stay: "", note: "預設：高速巴士（河口湖駅發）；富士急行特急僅於停駛時備援", map: "河口湖駅" },
+    { time: "10:15", name: "上野東照宮", hideUi: true, type: "sight", stay: "1 小時", note: "神社本殿免費；之後自由安排", map: "上野東照宮" },
+    { time: "11:30", name: "自由行", hideUi: true, type: "free", stay: "自由", note: "自由活動：阿美橫丁伴手禮、咖啡、東京車站；全員可自由約", map: "上野" },
+    { time: "17:00", name: "上野 → 成田機場（Skyliner）", hideUi: true, type: "transport", stay: "", note: "京成 Skyliner 上野→成田約 41 分；建議起飛前 2 小時抵達機場", map: "上野駅" },
+    { time: "18:00", name: "成田機場 報到／寄艙", hideUi: true, type: "transport", stay: "", note: "國際線 check-in 櫃檯起飛前 60 分鐘截止", map: "成田機場" },
+    { time: "20:10", name: "JX805 NRT 起飛", hideUi: true, type: "flight", stay: "", note: "星宇航空 成田→台北", map: "" },
+    { time: "23:20", name: "JX805 TPE 落地", hideUi: true, type: "flight", stay: "", note: "賦歸", map: "" }
   ]
 };
 

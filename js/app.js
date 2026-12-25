@@ -96,13 +96,15 @@
     const stay = item.stay ? `<span class="stay">停留 ${esc(item.stay)}</span>` : "";
     const ticket = item.ticket ? `<span class="ticket-tag">需門票</span>` : "";
     const note = item.note ? `<span class="note">${esc(item.note)}</span>` : "";
-    const mapLink = item.map ? `<a class="map-link" href="${mapUrl(item.map)}" target="_blank" rel="noopener">📍 地圖</a>` : "";
+    const mapLink = item.map && !item.hideUi ? `<a class="map-link" href="${mapUrl(item.map)}" target="_blank" rel="noopener">📍 地圖</a>` : "";
 
     // 備注欄：有內容預設收合（pill）；編輯中顯示 textarea＋儲存/取消
     const savedNote = getSavedNote(item.uid);
     const noteText = savedNote !== null ? savedNote : (item.noteDraft || "");
     let noteHtml = "";
-    if (noteUi.editing === item.uid) {
+    if (item.hideUi) {
+      // A／B 個人時間軸為固定內容：不顯示地圖／備注按鈕
+    } else if (noteUi.editing === item.uid) {
       noteHtml = `
           <textarea class="note-edit" data-uid="${esc(item.uid)}" rows="2" placeholder="輸入備注，編輯完點 💾 儲存">${esc(noteText)}</textarea>
           <button class="note-save-btn" data-uid="${esc(item.uid)}" type="button">💾 儲存</button>
