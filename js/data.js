@@ -4,7 +4,7 @@
 const AB_TIMELINE = {
   "02/18": [
     { time: "12:30", stayMin: 0, gapMin: 150, name: "出發前往桃園機場", type: "transport", stay: "", note: "國際線建議起飛前 2.5–3 小時抵達（JX804 15:00 起飛）", map: "桃園機場", hideUi: true },
-    { time: "15:00", stayMin: 0, gapMin: 240, name: "JX804 TPE 起飛", type: "flight", stay: "", note: "星宇航空 台北→成田", map: "JX804 TPE 起飛", hideUi: true },
+    { time: "15:00", stayMin: 0, gapMin: 240, name: "JX804 TPE 起飛", type: "flight", stay: "", note: "星宇航空 台北→成田", map: "", hideUi: true },
     { time: "19:00", stayMin: 0, gapMin: 75, name: "JX804 落地 NRT", type: "flight", stay: "", note: "入境審查＋提行李約 1 小時", map: "成田機場", hideUi: true },
     { time: "20:15", stayMin: 0, gapMin: 75, name: "N'EX → Hotel Mystays Kanda", type: "transport", stay: "", note: "N'EX 至東京站約 45 分，再步行或計程車至飯店", map: "Hotel Mystays Kanda", hideUi: true },
     { time: "21:30", stayMin: 0, gapMin: 0, name: "Hotel Mystays Kanda Check-in", type: "hotel", stay: "", note: "移動日入住（與 C／D 同飯店）", map: "Hotel Mystays Kanda", hideUi: true }
@@ -12,11 +12,11 @@ const AB_TIMELINE = {
   "02/24": [
     { time: "07:30", stayMin: 0, gapMin: 30, name: "東橫 INN 檢查結帳", type: "hotel", stay: "", note: "", map: "東橫INN 富士河口湖大橋", hideUi: true },
     { time: "08:00", stayMin: 0, gapMin: 135, name: "河口湖站 → 東京", type: "transport", stay: "", note: "預設：高速巴士（河口湖駅發）；富士急行特急僅於停駛時備援", map: "河口湖駅", hideUi: true },
-    { time: "10:15", stayMin: 0, gapMin: 405, name: "自由行", type: "sight", stay: "", note: "自由活動：阿美橫丁伴手禮、咖啡、東京車站；全員可自由約", map: "上野東照宮", hideUi: true },
-    { time: "17:00", stayMin: 0, gapMin: 60, name: "上野 → 成田機場（Skyliner）", type: "free", stay: "", note: "京成 Skyliner 上野→成田約 41 分；建議起飛前 2 小時抵達機場", map: "上野", hideUi: true },
-    { time: "18:00", stayMin: 0, gapMin: 130, name: "成田機場 報到／寄艙", type: "transport", stay: "", note: "國際線 check-in 櫃檯起飛前 60 分鐘截止", map: "上野駅", hideUi: true },
-    { time: "20:10", stayMin: 0, gapMin: 190, name: "JX805 NRT 起飛", type: "transport", stay: "", note: "星宇航空 成田→台北", map: "成田機場", hideUi: true },
-    { time: "23:20", stayMin: 0, gapMin: 0, name: "JX805 TPE 落地", type: "flight", stay: "", note: "賦歸", map: "JX805 TPE 落地", hideUi: true }
+    { time: "10:15", stayMin: 0, gapMin: 405, name: "自由行", type: "sight", stay: "", note: "自由活動：阿美橫丁伴手禮、咖啡、東京車站；全員可自由約", map: "上野", hideUi: true },
+    { time: "17:00", stayMin: 0, gapMin: 60, name: "上野 → 成田機場（Skyliner）", type: "free", stay: "", note: "京成 Skyliner 上野→成田約 41 分；建議起飛前 2 小時抵達機場", map: "上野駅", hideUi: true },
+    { time: "18:00", stayMin: 0, gapMin: 130, name: "成田機場 報到／寄艙", type: "transport", stay: "", note: "國際線 check-in 櫃檯起飛前 60 分鐘截止", map: "成田機場", hideUi: true },
+    { time: "20:10", stayMin: 0, gapMin: 190, name: "JX805 NRT 起飛", type: "transport", stay: "", note: "星宇航空 成田→台北", map: "", hideUi: true },
+    { time: "23:20", stayMin: 0, gapMin: 0, name: "JX805 TPE 落地", type: "flight", stay: "", note: "賦歸", map: "", hideUi: true }
   ]
 };
 
@@ -144,11 +144,11 @@ const TRIP_DATA = {
       rainItems: [
         { time: "08:00", stayMin: 0, gapMin: 46, name: "APA 飯店出發", type: "transport", stay: "", note: "JR 中央線 大塚→川越 approx 46 分", map: "APA Hotel Yamanote Otsuka Eki Tower" },
         { time: "08:46", stayMin: 10, gapMin: 14, name: "川越車站", type: "transport", stay: "10 分鐘", note: "", map: "川越駅" },
-        { time: "09:10", stayMin: 60, gapMin: 89, name: "川越冰川神社", type: "shop", stay: "1 小時", note: "主要目標，雨大速去速回", map: "川越一番街" },
-        { time: "11:39", stayMin: 60, gapMin: 5, name: "川越一番街 藏造老屋街道", type: "shop", stay: "1 小時", note: "午餐＋老街+咖啡廳", map: "菓子屋横丁" },
-        { time: "12:44", stayMin: 60, gapMin: 3, name: "Atre 川越", type: "shop", stay: "1 小時", note: "", map: "川越一番街" },
-        { time: "13:47", stayMin: 120, gapMin: 50, name: "EQUiA 川越", type: "sight", stay: "2 小時", note: "", map: "大正浪漫夢通" },
-        { time: "16:37", stayMin: 0, gapMin: 0, name: "APA 飯店-山手大塚站塔", type: "sight", stay: "", note: "返回", map: "川越熊野神社" }
+        { time: "09:10", stayMin: 60, gapMin: 89, name: "川越冰川神社", type: "shop", stay: "1 小時", note: "主要目標，雨大速去速回", map: "川越冰川神社" },
+        { time: "11:39", stayMin: 60, gapMin: 5, name: "川越一番街 藏造老屋街道", type: "shop", stay: "1 小時", note: "午餐＋老街+咖啡廳", map: "川越一番街" },
+        { time: "12:44", stayMin: 60, gapMin: 3, name: "Atre 川越", type: "shop", stay: "1 小時", note: "", map: "Atre 川越" },
+        { time: "13:47", stayMin: 120, gapMin: 50, name: "EQUiA 川越", type: "sight", stay: "2 小時", note: "", map: "EQUiA 川越" },
+        { time: "16:37", stayMin: 0, gapMin: 0, name: "APA 飯店-山手大塚站塔", type: "sight", stay: "", note: "返回", map: "APA Hotel Yamanote Otsuka Eki Tower" }
       ]
     },
     {
@@ -191,11 +191,11 @@ const TRIP_DATA = {
       notes: [],
       rainItems: [
         { time: "09:00", stayMin: 0, gapMin: 15, name: "APA 飯店出發", type: "transport", stay: "", note: "", map: "APA Hotel Yamanote Otsuka Eki Tower" },
-        { time: "09:15", stayMin: 60, gapMin: 15, name: "都電荒川線", type: "sight", stay: "1 小時", note: "搭路面電車哪邊雨小就下去逛，雨很大就做電車繞一圈。(大塚站出發)", map: "飛鳥山公園" },
-        { time: "10:30", stayMin: 60, gapMin: 30, name: "飛鳥山公園", type: "meal", stay: "1 小時", note: "", map: "国王製麺 王子" },
-        { time: "12:00", stayMin: 60, gapMin: 40, name: "國王製麵", type: "sight", stay: "1 小時", note: "早餐／午餐", map: "王子神社 北區" },
-        { time: "13:40", stayMin: 30, gapMin: 70, name: "王子神社（帶傘）", type: "sight", stay: "30 分鐘", note: "露天神社；雨大縮短", map: "王子稲荷神社" },
-        { time: "15:20", stayMin: 30, gapMin: 45, name: "東池袋四丁目 - 往回搭，去池袋西友超市", type: "hotel", stay: "30 分鐘", note: "", map: "APA Hotel Yamanote Otsuka Eki Tower" }
+        { time: "09:15", stayMin: 60, gapMin: 15, name: "都電荒川線", type: "sight", stay: "1 小時", note: "搭路面電車哪邊雨小就下去逛，雨很大就做電車繞一圈。(大塚站出發)", map: "都電荒川線 大塚駅" },
+        { time: "10:30", stayMin: 60, gapMin: 30, name: "飛鳥山公園", type: "meal", stay: "1 小時", note: "", map: "飛鳥山公園" },
+        { time: "12:00", stayMin: 60, gapMin: 40, name: "國王製麵", type: "sight", stay: "1 小時", note: "早餐／午餐", map: "国王製麺 王子" },
+        { time: "13:40", stayMin: 30, gapMin: 70, name: "王子神社（帶傘）", type: "sight", stay: "30 分鐘", note: "露天神社；雨大縮短", map: "王子神社 北區" },
+        { time: "15:20", stayMin: 30, gapMin: 45, name: "東池袋四丁目 - 往回搭，去池袋西友超市", type: "hotel", stay: "30 分鐘", note: "", map: "西友超市 池袋" }
       ]
     },
     {
@@ -219,10 +219,10 @@ const TRIP_DATA = {
       rainItems: [
         { time: "08:00", stayMin: 0, gapMin: 34, name: "APA 飯店 檢查結帳", type: "hotel", stay: "", note: "行李搬運至神田", map: "APA Hotel Yamanote Otsuka Eki Tower" },
         { time: "08:34", stayMin: 20, gapMin: 19, name: "Hotel Mystays Kanda", type: "hotel", stay: "20 分鐘", note: "Check-in／寄行李", map: "Hotel Mystays Kanda" },
-        { time: "09:13", stayMin: 180, gapMin: 96, name: "東京巨蛋 City（室內）", type: "sight", stay: "3 小時", note: "庭園改室內購物＋午餐", map: "神田神社" },
-        { time: "13:49", stayMin: 90, gapMin: 29, name: "東京站一番街", type: "shop", stay: "1.5 小時", note: "拉麵 street＋伴手禮", map: "東京ドーム" },
-        { time: "15:48", stayMin: 30, gapMin: 29, name: "八重洲地下街", type: "shop", stay: "30 分鐘", note: "", map: "東京駅一番街" },
-        { time: "16:47", stayMin: 45, gapMin: 128, name: "KITTE 丸之內", type: "sight", stay: "45 分鐘", note: "東京車站直結地標建築", map: "日枝神社 永田町" },
+        { time: "09:13", stayMin: 180, gapMin: 96, name: "東京巨蛋 City（室內）", type: "sight", stay: "3 小時", note: "庭園改室內購物＋午餐", map: "東京ドーム" },
+        { time: "13:49", stayMin: 90, gapMin: 29, name: "東京站一番街", type: "shop", stay: "1.5 小時", note: "拉麵 street＋伴手禮", map: "東京駅一番街" },
+        { time: "15:48", stayMin: 30, gapMin: 29, name: "八重洲地下街", type: "shop", stay: "30 分鐘", note: "", map: "八重洲地下街" },
+        { time: "16:47", stayMin: 45, gapMin: 128, name: "KITTE 丸之內", type: "sight", stay: "45 分鐘", note: "東京車站直結地標建築", map: "KITTE 丸之內" },
         { time: "19:40", stayMin: 0, gapMin: 0, name: "Hotel Mystays Kanda", type: "hotel", stay: "", note: "返回", map: "Hotel Mystays Kanda" }
       ]
     },
@@ -230,7 +230,7 @@ const TRIP_DATA = {
       id: "day6", date: "02/19", weekday: "五", title: "烏森神社・臺場",
       area: "千代田區 → 港區 → 江東區", hotel: "Hotel Mystays Kanda",
       items: [
-        { time: "08:00", stayMin: 0, gapMin: 10, name: "Hotel Mystays Kanda 出發", type: "transport", stay: "", note: "", map: "Hotel Mystays Kanda 出發" },
+        { time: "08:00", stayMin: 0, gapMin: 10, name: "Hotel Mystays Kanda 出發", type: "transport", stay: "", note: "", map: "Hotel Mystays Kanda" },
         { time: "08:10", stayMin: 30, gapMin: 20, name: "烏森神社", type: "sight", stay: "30 分鐘", note: "勝運之神", map: "烏森神社" },
         { time: "09:00", stayMin: 45, gapMin: 50, name: "赤坂冰川神社", type: "sight", stay: "45 分鐘", note: "", map: "赤坂冰川神社" },
         { time: "10:35", stayMin: 30, gapMin: 3, name: "台場 海濱", type: "sight", stay: "30 分鐘", note: "", map: "台場 海濱" },
@@ -241,11 +241,11 @@ const TRIP_DATA = {
       ],
       notes: ["臺場本身多室內商城；雨天加逛 DiverCity／Aqua City／JO-TERRACE"],
       rainItems: [
-        { time: "08:00", stayMin: 0, gapMin: 10, name: "Hotel Mystays Kanda 出發", type: "transport", stay: "", note: "", map: "Hotel Mystays Kanda 出發" },
-        { time: "08:10", stayMin: 30, gapMin: 20, name: "烏森神社（帶傘）", type: "sight", stay: "30 分鐘", note: "參拜時間短，影響小", map: "烏森神社（帶傘）" },
-        { time: "09:00", stayMin: 45, gapMin: 75, name: "赤坂冰川神社（帶傘）", type: "sight", stay: "45 分鐘", note: "", map: "赤坂冰川神社（帶傘）" },
-        { time: "11:00", stayMin: 120, gapMin: 3, name: "DiverCity Tokyo Plaza（室內）", type: "shop", stay: "2 小時", note: "", map: "DiverCity Tokyo Plaza（室內）" },
-        { time: "13:03", stayMin: 90, gapMin: 5, name: "Aqua City／JO-TERRACE（室內）", type: "shop", stay: "1.5 小時", note: "", map: "Aqua City／JO-TERRACE（室內）" },
+        { time: "08:00", stayMin: 0, gapMin: 10, name: "Hotel Mystays Kanda 出發", type: "transport", stay: "", note: "", map: "Hotel Mystays Kanda" },
+        { time: "08:10", stayMin: 30, gapMin: 20, name: "烏森神社（帶傘）", type: "sight", stay: "30 分鐘", note: "參拜時間短，影響小", map: "烏森神社" },
+        { time: "09:00", stayMin: 45, gapMin: 75, name: "赤坂冰川神社（帶傘）", type: "sight", stay: "45 分鐘", note: "", map: "赤坂冰川神社" },
+        { time: "11:00", stayMin: 120, gapMin: 3, name: "DiverCity Tokyo Plaza（室內）", type: "shop", stay: "2 小時", note: "", map: "DiverCity 台場" },
+        { time: "13:03", stayMin: 90, gapMin: 5, name: "Aqua City／JO-TERRACE（室內）", type: "shop", stay: "1.5 小時", note: "", map: "Aqua City 台場" },
         { time: "14:38", stayMin: 120, gapMin: 25, name: "DECKS Tokyo Beach", type: "shop", stay: "2 小時", note: "", map: "DECKS Tokyo Beach" },
         { time: "17:03", stayMin: 0, gapMin: 0, name: "Hotel Mystays Kanda", type: "hotel", stay: "", note: "返回", map: "Hotel Mystays Kanda" }
       ]
@@ -259,7 +259,7 @@ const TRIP_DATA = {
         { time: "08:30", stayMin: 30, gapMin: 23, name: "Okubohoteruhawai", type: "hotel", stay: "30 分鐘", note: "Check-in／寄行李（澀谷）", map: "Okubohoteruhawai 澀谷" },
         { time: "09:23", stayMin: 60, gapMin: 37, name: "明治神宮", type: "sight", stay: "1 小時", note: "", map: "明治神宮",
           rainAlt: {"name":"澀谷室内（109／Hikarie）","note":"森林神社雨天濕滑；改澀谷室內購物"} },
-        { time: "11:00", stayMin: 45, gapMin: 15, name: "澀谷PARCO", type: "sight", stay: "45 分鐘", note: "", map: "赤坂冰川神社",
+        { time: "11:00", stayMin: 45, gapMin: 15, name: "澀谷PARCO", type: "sight", stay: "45 分鐘", note: "", map: "澀谷 PARCO",
           rainAlt: {"name":"赤坂冰川神社（帶傘）","note":"露天参道；雨大縮短"} },
         { time: "12:00", stayMin: 0, gapMin: 0, name: "Okubohoteruhawai", type: "hotel", stay: "", note: "午餐＋返回", map: "Okubohoteruhawai 澀谷" }
       ],
@@ -268,9 +268,9 @@ const TRIP_DATA = {
         { time: "08:00", stayMin: 0, gapMin: 30, name: "Hotel Mystays Kanda 出發", type: "transport", stay: "", note: "", map: "Hotel Mystays Kanda" },
         { time: "08:30", stayMin: 30, gapMin: 23, name: "Okubohoteruhawai", type: "hotel", stay: "30 分鐘", note: "Check-in／寄行李（澀谷）", map: "Okubohoteruhawai 澀谷" },
         { time: "09:23", stayMin: 90, gapMin: 7, name: "澀谷 109／Hikarie", type: "shop", stay: "1.5 小時", note: "", map: "澀谷ヒカリエ" },
-        { time: "11:00", stayMin: 60, gapMin: 7, name: "星巴克 澀谷TSUTAYA店", type: "sight", stay: "1 小時", note: "", map: "赤坂冰川神社" },
-        { time: "12:07", stayMin: 120, gapMin: 15, name: "澀谷 SKY(訂票)", type: "hotel", stay: "2 小時", note: "", map: "Okubohoteruhawai 澀谷" },
-        { time: "14:22", stayMin: 0, gapMin: 0, name: "Okubohoteruhawai", type: "hotel", stay: "", note: "午餐＋返回", map: "Okubohoteruhawai" }
+        { time: "11:00", stayMin: 60, gapMin: 7, name: "星巴克 澀谷TSUTAYA店", type: "sight", stay: "1 小時", note: "", map: "Starbucks 澀谷TSUTAYA店" },
+        { time: "12:07", stayMin: 120, gapMin: 15, name: "澀谷 SKY(訂票)", type: "hotel", stay: "2 小時", note: "", map: "澀谷 SKY" },
+        { time: "14:22", stayMin: 0, gapMin: 0, name: "Okubohoteruhawai", type: "hotel", stay: "", note: "午餐＋返回", map: "Okubohoteruhawai 澀谷" }
       ]
     },
     {
@@ -294,7 +294,7 @@ const TRIP_DATA = {
         { time: "11:00", stayMin: 60, gapMin: 0, name: "吉祥寺 Harmonica Yokocho", type: "shop", stay: "1 小時", note: "有頂棚巷弄食堂街；湖邊散步改室內", map: "Harmonica Yokocho 吉祥寺" },
         { time: "12:00", stayMin: 60, gapMin: 2, name: "吉祥寺 Petit 村", type: "shop", stay: "1 小時", note: "", map: "吉祥寺 Petit 村" },
         { time: "13:02", stayMin: 60, gapMin: 3, name: "吉祥寺 SUN ROAD 商店街", type: "shop", stay: "1 小時", note: "午餐＋商店街", map: "吉祥寺 SUN ROAD" },
-        { time: "14:05", stayMin: 60, gapMin: 26, name: "Kirarina 京王吉祥", type: "shop", stay: "1 小時", note: "", map: "コピス吉祥寺" },
+        { time: "14:05", stayMin: 60, gapMin: 26, name: "Kirarina 京王吉祥", type: "shop", stay: "1 小時", note: "", map: "Kirarina 京王吉祥" },
         { time: "15:31", stayMin: 0, gapMin: 0, name: "Okubohoteruhawai", type: "hotel", stay: "", note: "返回", map: "Okubohoteruhawai 澀谷" }
       ]
     },
@@ -333,8 +333,8 @@ const TRIP_DATA = {
         { time: "06:00", stayMin: 0, gapMin: 6, name: "Okubohoteruhawai 出發", type: "transport", stay: "", note: "今天最早出發", map: "Okubohoteruhawai 澀谷" },
         { time: "06:06", stayMin: 0, gapMin: 98, name: "新宿站", type: "transport", stay: "", note: "預設：高速巴士（バスタ新宿 4F 發）", map: "新宿駅" },
         { time: "07:44", stayMin: 10, gapMin: 12, name: "河口湖站", type: "transport", stay: "10 分鐘", note: "高速巴士 approx 1h45m", map: "河口湖駅" },
-        { time: "08:06", stayMin: 60, gapMin: 84, name: "河口湖遊覽船（小雨仍開）", type: "sight", stay: "1 小時", note: "強風停開；小雨可搭", map: "河口湖 ミュージアム" },
-        { time: "10:30", stayMin: 90, gapMin: 30, name: "河口湖 Muse Museum（室內）", type: "ticket", stay: "1.5 小時", note: "濃霧／雨天看不到富士；改站附近美術館；冬季 10:30 開館", map: "河口湖遊覧船" },
+        { time: "08:06", stayMin: 60, gapMin: 84, name: "河口湖遊覽船（小雨仍開）", type: "sight", stay: "1 小時", note: "強風停開；小雨可搭", map: "河口湖遊覧船" },
+        { time: "10:30", stayMin: 90, gapMin: 30, name: "河口湖 Muse Museum（室內）", type: "ticket", stay: "1.5 小時", note: "濃霧／雨天看不到富士；改站附近美術館；冬季 10:30 開館", map: "河口湖 ミュージアム" },
         { time: "12:30", stayMin: 60, gapMin: 0, name: "河口湖天上山公園（室內替代）", type: "sight", stay: "1 小時", note: "纜車強風／雷雨停開；改 Muse Museum 或商店街", map: "河口湖天上山公園" },
         { time: "13:30", stayMin: 60, gapMin: -30, name: "ほうとう 不動 河口湖站前店", type: "meal", stay: "1 小時", note: "餺飥 午餐（室內）", map: "ほうとう不動 河口湖駅前店" },
         { time: "14:00", stayMin: 0, gapMin: 30, name: "河口湖站 搭紅線周遊巴士", type: "bus", stay: "", note: "¥570・約 27 分・15 分一班；刷 Suica 可搭。替代腳踏車環湖", map: "河口湖駅" },
@@ -356,11 +356,11 @@ const TRIP_DATA = {
         { time: "12:30", stayMin: 300, gapMin: 10, name: "富士急樂園", type: "ticket", stay: "5 小時", note: "富士急 2 日券 ¥2,500（含特急）", map: "富士急ハイランド", ticket: true,
           noteDraft: "2 日券 ¥2,500 含富士急行線特急搭乘（新宿↔河口湖）；人氣：Dodonpa、Takabisha、Eejanaika；2 月屬淡季排隊較短，但部分設施可能歲修，出發前查官網運轉情報",
           rainAlt: {"name":"富士急室內設施＋屋簷區","note":"小雨正常營運；強風／雷停雲霄飛車"} },
-        { time: "17:40", stayMin: 20, gapMin: 35, name: "金鳥居", type: "sight", stay: "20 分鐘", note: "富士山駅步行約5分；鳥居框富士山拍照點（吉田口一之鳥居）", map: "大池公園 富士宮",
+        { time: "17:40", stayMin: 20, gapMin: 35, name: "金鳥居", type: "sight", stay: "20 分鐘", note: "富士山駅步行約5分；鳥居框富士山拍照點（吉田口一之鳥居）", map: "金鳥居 富士吉田市",
           rainAlt: {"name":"大池公園（帶傘）","note":"公園散步；煙火為必看項目"} },
         { time: "18:35", stayMin: 60, gapMin: 25, name: "大池公園", type: "sight", stay: "1 小時", note: "", map: "大池公園 富士宮" },
-        { time: "20:00", stayMin: 20, gapMin: 20, name: "大池公園 煙火", type: "hotel", stay: "20 分鐘", note: "20:00–20:20 施放；不管有無下雨都要看（除非煙火取消，前一晚再確認）", map: "東橫INN 富士河口湖大橋" },
-        { time: "20:40", stayMin: 0, gapMin: 0, name: "東橫 INN 富士河口湖大橋", type: "hotel", stay: "", note: "返回", map: "東橫 INN 富士河口湖大橋" }
+        { time: "20:00", stayMin: 20, gapMin: 20, name: "大池公園 煙火", type: "hotel", stay: "20 分鐘", note: "20:00–20:20 施放；不管有無下雨都要看（除非煙火取消，前一晚再確認）", map: "大池公園 富士宮" },
+        { time: "20:40", stayMin: 0, gapMin: 0, name: "東橫 INN 富士河口湖大橋", type: "hotel", stay: "", note: "返回", map: "東橫INN 富士河口湖大橋" }
       ],
       notes: [
         "北口本宮不在環湖巴士 Red/Green/Blue 三線，需另買單程票 approx ¥570",
@@ -368,14 +368,14 @@ const TRIP_DATA = {
         "大池公園晚間 20:00–20:20 施放煙火——不管有無下雨都要看（除非煙火取消，前一晚再確認）"
       ],
       rainItems: [
-        { time: "08:00", stayMin: 0, gapMin: 15, name: "歸還腳踏車", type: "transport", stay: "", note: "還車至租車店，後從河口湖站出發（計程車） — 計程車約 10–15 分（飯店 → 神社）；全線可刷 Suica／交通卡", map: "東橫INN 富士河口湖大橋" },
+        { time: "08:00", stayMin: 0, gapMin: 15, name: "歸還腳踏車", type: "transport", stay: "", note: "還車至租車店，後從河口湖站出發（計程車） — 計程車約 10–15 分（飯店 → 神社）；全線可刷 Suica／交通卡", map: "歸還腳踏車" },
         { time: "08:15", stayMin: 60, gapMin: 15, name: "北口本宮富士淺間神社", type: "sight", stay: "1 小時", note: "① 清晨參拜／巨木參天", map: "北口本宮冨士浅間神社" },
         { time: "09:30", stayMin: 0, gapMin: 30, name: "神社 → 富士急樂園", type: "bus", stay: "", note: "② 巴士／計程車約 10 分", map: "富士急ハイランド" },
         { time: "10:00", stayMin: 300, gapMin: 0, name: "富士急樂園", type: "ticket", stay: "5 小時", note: "主題樂園／雲霄飛車遊玩；小雨正常營運，強風／雷停雲霄飛車", map: "富士急ハイランド", ticket: true },
-        { time: "15:00", stayMin: 20, gapMin: 35, name: "金鳥居", type: "bus", stay: "20 分鐘", note: "富士山駅步行約5分；鳥居框富士山拍照點（吉田口一之鳥居）", map: "下吉田駅" },
-        { time: "15:55", stayMin: 60, gapMin: 185, name: "大池公園", type: "shop", stay: "1 小時", note: "公園散步；煙火為必看項目", map: "本町商店街 下吉田" },
-        { time: "20:00", stayMin: 20, gapMin: 20, name: "大池公園 煙火", type: "bus", stay: "20 分鐘", note: "20:00–20:20 施放；不管有無下雨都要看（除非煙火取消，前一晚再確認）", map: "河口湖駅" },
-        { time: "20:40", stayMin: 0, gapMin: 0, name: "東橫 INN 富士河口湖大橋", type: "sight", stay: "", note: "返回", map: "大池公園 富士宮" }
+        { time: "15:00", stayMin: 20, gapMin: 35, name: "金鳥居", type: "bus", stay: "20 分鐘", note: "富士山駅步行約5分；鳥居框富士山拍照點（吉田口一之鳥居）", map: "金鳥居 富士吉田市" },
+        { time: "15:55", stayMin: 60, gapMin: 185, name: "大池公園", type: "shop", stay: "1 小時", note: "公園散步；煙火為必看項目", map: "大池公園 富士宮" },
+        { time: "20:00", stayMin: 20, gapMin: 20, name: "大池公園 煙火", type: "bus", stay: "20 分鐘", note: "20:00–20:20 施放；不管有無下雨都要看（除非煙火取消，前一晚再確認）", map: "大池公園 富士宮" },
+        { time: "20:40", stayMin: 0, gapMin: 0, name: "東橫 INN 富士河口湖大橋", type: "sight", stay: "", note: "返回", map: "東橫INN 富士河口湖大橋" }
       ]
     },
     {
@@ -407,11 +407,11 @@ const TRIP_DATA = {
       rainItems: [
         { time: "07:30", stayMin: 0, gapMin: 30, name: "東橫 INN 檢查結帳", type: "hotel", stay: "", note: "", map: "東橫INN 富士河口湖大橋" },
         { time: "08:00", stayMin: 0, gapMin: 240, name: "河口湖站 → 東京", type: "transport", stay: "", note: "預設：高速巴士（河口湖駅發）；富士急行特急僅於巴士停駛時備援", map: "河口湖駅" },
-        { time: "12:00", stayMin: 90, gapMin: 15, name: "木曾路 上野店", type: "sight", stay: "1.5 小時", note: "しゃぶしゃぶ 午市 11:00-15:00（週三）可預約；室內餐廳", map: "上野動物園" },
-        { time: "13:45", stayMin: 90, gapMin: 15, name: "阿美橫丁", type: "meal", stay: "1.5 小時", note: "部分有屋簷；雨大改淺草演芸場（落語魔術 approx ¥3,500）", map: "木曽路 上野店" },
-        { time: "15:30", stayMin: 90, gapMin: 0, name: "松坂屋 上野店", type: "shop", stay: "1.5 小時", note: "", map: "阿美橫丁" },
-        { time: "17:00", stayMin: 60, gapMin: 0, name: "PARCO_ya 上野", type: "sight", stay: "1 小時", note: "與松坂屋天橋相連；B1-5F 10:00-20:00", map: "東京晴空塔" },
-        { time: "18:00", stayMin: 0, gapMin: 0, name: "APA 飯店 上野御徒町 駅前", type: "shop", stay: "", note: "Check-in（預設，可改）", map: "上野" }
+        { time: "12:00", stayMin: 90, gapMin: 15, name: "木曾路 上野店", type: "sight", stay: "1.5 小時", note: "しゃぶしゃぶ 午市 11:00-15:00（週三）可預約；室內餐廳", map: "木曽路 上野店" },
+        { time: "13:45", stayMin: 90, gapMin: 15, name: "阿美橫丁", type: "meal", stay: "1.5 小時", note: "部分有屋簷；雨大改淺草演芸場（落語魔術 approx ¥3,500）", map: "阿美橫丁" },
+        { time: "15:30", stayMin: 90, gapMin: 0, name: "松坂屋 上野店", type: "shop", stay: "1.5 小時", note: "", map: "松坂屋 上野店" },
+        { time: "17:00", stayMin: 60, gapMin: 0, name: "PARCO_ya 上野", type: "sight", stay: "1 小時", note: "與松坂屋天橋相連；B1-5F 10:00-20:00", map: "PARCO_ya 上野" },
+        { time: "18:00", stayMin: 0, gapMin: 0, name: "APA 飯店 上野御徒町 駅前", type: "shop", stay: "", note: "Check-in（預設，可改）", map: "APA飯店 上野御徒町駅前" }
       ]
     },
     {
@@ -423,7 +423,7 @@ const TRIP_DATA = {
         { time: "10:30", stayMin: 41, gapMin: 4, name: "京成 Skyliner 上野 → 成田 T2", type: "transport", stay: "41 分鐘", note: "¥2,570", map: "京成上野駅",
           noteDraft: "¥2,570／人；Notion 狀態：尚未訂票——建議提前線上購票（京成官網／KKday／Klook）；41 分到成田 T2" },
         { time: "11:15", stayMin: 0, gapMin: 105, name: "成田機場 T2", type: "flight", stay: "", note: "虎航 IT281 報到", map: "成田空港 第二ターミナル" },
-        { time: "13:00", stayMin: 0, gapMin: 220, name: "IT281 起飛", type: "flight", stay: "", note: "", map: "IT281 起飛" },
+        { time: "13:00", stayMin: 0, gapMin: 220, name: "IT281 起飛", type: "flight", stay: "", note: "", map: "" },
         { time: "16:40", stayMin: 0, gapMin: 0, name: "高雄國際航空站", type: "flight", stay: "", note: "賦歸", map: "高雄國際航空站" }
       ],
       notes: [],
@@ -431,7 +431,7 @@ const TRIP_DATA = {
         { time: "10:00", stayMin: 0, gapMin: 30, name: "飯店 檢查結帳", type: "hotel", stay: "", note: "", map: "上野" },
         { time: "10:30", stayMin: 41, gapMin: 4, name: "京成 Skyliner 上野 → 成田 T2", type: "transport", stay: "41 分鐘", note: "¥2,570；全線室內，雨天影響小", map: "京成上野駅" },
         { time: "11:15", stayMin: 0, gapMin: 105, name: "成田機場 T2", type: "flight", stay: "", note: "虎航 IT281 報到", map: "成田空港 第二ターミナル" },
-        { time: "13:00", stayMin: 0, gapMin: 220, name: "IT281 起飛", type: "flight", stay: "", note: "", map: "IT281 起飛" },
+        { time: "13:00", stayMin: 0, gapMin: 220, name: "IT281 起飛", type: "flight", stay: "", note: "", map: "" },
         { time: "16:40", stayMin: 0, gapMin: 0, name: "高雄國際航空站", type: "flight", stay: "", note: "賦歸", map: "高雄國際航空站" }
       ]
     }
