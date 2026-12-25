@@ -432,6 +432,11 @@
 
   // ---------- Events (bound ONCE at init; delegated on containers) ----------
   function bindEvents() {
+    const specList = document.getElementById("special-list");
+    if (specList) specList.addEventListener("click", function (e) {
+      const im = e.target.closest(".special-img");
+      if (im) openMapImg("不加蔥、香菜", im.src);
+    });
     document.getElementById("day-nav").addEventListener("click", function (e) {
       const btn = e.target.closest(".nav-btn");
       if (!btn) return;

@@ -1192,5 +1192,5 @@ a.coupon-chip { text-decoration: none; }
 .special-ja { margin: 0 0 0.35rem; font-size: 1.12rem; font-weight: 900; color: var(--fuji-deep); line-height: 1.5; }
 .special-zh { margin: 0 0 0.25rem; font-size: 0.9rem; font-weight: 600; color: var(--ink); }
 .special-kata { margin: 0; font-size: 0.82rem; color: #5b7a99; }
-.special-img { width: 132px; max-width: 100%; border-radius: 10px; border: 1px solid var(--fuji-ice); background: #fff; }
-@media (max-width: 620px) { .special-card { padding: 0.85rem; } .special-img { width: 108px; } }
+.special-img { width: 150px; max-width: 100%; border-radius: 10px; border: 1px solid var(--fuji-ice); background: #fff; cursor: pointer; }
+@media (max-width: 620px) { .special-card { padding: 0.85rem; } .special-img { width: 116px; } }

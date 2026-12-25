@@ -90,7 +90,7 @@ const TRIP_DATA = {
 
   // 特別日文需求（v0.9.13）
   specialRequests: [
-    { zh: "請不要放入蔥和香菜", ja: "ネギとパクチーはいれないでください", mnemonic: "內 gi 偷 怕哭七 哇 一咧那以 爹 哭打塞", img: "img/special/no-negi-cilantro.svg" }
+    { zh: "請不要放入蔥和香菜", ja: "ネギとパクチーはいれないでください", mnemonic: "內 gi 偷 怕哭七 哇 一咧那以 爹 哭打塞", img: "img/special/no-negi-cilantro.jpeg" }
   ],
 
   days: [
