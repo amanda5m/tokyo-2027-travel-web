@@ -68,11 +68,13 @@
 
   const TYPE_LABEL = {
     flight: "航班", transport: "交通", hotel: "住宿", meal: "餐飲",
-    ticket: "門票", shop: "購物", sight: "景點", bike: "腳踏車", bus: "巴士"
+    ticket: "門票", shop: "購物", sight: "景點", bike: "腳踏車", bus: "巴士",
+    free: "自由行"
   };
   const TYPE_CLASS = {
     flight: "badge-flight", transport: "badge-transport", hotel: "badge-hotel", meal: "badge-meal",
-    ticket: "badge-ticket", shop: "badge-shop", sight: "badge-sight", bike: "badge-bike", bus: "badge-bus"
+    ticket: "badge-ticket", shop: "badge-shop", sight: "badge-sight", bike: "badge-bike", bus: "badge-bus",
+    free: "badge-free"
   };
 
   // stable id per item (swap-proof)
@@ -80,6 +82,11 @@
     TRIP_DATA.days.forEach(d => {
       d.items.forEach((it, i) => { it.uid = d.id + "#" + i; });
       if (d.rainItems) d.rainItems.forEach((it, i) => { it.uid = d.id + "#r" + i; });
+    });
+    (TRIP_DATA.participants || []).forEach(p => {
+      Object.keys(p.timeline || {}).forEach(date => {
+        p.timeline[date].forEach((it, i) => { it.uid = p.id + "#t" + date + "#" + i; });
+      });
     });
   }
 
@@ -206,7 +213,9 @@
       if (day.date === person.to && person.depart) return it.time <= person.depart;
       return true;
     };
-    const sourceItems = ((rainOn && rainPlan) ? rainPlan : day.items).filter(inWindow);
+    // A／B 邊界日改用個人時間軸（機場＋自由行版）
+    const personTimeline = person && person.timeline ? person.timeline[day.date] : null;
+    const sourceItems = personTimeline ? personTimeline : ((rainOn && rainPlan) ? rainPlan : day.items).filter(inWindow);
     // 騎車資訊收合區錨定在「腳踏車環湖行程」項目下方；雨備開時錨定替代它的巴士／計程車項目（bikeAnchor）
     const bikeBlock = day.bikeSection ? bikeHtml(day, rainOn) : "";
     const itemsHtml = sourceItems.map(it => {
@@ -235,9 +244,7 @@
     const personFlightHtml = personFlightStr
       ? `<div class="flight-box"><div class="flight-row"><span class="flight-code">${esc(personFlightStr.split(" ")[0])}</span><span class="flight-route">${esc(personFlightStr.slice(personFlightStr.indexOf(" ") + 1))}</span></div></div>`
       : "";
-    const personNoteStr = person && day.date === person.from ? (person.arriveNote || "")
-      : person && day.date === person.to ? (person.departNote || "") : "";
-    const personNoteHtml = personNoteStr ? `<div class="hotel-move">🧳 ${esc(personNoteStr)}</div>` : "";
+
 
     const hasRainPlan = (day.rainItems && day.rainItems.length) || day.items.some(i => i.rainAlt);
     const rainBtn = hasRainPlan
@@ -262,7 +269,7 @@
             ${day.hotel ? `<span class="hotel-tag">🏨 ${esc(day.hotel)}</span>` : ""}
           </div>
           ${presentHtml(day)}
-          ${flightHtml}${personFlightHtml}${hotelNote}${personNoteHtml}${metroPass}${rainBtn}${swapBtn}
+          ${flightHtml}${personFlightHtml}${hotelNote}${metroPass}${rainBtn}${swapBtn}
           ${rainBanner}
           <div class="timeline">${itemsHtml}</div>
           ${notesHtml}
@@ -564,12 +571,28 @@
     }
   }
 
+  function renderSpecialRequests() {
+    const el = document.getElementById("special-list");
+    if (!el) return;
+    const list = TRIP_DATA.specialRequests || [];
+    el.innerHTML = list.map(r => `
+      <div class="special-card">
+        <div class="special-texts">
+          <p class="special-ja">${esc(r.ja)}</p>
+          <p class="special-zh">中文：${esc(r.zh)}</p>
+          <p class="special-kata">空耳：${esc(r.mnemonic)}</p>
+        </div>
+        ${r.img ? `<img class="special-img" src="${esc(r.img)}" alt="${esc(r.zh)}" loading="lazy">` : ""}
+      </div>`).join("");
+  }
+
   // ---------- Init ----------
   function renderAll() {
     renderNav();
     renderDays();
     renderHotels();
     renderCoupons();
+    renderSpecialRequests();
   }
 
   document.addEventListener("DOMContentLoaded", function () {

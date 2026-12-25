@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" width="160" height="160">
+  <rect width="160" height="160" rx="12" fill="#f3f8fb"/>
+  <g>
+    <rect x="38" y="86" width="14" height="44" rx="7" fill="#ffffff" stroke="#c9d6e2" stroke-width="2"/>
+    <path d="M40 88 L34 44 L44 60 L45 30 L52 58 L56 38 L58 88 Z" fill="#4c9e58"/>
+  </g>
+  <g>
+    <path d="M112 130 L112 92" stroke="#3f8f4f" stroke-width="3"/>
+    <circle cx="112" cy="80" r="12" fill="#57b06a"/>
+    <circle cx="100" cy="90" r="9" fill="#57b06a"/>
+    <circle cx="124" cy="90" r="9" fill="#57b06a"/>
+    <circle cx="104" cy="70" r="8" fill="#6cc07d"/>
+    <circle cx="120" cy="70" r="8" fill="#6cc07d"/>
+  </g>
+  <g stroke="#d64545" stroke-width="8" fill="none">
+    <circle cx="80" cy="80" r="58"/>
+    <line x1="40" y1="40" x2="120" y2="120"/>
+  </g>
+  <text x="80" y="153" text-anchor="middle" font-size="13" fill="#d64545" font-weight="700">NG</text>
+</svg>

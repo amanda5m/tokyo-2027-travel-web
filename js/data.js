@@ -1,5 +1,26 @@
 // 東京・富士 12 日行程資料（v0.9.3 — 整合 Notion 筆記＋全程雨備＋飯店訂單＋逐日雨備行程 rainItems＋bike/雨備路線圖 bikeRoutes/bikeRainMaps）
 // 修改行程只需改此檔案，不用動版面
+// A／B 共用機場＋自由行時間軸（v0.9.13）
+const AB_TIMELINE = {
+  "02/18": [
+    { time: "12:30", name: "出發前往桃園機場", type: "transport", stay: "", note: "國際線建議起飛前 2.5–3 小時抵達（JX804 15:00 起飛）", map: "桃園機場" },
+    { time: "15:00", name: "JX804 TPE 起飛", type: "flight", stay: "", note: "星宇航空 台北→成田", map: "" },
+    { time: "19:00", name: "JX804 落地 NRT", type: "flight", stay: "", note: "入境審查＋提行李約 1 小時", map: "成田機場" },
+    { time: "20:15", name: "N'EX／高速巴士 → 河口湖", type: "transport", stay: "", note: "N'EX 至東京站轉高速巴士，或直達巴士約 2.5 小時", map: "成田機場" },
+    { time: "22:30", name: "東橫 INN 富士河口湖大橋 Check-in", type: "hotel", stay: "", note: "移動日抵達入住", map: "東橫INN 富士河口湖大橋" }
+  ],
+  "02/24": [
+    { time: "07:30", name: "東橫 INN 檢查結帳", type: "hotel", stay: "", note: "", map: "東橫INN 富士河口湖大橋" },
+    { time: "08:00", name: "河口湖站 → 東京", type: "transport", stay: "", note: "預設：高速巴士（河口湖駅發）；富士急行特急僅於停駛時備援", map: "河口湖駅" },
+    { time: "10:15", name: "上野東照宮", type: "sight", stay: "1 小時", note: "神社本殿免費；之後自由安排", map: "上野東照宮" },
+    { time: "11:30", name: "自由行", type: "free", stay: "自由", note: "自由活動：阿美橫丁伴手禮、咖啡、東京車站；全員可自由約", map: "上野" },
+    { time: "17:00", name: "上野 → 成田機場（Skyliner）", type: "transport", stay: "", note: "京成 Skyliner 上野→成田約 41 分；建議起飛前 2 小時抵達機場", map: "上野駅" },
+    { time: "18:00", name: "成田機場 報到／寄艙", type: "transport", stay: "", note: "國際線 check-in 櫃檯起飛前 60 分鐘截止", map: "成田機場" },
+    { time: "20:10", name: "JX805 NRT 起飛", type: "flight", stay: "", note: "星宇航空 成田→台北", map: "" },
+    { time: "23:20", name: "JX805 TPE 落地", type: "flight", stay: "", note: "賦歸", map: "" }
+  ]
+};
+
 const TRIP_DATA = {
   meta: {
     title: "東京・富士",
@@ -59,14 +80,17 @@ const TRIP_DATA = {
   participants: [
     { id: "A", name: "翻車魚一生只愛迎戰斑馬", icon: "🐡", iconImg: "img/icons/p-a.svg", from: "02/18", to: "02/24", arrive: "19:00", depart: "17:00",
   flightIn: "JX804 TPE 15:00 → NRT 19:00", flightOut: "JX805 NRT 20:10 → TPE 23:20",
-  arriveNote: "落地後搭 N’EX／巴士至河口湖，≈22:00 東橫 INN 入住（這天是移動日）",
-  departNote: "≈17:00 從上野出發前往成田（Skyliner 約 41 分），20:10 JX805 返回台北" },
+  timeline: AB_TIMELINE },
     { id: "B", name: "屁股有一朵花", icon: "🌼", iconImg: "img/icons/p-b.svg", from: "02/18", to: "02/24", arrive: "19:00", depart: "17:00",
   flightIn: "JX804 TPE 15:00 → NRT 19:00", flightOut: "JX805 NRT 20:10 → TPE 23:20",
-  arriveNote: "落地後搭 N’EX／巴士至河口湖，≈22:00 東橫 INN 入住（這天是移動日）",
-  departNote: "≈17:00 從上野出發前往成田（Skyliner 約 41 分），20:10 JX805 返回台北" },
+  timeline: AB_TIMELINE },
     { id: "C", name: "母湯薯", icon: "🐭", iconImg: "img/icons/p-c.svg", from: "02/14", to: "02/25" },
     { id: "D", name: "竭睿喵", icon: "🐱", iconImg: "img/icons/p-d.svg", from: "02/14", to: "02/25" }
+  ],
+
+  // 特別日文需求（v0.9.13）
+  specialRequests: [
+    { zh: "請不要放入蔥和香菜", ja: "ネギとパクチーはいれないでください", mnemonic: "內 gi 偷 怕哭七 哇 一咧那以 爹 哭打塞", img: "img/special/no-negi-cilantro.svg" }
   ],
 
   days: [
