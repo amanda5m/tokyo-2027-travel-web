@@ -192,7 +192,7 @@
   function presentHtml(day) {
     const present = (TRIP_DATA.participants || []).filter(p => day.date >= p.from && day.date <= p.to);
     if (!present.length) return "";
-    return `<div class="day-participants">👥 閃亮登場：${present.map(p => `<span class="p-icon" title="${esc(p.name)}">${esc(p.icon || "👥")}</span>`).join(" ")}</div>`;
+    return `<div class="day-participants">👥 閃亮登場：${present.map(p => p.iconImg ? `<img class="p-icon-img" src="${esc(p.iconImg)}" alt="${esc(p.name)}" title="${esc(p.name)}">` : `<span class="p-icon" title="${esc(p.name)}">${esc(p.icon || "👥")}</span>`).join(" ")}</div>`;
   }
 
   function renderDayCard(day, dayNum) {
@@ -376,7 +376,7 @@
     if (!el) return;
     const p = (TRIP_DATA.participants || []).find(x => x.id === state.person);
     if (!p) { el.innerHTML = ""; return; }
-    el.innerHTML = `<span class="hero-people"><span class="p-icon">${esc(p.icon || "👥")}</span> ${esc(p.name)}（${esc(p.from)}–${esc(p.to)}）</span> ` +
+    el.innerHTML = `<span class="hero-people">${p.iconImg ? `<img class="p-icon-img" src="${esc(p.iconImg)}" alt="${esc(p.name)}">` : `<span class="p-icon">${esc(p.icon || "👥")}</span>`} ${esc(p.name)}（${esc(p.from)}–${esc(p.to)}）</span> ` +
       `<button class="hero-switch" id="btn-switch" type="button">切換身分</button>`;
   }
 
@@ -428,7 +428,11 @@
       const rain = e.target.closest(".rain-toggle");
       if (rain) { doRainDay(rain.dataset.rain); return; }
       const routeImg = e.target.closest(".route-img");
-      if (routeImg) { openMapImg(routeImg.dataset.label, routeImg.currentSrc || routeImg.src); return; }
+      if (routeImg) {
+        const im = routeImg.querySelector("img");
+        openMapImg(routeImg.dataset.label, im ? (im.currentSrc || im.src) : "");
+        return;
+      }
       const pill = e.target.closest(".note-pill");
       if (pill) {
         noteUi.expanded = (noteUi.expanded === pill.dataset.uid) ? null : pill.dataset.uid;

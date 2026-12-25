@@ -57,10 +57,10 @@ const TRIP_DATA = {
 
   // 參與人員（id=代稱；from/to=參與起訖 MM/DD，供依身分過濾行程與逐日標註在場者）
   participants: [
-    { id: "A", name: "翻車魚一生只愛迎戰斑馬", icon: "🐡", from: "02/18", to: "02/24", arrive: "20:00", depart: "09:00" },
-    { id: "B", name: "屁股有一朵花", icon: "🌼", from: "02/18", to: "02/24", arrive: "20:00", depart: "09:00" },
-    { id: "C", name: "母湯薯", icon: "🐭", from: "02/14", to: "02/25" },
-    { id: "D", name: "竭睿喵", icon: "🐱", from: "02/14", to: "02/25" }
+    { id: "A", name: "翻車魚一生只愛迎戰斑馬", icon: "🐡", iconImg: "img/icons/p-a.svg", from: "02/18", to: "02/24", arrive: "20:00", depart: "09:00" },
+    { id: "B", name: "屁股有一朵花", icon: "🌼", iconImg: "img/icons/p-b.svg", from: "02/18", to: "02/24", arrive: "20:00", depart: "09:00" },
+    { id: "C", name: "母湯薯", icon: "🐭", iconImg: "img/icons/p-c.svg", from: "02/14", to: "02/25" },
+    { id: "D", name: "竭睿喵", icon: "🐱", iconImg: "img/icons/p-d.svg", from: "02/14", to: "02/25" }
   ],
 
   days: [
@@ -462,7 +462,9 @@ const TRIP_DATA = {
         { name: "杏林堂藥局", img: "img/coupons/coupon-kyorindou.jpeg", discount: "滿 10,000(含稅) 4%／滿 30,000 6%／滿 50,000 8%", expiry: "2027/2/28",
           source: "https://rabbitfunaround.com/blog/post/kyorindo-coupon" },
         { name: "KoKuMiN 國民藥妝店", img: "img/coupons/coupon-kokumin.jpeg", discount: "滿 10,000(未稅) 5%／滿 30,000 8%", expiry: "2027/12/31",
-          source: "https://rabbitfunaround.com/blog/post/kokumin-coupon" }
+          source: "https://rabbitfunaround.com/blog/post/kokumin-coupon" },
+        { name: "Welcia 藥妝", img: "img/coupons/coupon-welcia.jpg", discount: "退稅＋最高 8% OFF 額外折扣（結帳出示）", expiry: "2027/4/30",
+          claim: "https://app.likejapan.com/zh-tw/coupon/welcia-drugstore-discount", source: "https://app.likejapan.com/zh-tw/coupon/welcia-drugstore-discount" }
       ]
     },
     {
@@ -487,7 +489,23 @@ const TRIP_DATA = {
         { name: "洋服の青山（青山洋服）", img: "img/coupons/coupon-aoyama.jpeg", discount: "10%", expiry: "2027/6/30",
           source: "https://rabbitfunaround.com/blog/post/y-aoyama" },
         { name: "snow peak 露營品牌", img: "img/coupons/coupon-snow-peak.jpg", discount: "滿 10,000(未稅) 贈品／滿 30,000 5%／滿 50,000 7%", expiry: "2027/3/31",
-          source: "https://rabbitfunaround.com/blog/post/snow-peak" }
+          source: "https://rabbitfunaround.com/blog/post/snow-peak" },
+        { name: "北村相機店", img: "img/coupons/coupon-kitamura.jpg", discount: "5% OFF", expiry: "2027/12/31",
+          claim: "https://app.likejapan.com/zh-tw/coupon/kitamura-camera-discount", source: "https://app.likejapan.com/zh-tw/coupon/kitamura-camera-discount" },
+        { name: "ORIHICA 西服", img: "img/coupons/coupon-orihica.jpg", discount: "10% OFF", expiry: "2027/3/30",
+          claim: "https://app.likejapan.com/zh-tw/coupon/orihica", source: "https://app.likejapan.com/zh-tw/coupon/orihica" },
+        { name: "Y's Road 單車專門店", img: "img/coupons/coupon-ysroad.jpg", discount: "5% OFF＋退稅", expiry: "2027/7/31",
+          claim: "https://app.likejapan.com/zh-tw/coupon/ys-road-bicycle", source: "https://app.likejapan.com/zh-tw/coupon/ys-road-bicycle" },
+        { name: "Alpen GROUP 運動用品", img: "img/coupons/coupon-alpen.jpeg", discount: "退稅＋5% OFF（滿 ¥5,500 含稅）；期間限定券面 7% OFF 至 2027/1/11", expiry: "2027/12/31",
+          claim: "https://app.likejapan.com/zh-tw/coupon/alpen-coupon", source: "https://app.likejapan.com/zh-tw/coupon/alpen-coupon" },
+        { name: "東京站一番街", img: "img/coupons/coupon-ichibangai.jpg", discount: "滿 ¥5,500 折 ¥500", expiry: "2027/3/31",
+          claim: "https://app.likejapan.com/zh-tw/coupon/tokyo-station-ichibangai-coupon", source: "https://app.likejapan.com/zh-tw/coupon/tokyo-station-ichibangai-coupon" },
+        { name: "上野多慶屋", img: "img/coupons/coupon-ueno-takeya.jpg", discount: "MAX 7% OFF", expiry: "2027/4/30",
+          claim: "https://app.likejapan.com/zh-tw/coupon/ueno-takeya", source: "https://app.likejapan.com/zh-tw/coupon/ueno-takeya" },
+        { name: "NINJA Wifi／eSIM 租賃", img: "img/coupons/coupon-ninja-wifi.jpg", discount: "MAX 20% OFF（優惠碼 likeni1212）", expiry: "依券面",
+          claim: "https://app.likejapan.com/zh-tw/coupon/NINJA-Wifi-discount", source: "https://app.likejapan.com/zh-tw/coupon/NINJA-Wifi-discount" },
+        { name: "Airalo eSIM", img: "img/coupons/coupon-airalo.jpg", discount: "10% OFF（首次用戶 15% OFF）", expiry: "依券面",
+          claim: "https://app.likejapan.com/zh-tw/coupon/airalo-hk", source: "https://app.likejapan.com/zh-tw/coupon/airalo-hk" }
       ]
     },
     {
@@ -513,7 +531,9 @@ const TRIP_DATA = {
         { name: "ANA 全日空 成田機場免稅 T1", img: "img/coupons/coupon-ana-narita.jpeg", discount: "5%（券碼 6600-6804）", expiry: "2027/3/31",
           source: "https://rabbitfunaround.com/blog/post/ana-coupon" },
         { name: "ANA 全日空 羽田機場免稅 T2/T3", img: "img/coupons/coupon-ana-haneda.jpeg", discount: "5%（需先在 ANA 官網預約；券碼 6600-6804）", expiry: "2027/3/31",
-          source: "https://rabbitfunaround.com/blog/post/japan-hnd-coupon" }
+          source: "https://rabbitfunaround.com/blog/post/japan-hnd-coupon" },
+        { name: "TOKYO AIRPORT TAXI 機場接送", img: "img/coupons/coupon-airport-taxi.jpg", discount: "優惠碼減 ¥500", expiry: "依券面",
+          claim: "https://app.likejapan.com/zh-tw/coupon/airport-taxi-discount-coupon-code", source: "https://app.likejapan.com/zh-tw/coupon/airport-taxi-discount-coupon-code" }
       ]
     }
   ],
