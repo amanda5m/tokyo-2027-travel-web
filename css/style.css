@@ -201,8 +201,8 @@ body {
   margin-bottom: 2rem;
 }
 
-/* ── Hotels summary ── */
-.hotel-section { padding: 3.5rem 0 1rem; }
+/* Hotels summary */
+.hotel-section { padding: 0.8rem 0 1rem; }
 
 .hotel-table, .pass-table, .bike-table {
   width: 100%;
@@ -967,7 +967,7 @@ a.coupon-chip { text-decoration: none; }
   cursor: pointer;
   padding: 0.6rem 0.9rem;
   font-weight: 700;
-  font-size: 0.92rem;
+  font-size: 0.95rem;
   color: var(--fuji-navy);
   user-select: none;
 }
@@ -1185,7 +1185,7 @@ a.coupon-chip { text-decoration: none; }
 .p-icon-img { width: 1.4em; height: 1.4em; vertical-align: -0.3em; }
 
 /* 特別日文需求（v0.9.13） */
-.special-section { padding: 0.75rem 0 0.4rem; }
+.special-section { padding: 0.8rem 0 0; }
 .special-title { margin: 0 0 0.9rem; font-size: 1.25rem; font-weight: 900; color: var(--fuji-navy); }
 .special-card { display: flex; gap: 1rem; align-items: flex-start; flex-wrap: wrap; background: #fff; border: 1px solid var(--fuji-ice); border-radius: 14px; padding: 1rem 1.1rem; margin-bottom: 0.8rem; box-shadow: 0 4px 18px rgba(22,50,79,0.06); }
 .special-texts { flex: 1 1 240px; min-width: 0; }
@@ -1194,9 +1194,10 @@ a.coupon-chip { text-decoration: none; }
 .special-kata { margin: 0; font-size: 0.82rem; color: #5b7a99; }
 .special-img { width: 150px; max-width: 100%; border-radius: 10px; border: 1px solid var(--fuji-ice); background: #fff; cursor: pointer; }
 @media (max-width: 620px) { .special-card { padding: 0.85rem; } .special-img { width: 116px; } }
-.special-collapse > summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 0.5rem; background: #fff; border: 1px solid var(--fuji-ice); border-radius: 12px; padding: 0.5rem 0.9rem; box-shadow: 0 4px 18px rgba(22,50,79,0.06); }
+.special-collapse, .hotel-collapse { border: 1px solid var(--fuji-ice); border-radius: 12px; background: #fff; overflow: hidden; box-shadow: 0 4px 18px rgba(22,50,79,0.06); }
+.special-collapse > summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 0.5rem; background: #fff; padding: 0.6rem 0.9rem; font-weight: 700; font-size: 0.95rem; color: var(--fuji-navy); user-select: none; }
+.special-collapse > summary:hover, .hotel-summary:hover { background: var(--fuji-ice); }
 .special-collapse > summary::-webkit-details-marker { display: none; }
-.special-collapse > .special-title { margin: 0; }
+.special-collapse > .special-title { margin: 0; font-size: 0.95rem; letter-spacing: normal; }
 .special-hint { font-size: 0.75rem; font-weight: 600; color: #5b7a99; }
-.special-collapse[open] > summary { border-radius: 12px 12px 0 0; }
-.special-collapse > div { background: #fff; border: 1px solid var(--fuji-ice); border-top: none; border-radius: 0 0 12px 12px; padding: 0.9rem 1rem 0.2rem; }
+.special-collapse > div { background: #fff; border-top: 1px solid var(--fuji-ice); padding: 0.9rem 1rem 0.2rem; }
