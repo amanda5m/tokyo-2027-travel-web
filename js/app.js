@@ -226,6 +226,19 @@
       ? `<div class="day-notes">${day.notes.map(n => `<div>· ${esc(n)}</div>`).join("")}</div>`
       : "";
 
+    // A／B 個人航班：from 日顯示抵達班機、to 日顯示返程班機＋移動備註
+    let personFlightStr = "";
+    if (person) {
+      if (day.date === person.from && person.flightIn) personFlightStr = person.flightIn;
+      else if (day.date === person.to && person.flightOut) personFlightStr = person.flightOut;
+    }
+    const personFlightHtml = personFlightStr
+      ? `<div class="flight-box"><div class="flight-row"><span class="flight-code">${esc(personFlightStr.split(" ")[0])}</span><span class="flight-route">${esc(personFlightStr.slice(personFlightStr.indexOf(" ") + 1))}</span></div></div>`
+      : "";
+    const personNoteStr = person && day.date === person.from ? (person.arriveNote || "")
+      : person && day.date === person.to ? (person.departNote || "") : "";
+    const personNoteHtml = personNoteStr ? `<div class="hotel-move">🧳 ${esc(personNoteStr)}</div>` : "";
+
     const hasRainPlan = (day.rainItems && day.rainItems.length) || day.items.some(i => i.rainAlt);
     const rainBtn = hasRainPlan
       ? `<button class="rain-toggle ${state.rainDays[day.id] ? "on" : ""}" data-rain="${day.id}" type="button">☔ 雨備模式：${state.rainDays[day.id] ? "開" : "關"}</button>`
@@ -249,7 +262,7 @@
             ${day.hotel ? `<span class="hotel-tag">🏨 ${esc(day.hotel)}</span>` : ""}
           </div>
           ${presentHtml(day)}
-          ${flightHtml}${hotelNote}${metroPass}${rainBtn}${swapBtn}
+          ${flightHtml}${personFlightHtml}${hotelNote}${personNoteHtml}${metroPass}${rainBtn}${swapBtn}
           ${rainBanner}
           <div class="timeline">${itemsHtml}</div>
           ${notesHtml}

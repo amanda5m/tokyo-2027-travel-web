@@ -57,8 +57,14 @@ const TRIP_DATA = {
 
   // 參與人員（id=代稱；from/to=參與起訖 MM/DD，供依身分過濾行程與逐日標註在場者）
   participants: [
-    { id: "A", name: "翻車魚一生只愛迎戰斑馬", icon: "🐡", iconImg: "img/icons/p-a.svg", from: "02/18", to: "02/24", arrive: "20:00", depart: "09:00" },
-    { id: "B", name: "屁股有一朵花", icon: "🌼", iconImg: "img/icons/p-b.svg", from: "02/18", to: "02/24", arrive: "20:00", depart: "09:00" },
+    { id: "A", name: "翻車魚一生只愛迎戰斑馬", icon: "🐡", iconImg: "img/icons/p-a.svg", from: "02/18", to: "02/24", arrive: "19:00", depart: "17:00",
+  flightIn: "JX804 TPE 15:00 → NRT 19:00", flightOut: "JX805 NRT 20:10 → TPE 23:20",
+  arriveNote: "落地後搭 N’EX／巴士至河口湖，≈22:00 東橫 INN 入住（這天是移動日）",
+  departNote: "≈17:00 從上野出發前往成田（Skyliner 約 41 分），20:10 JX805 返回台北" },
+    { id: "B", name: "屁股有一朵花", icon: "🌼", iconImg: "img/icons/p-b.svg", from: "02/18", to: "02/24", arrive: "19:00", depart: "17:00",
+  flightIn: "JX804 TPE 15:00 → NRT 19:00", flightOut: "JX805 NRT 20:10 → TPE 23:20",
+  arriveNote: "落地後搭 N’EX／巴士至河口湖，≈22:00 東橫 INN 入住（這天是移動日）",
+  departNote: "≈17:00 從上野出發前往成田（Skyliner 約 41 分），20:10 JX805 返回台北" },
     { id: "C", name: "母湯薯", icon: "🐭", iconImg: "img/icons/p-c.svg", from: "02/14", to: "02/25" },
     { id: "D", name: "竭睿喵", icon: "🐱", iconImg: "img/icons/p-d.svg", from: "02/14", to: "02/25" }
   ],
