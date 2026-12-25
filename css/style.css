@@ -1193,7 +1193,7 @@ a.coupon-chip { text-decoration: none; }
 .special-zh { margin: 0 0 0.25rem; font-size: 0.9rem; font-weight: 600; color: var(--ink); }
 .special-kata { margin: 0; font-size: 0.82rem; color: #5b7a99; }
 .special-img { width: 150px; max-width: 100%; border-radius: 10px; border: 1px solid var(--fuji-ice); background: #fff; cursor: pointer; }
-@media (max-width: 620px) { .hero { height: 80vh; } .special-card { padding: 0.85rem; } .special-img { width: 116px; } }
+@media (max-width: 620px) { .special-card { padding: 0.85rem; } .special-img { width: 116px; } }
 .special-collapse > summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 0.5rem; background: #fff; border: 1px solid var(--fuji-ice); border-radius: 12px; padding: 0.5rem 0.9rem; box-shadow: 0 4px 18px rgba(22,50,79,0.06); }
 .special-collapse > summary::-webkit-details-marker { display: none; }
 .special-collapse > .special-title { margin: 0; }
