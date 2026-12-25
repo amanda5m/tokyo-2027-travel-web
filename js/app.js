@@ -192,7 +192,7 @@
   function presentHtml(day) {
     const present = (TRIP_DATA.participants || []).filter(p => day.date >= p.from && day.date <= p.to);
     if (!present.length) return "";
-    return `<div class="day-participants">👥 閃亮登場：${present.map(p => esc(p.name)).join("、")}</div>`;
+    return `<div class="day-participants">👥 閃亮登場：${present.map(p => `<span class="p-icon" title="${esc(p.name)}">${esc(p.icon || "👥")}</span>`).join(" ")}</div>`;
   }
 
   function renderDayCard(day, dayNum) {
@@ -376,7 +376,7 @@
     if (!el) return;
     const p = (TRIP_DATA.participants || []).find(x => x.id === state.person);
     if (!p) { el.innerHTML = ""; return; }
-    el.innerHTML = `<span class="hero-people">👥 ${esc(p.name)}（${esc(p.from)}–${esc(p.to)}）</span> ` +
+    el.innerHTML = `<span class="hero-people"><span class="p-icon">${esc(p.icon || "👥")}</span> ${esc(p.name)}（${esc(p.from)}–${esc(p.to)}）</span> ` +
       `<button class="hero-switch" id="btn-switch" type="button">切換身分</button>`;
   }
 

@@ -1171,3 +1171,6 @@ a.coupon-chip { text-decoration: none; }
 
 /* 逐日在場標註（v0.9.5） */
 .day-participants { margin: 0.35rem 0 0.1rem; font-size: 0.76rem; color: #5b7a99; }
+
+/* 參與者圖示（v0.9.9） */
+.p-icon { font-size: 1.15em; vertical-align: -0.05em; }
