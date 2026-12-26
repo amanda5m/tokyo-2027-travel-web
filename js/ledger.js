@@ -43,6 +43,8 @@ window.TFViews.ledger = (function () {
     return { t, actJ, actT, avJ, avT, rate: rate() };
   }
   async function render() {
+    const root0 = document.getElementById("ledger-root");
+    if (root0) root0.innerHTML = '<div class="tf-empty">載入中…</div>';
     doc = await window.TFSync.pull(DOC) || { records: [] };
     if (!doc.records) doc.records = [];
     const root = document.getElementById('ledger-root');

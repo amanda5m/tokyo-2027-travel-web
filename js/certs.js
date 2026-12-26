@@ -49,6 +49,8 @@ window.TFViews.certs = (function () {
   }
 
   async function render() {
+    const root0 = document.getElementById("certs-root");
+    if (root0) root0.innerHTML = '<div class="tf-empty">載入中…</div>';
     doc = await window.TFSync.pull(docId()) || blank();
     if (!doc.categories) doc.categories = DEF_CATS.slice();
     if (!doc.items) doc.items = [];

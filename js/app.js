@@ -636,7 +636,8 @@
     window.TF_PERSON = state.person;
     if (state.view !== "days" && state.person) {
       const fn = window.TFViews && window.TFViews[state.view];
-      if (fn) return fn.render();
+      // v0.9.35：進入分頁＝fresh（打包清單全收合）；頁內操作自行呼叫 render() 保留狀態
+      if (fn) return fn.render(state.view === "packing");
     }
   }
 
