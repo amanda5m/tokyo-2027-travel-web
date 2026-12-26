@@ -26,7 +26,6 @@ const TRIP_DATA = {
     subtitle: "12 日自助遊",
     dates: "2027.02.14 — 02.25",
     tags: ["東京市區", "川越舊街", "富士山・河口湖", "富士急樂園", "吉卜力美術館"],
-    notionUrl: "https://obvious-breadfruit-bfa.notion.site/2027-02-12-11-41dc29fda758805b876dda47a75f7769"
   },
 
   flights: [
@@ -48,32 +47,6 @@ const TRIP_DATA = {
       ref: "", pin: "", checkin: "—", priceJpy: "—", priceTwd: "—" }
   ],
 
-  // Notion 規劃頁筆記（2026-12-22 擷取）
-  notes: {
-    travelers: [
-      { name: "陳姿依", booking: "MR CHEN TZU-I", read: "ちん しい／チン シイ", baggage: "去程 15kg／回程 35kg" },
-      { name: "王景穗", booking: "MR WANG CHING-SUI", read: "おう けいすい／オウ ケイスイ", baggage: "無託運行李" }
-    ],
-    flight: { pnr: "UDKPXK", price: "TWD 30,920", payment: "VISA（XXXX8618）Approved", status: "已開票",
-      img1: "img/flight-booking-1.png", img2: "img/flight-booking-2.png" },
-    bookingStatus: [
-      { item: "訂機票", done: true },
-      { item: "Skyliner 訂票", done: false },
-      { item: "飯店住宿", done: false, note: "4/5 已訂，02/24 待訂" },
-      { item: "餐廳預訂", done: false },
-      { item: "旅遊保險（國泰 or 中華）", done: false },
-      { item: "日幣換匯", done: false, note: "目前有日幣 ¥17,000" },
-      { item: "退稅筆記", done: false },
-      { item: "採購清單", done: false },
-      { item: "優惠券整理", done: false }
-    ],
-    packing: [
-      { group: "清潔用品", items: ["牙刷牙膏", "衛生棉", "洗面乳", "卸妝", "隱形眼鏡＋清潔", "衛生紙", "濕紙巾", "酒精", "錢包（分兩帶）"] },
-      { group: "隨身物品", items: ["護照（含影本）＋身分證正反面影本", "身分證", "雨傘", "保溫瓶", "口罩", "行動電源", "帽子", "牙線棒"] },
-      { group: "電器相關", items: ["手機＋充電器"] }
-    ],
-    taxRefund: { url: "https://youtu.be/AiAzC2_2tLE?si=sE86BsNZVVt0vv5q", label: "退稅筆記教學影片" }
-  },
 
   // 參與人員（id=代稱；from/to=參與起訖 MM/DD，供依身分過濾行程與逐日標註在場者）
   participants: [
@@ -99,7 +72,7 @@ const TRIP_DATA = {
       flight: "IT280 小港 08:00 → 成田 T2 12:10（建議 06:00 前到小港）",
       items: [
         { time: "06:00", stayMin: 120, gapMin: 250, name: "高雄國際航空站", type: "flight", stay: "2 小時", note: "虎航 IT280 報到（PNR UDKPXK）", map: "高雄國際航空站",
-          noteDraft: "託運額度：陳姿依 去程 15kg／回程 35kg；王景穗 無託運行李（僅手提）。PNR UDKPXK 已開票" },
+          noteDraft: "託運額度：一人 去程 15kg／回程 35kg；另一人 無託運行李（僅手提）。PNR UDKPXK 已開票" },
         { time: "12:10", stayMin: 60, gapMin: 52, name: "成田機場 空港第二ビル駅", type: "transport", stay: "1 小時", note: "京成 Skyliner 或 N'EX 進市區", map: "成田空港 空港第二ビル駅",
           noteDraft: "Skyliner 尚未訂票（Notion 待辦）；備選：N'EX 或京成本線＋普通車（較便宜但較慢）" },
         { time: "14:02", stayMin: 15, gapMin: 15, name: "日暮里站", type: "transport", stay: "15 分鐘", note: "轉車", map: "日暮里駅" },

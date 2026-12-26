@@ -553,6 +553,14 @@
   }
   function hideGate() {
     document.getElementById("gate").classList.remove("open");
+    loadPrivateData();
+  }
+  // v0.9.26：敏感資料二段載入——gate 解鎖後才 fetch private-data.js（初始 payload 不含）
+  function loadPrivateData() {
+    if (window.TRIP_PRIVATE) return;
+    const s = document.createElement("script");
+    s.src = "js/private-data.js";
+    document.head.appendChild(s);
   }
   function submitGate() {
     const code = document.getElementById("gate-code").value.trim();
