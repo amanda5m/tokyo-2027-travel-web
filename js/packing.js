@@ -103,23 +103,54 @@ window.TFViews.packing = (function () {
     const byCat = {};
     doc.categories.forEach(c => { byCat[c] = []; });
     doc.items.forEach(i => { (byCat[i.category] = byCat[i.category] || []).push(i); });
-    list.innerHTML = doc.categories.filter(c => (byCat[c] || []).length || c === doc.categories[doc.categories.length - 1]).map(c => {
+    // v0.9.33：項目與分類皆可用 ↑↓ 調整順序
+    function moveItem(id, dir) {
+      const it = doc.items.find(x => x.id === id);
+      if (!it) return;
+      const same = doc.items.filter(x => x.category === it.category);
+      const pos = same.indexOf(it);
+      const target = same[pos + dir];
+      if (!target) return;
+      const a = doc.items.indexOf(it), b = doc.items.indexOf(target);
+      doc.items[a] = target; doc.items[b] = it;
+      window.TFSync.push(docId(), doc).then(render);
+    }
+    function moveCategory(c, dir) {
+      const pos = doc.categories.indexOf(c);
+      const t = pos + dir;
+      if (pos < 0 || t < 0 || t >= doc.categories.length) return;
+      const tmp = doc.categories[pos]; doc.categories[pos] = doc.categories[t]; doc.categories[t] = tmp;
+      window.TFSync.push(docId(), doc).then(render);
+    }
+    const shownCats = doc.categories.map((c, ci) => ({ c, ci })).filter(o => (byCat[o.c] || []).length || o.ci === doc.categories.length - 1);
+    list.innerHTML = shownCats.map(({ c, ci }) => {
       const items = byCat[c] || [];
       const cDone = items.filter(i => i.done).length;
       return `<div class="tf-cat-block">
-        <div class="tf-cat-head"><strong>${esc(c)}</strong><span>${cDone} / ${items.length}</span></div>
-        ${items.map(i => `
+        <div class="tf-cat-head"><strong>${esc(c)}</strong><span>${cDone} / ${items.length}</span>
+          <span class="tf-cat-move">
+            <button type="button" class="tf-btn mini" data-cat-up="${esc(c)}" ${ci > 0 ? "" : "disabled"}>↑</button>
+            <button type="button" class="tf-btn mini" data-cat-down="${esc(c)}" ${ci < doc.categories.length - 1 ? "" : "disabled"}>↓</button>
+          </span>
+        </div>
+        ${items.map((i, idx) => `
           <div class="tf-item-row${i.done ? " done" : ""}">
             <label class="tf-check"><input type="checkbox" data-toggle="${i.id}" ${i.done ? "checked" : ""}> </label>
             <div class="tf-item-main">
               <span class="tf-item-name">${esc(i.name)}${i.qty ? " ×" + esc(i.qty) : ""}</span>
               ${i.note ? `<span class="tf-item-note">${esc(i.note)}</span>` : ""}
             </div>
+            <button type="button" class="tf-btn mini" data-up="${i.id}" ${idx > 0 ? "" : "disabled"}>↑</button>
+            <button type="button" class="tf-btn mini" data-down="${i.id}" ${idx < items.length - 1 ? "" : "disabled"}>↓</button>
             <button type="button" class="tf-btn" data-edit="${i.id}">編輯</button>
             <button type="button" class="tf-btn danger" data-del="${i.id}">刪除</button>
           </div>`).join("")}
       </div>`;
     }).join("");
+    list.querySelectorAll("[data-up]").forEach(b => b.addEventListener("click", () => moveItem(b.dataset.up, -1)));
+    list.querySelectorAll("[data-down]").forEach(b => b.addEventListener("click", () => moveItem(b.dataset.down, 1)));
+    list.querySelectorAll("[data-cat-up]").forEach(b => b.addEventListener("click", () => moveCategory(b.dataset.catUp, -1)));
+    list.querySelectorAll("[data-cat-down]").forEach(b => b.addEventListener("click", () => moveCategory(b.dataset.catDown, 1)));
     list.querySelectorAll("[data-toggle]").forEach(cb => cb.addEventListener("change", async e => {
       const it = doc.items.find(x => x.id === e.target.dataset.toggle);
       if (it) { it.done = e.target.checked; await window.TFSync.push(docId(), doc); render(); }

@@ -1266,7 +1266,10 @@ a.coupon-chip { text-decoration: none; }
 .tf-progress-fill { height: 100%; background: #059669; border-radius: 999px; transition: width 0.25s; }
 .tf-progress-text { font-size: 0.82rem; font-weight: 700; color: #334155; white-space: nowrap; }
 .tf-cat-block { background: #fff; border: 1px solid var(--fuji-ice, #e2e8f0); border-radius: 12px; margin-bottom: 0.7rem; overflow: hidden; }
-.tf-cat-head { display: flex; justify-content: space-between; background: #f8fafc; padding: 0.5rem 0.8rem; font-size: 0.88rem; border-bottom: 1px solid var(--fuji-ice, #e2e8f0); }
+.tf-cat-head { display: flex; justify-content: space-between; align-items: center; background: #f8fafc; padding: 0.5rem 0.8rem; font-size: 0.88rem; border-bottom: 1px solid var(--fuji-ice, #e2e8f0); }
+.tf-cat-move { display: inline-flex; gap: 0.25rem; margin-left: 0.5rem; }
+.tf-btn.mini { padding: 0.22rem 0.5rem; font-size: 0.8rem; line-height: 1; }
+.tf-btn.mini:disabled { opacity: 0.35; cursor: default; }
 .tf-item-row { display: flex; gap: 0.5rem; align-items: center; padding: 0.5rem 0.8rem; border-bottom: 1px solid #f1f5f9; }
 .tf-item-row:last-child { border-bottom: none; }
 .tf-item-main { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; }
