@@ -26,8 +26,9 @@ window.TFSync = (function () {
     if (!el) return;
     if (st.mode !== 'cloud') { el.textContent = '本地模式'; el.className = 'sync-chip local'; return; }
     if (st.pending > 0) { el.textContent = '待同步 ' + st.pending; el.className = 'sync-chip pending'; return; }
-    el.textContent = st.status === 'synced' ? '已同步' : (st.status === 'offline' ? '離線' : '同步中');
-    el.className = 'sync-chip ' + st.status;
+    if (st.status === 'synced') { el.textContent = '已同步'; el.className = 'sync-chip synced'; return; }
+    if (st.status === 'offline') { el.textContent = '離線'; el.className = 'sync-chip offline'; return; }
+    el.textContent = '雲端模式'; el.className = 'sync-chip';
   }
   async function pull(docId) {
     const local = loadLocal(docId);
@@ -69,5 +70,6 @@ window.TFSync = (function () {
     }
     renderStatus();
   }
+  renderStatus();
   return { pull: pull, push: push, state: st, docId: function (kind, person) { return kind === 'ledger' ? 'ledger' : kind + '_' + (person || 'A'); } };
 })();
