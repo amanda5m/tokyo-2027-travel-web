@@ -10,6 +10,7 @@
   const ACCESS_CODE = "fuji2027";
 
   // ---------- State ----------
+  const viewScroll = {}; // v0.9.30 各分頁捲動位置記憶（session 內）
   let state = {
     swapped: false,
     rainDays: {},  // { day1: true, ... } per-day rain mode
@@ -530,13 +531,20 @@
       );
     });
 
-    document.getElementById("tf-tabs").addEventListener("click", function (e) {
+    document.getElementById("tf-tabs").addEventListener("click", async function (e) {
       const b = e.target.closest(".tf-tab");
       if (!b || b.dataset.view === state.view) return;
+      viewScroll[state.view] = window.scrollY;
       state.view = b.dataset.view;
       saveState();
-      renderView();
-      window.scrollTo({ top: 0 });
+      const p = renderView();
+      // 等新頁面渲染完成再計算高度（內容非同步填充）
+      if (p && p.then) { try { await p; } catch (err) { /* ignore */ } }
+      // v0.9.30：維持各分頁捲動位置；新頁太短時 clamp 到最大值
+      const saved = viewScroll[state.view];
+      const maxTop = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+      const base = (saved != null) ? saved : window.scrollY;
+      window.scrollTo({ top: Math.min(base, maxTop), behavior: "instant" });
     });
 
     document.getElementById("gate-submit").addEventListener("click", submitGate);
@@ -628,7 +636,7 @@
     window.TF_PERSON = state.person;
     if (state.view !== "days" && state.person) {
       const fn = window.TFViews && window.TFViews[state.view];
-      if (fn) fn.render();
+      if (fn) return fn.render();
     }
   }
 
