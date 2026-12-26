@@ -321,7 +321,7 @@ const TRIP_DATA = {
           noteDraft: "大家幾乎都點招牌「不動ほうとう」¥1,320（鐵鍋扁平麵＋白味噌湯，南瓜／高麗菜／里芋）； Popular 加點：黑糖炊りいなり寿司 ¥550（建議搭ほうとう一起吃）；只收現金、不可預約；用餐時段有排隊但輪轉快（約 5–20 分）；11:00–19:00 麵賣完即收；店內有售自家製七味／生麵當伴手禮" },
         { time: "14:35", stayMin: 20, gapMin: 11, name: "東橫 INN 富士河口湖大橋", type: "hotel", stay: "20 分鐘", note: "Check-in", map: "東橫INN 富士河口湖大橋" },
         { time: "15:06", stayMin: 20, gapMin: 4, name: "租腳踏車（Puu-san 河口湖駅前）", type: "bike", stay: "20 分鐘", note: "暫時先找的租車店；其他租車店比較見本頁「河口湖腳踏車資訊」", map: "レンタサイクルぷーさん 河口湖" },
-        { time: "15:30", stayMin: 180, gapMin: 23, name: "腳踏車環湖行程（湖北岸・大石公園）", type: "bike", stay: "3 小時", note: "租車後環湖騎乘；途經大石公園（湖北岸富士山絕景）；路線與地圖見下方「河口湖腳踏車資訊」收合區", map: "大石公園 河口湖" },
+        { time: "15:30", stayMin: 180, gapMin: 23, name: "腳踏車環湖行程（湖北岸・大石公園）", bikeAnchor: true, type: "bike", stay: "3 小時", note: "租車後環湖騎乘；途經大石公園（湖北岸富士山絕景）；路線與地圖見下方「河口湖腳踏車資訊」收合區", map: "大石公園 河口湖" },
         { time: "18:53", stayMin: 0, gapMin: 0, name: "東橫 INN 富士河口湖大橋", type: "hotel", stay: "", note: "返回", map: "東橫INN 富士河口湖大橋" }
       ],
       notes: [
@@ -337,7 +337,7 @@ const TRIP_DATA = {
         { time: "10:30", stayMin: 90, gapMin: 30, name: "河口湖 Muse Museum（室內）", type: "ticket", stay: "1.5 小時", note: "濃霧／雨天看不到富士；改站附近美術館；冬季 10:30 開館", map: "河口湖 ミュージアム" },
         { time: "12:30", stayMin: 60, gapMin: 0, name: "河口湖天上山公園（室內替代）", type: "sight", stay: "1 小時", note: "纜車強風／雷雨停開；改 Muse Museum 或商店街", map: "河口湖天上山公園" },
         { time: "13:30", stayMin: 60, gapMin: -30, name: "ほうとう 不動 河口湖站前店", type: "meal", stay: "1 小時", note: "餺飥 午餐（室內）", map: "ほうとう不動 河口湖駅前店" },
-        { time: "14:00", stayMin: 0, gapMin: 30, name: "河口湖站 搭紅線周遊巴士", type: "bus", stay: "", note: "¥570・約 27 分・15 分一班；刷 Suica 可搭。替代腳踏車環湖", map: "河口湖駅" },
+        { time: "14:00", stayMin: 0, gapMin: 30, name: "河口湖站 搭紅線周遊巴士", bikeAnchor: true, type: "bus", stay: "", note: "¥570・約 27 分・15 分一班；刷 Suica 可搭。替代腳踏車環湖", map: "河口湖駅" },
         { time: "14:30", stayMin: 90, gapMin: 10, name: "歐風館（內避寒）", type: "meal", stay: "1.5 小時", note: "咖啡／避寒；13:30–15:00", map: "河口湖 歐風館" },
         { time: "16:10", stayMin: 60, gapMin: 20, name: "大石公園（自然生活館）", type: "sight", stay: "1 小時", note: "15:10–16:15 眺望富士山・日落前探購", map: "大石公園 河口湖" },
         { time: "17:30", stayMin: 0, gapMin: 0, name: "東橫 INN 富士河口湖大橋", type: "hotel", stay: "", note: "回飯店休息入住", map: "東橫INN 富士河口湖大橋" }
@@ -347,7 +347,7 @@ const TRIP_DATA = {
       id: "day10", date: "02/23", weekday: "二", title: "富士急樂園",
       area: "河口湖町 → 富士吉田市", hotel: "東橫 INN 富士河口湖大橋", bikeSection: true,
       items: [
-        { time: "08:00", stayMin: 0, gapMin: 75, name: "腳踏車環湖行程（Day2 繞湖精華）", type: "bike", stay: "", note: "東橫 INN 出發繞湖騎乘、河口湖驛還車；路線與地圖見下方「河口湖腳踏車資訊」收合區", map: "東橫INN 富士河口湖大橋" },
+        { time: "08:00", stayMin: 0, gapMin: 75, name: "腳踏車環湖行程（Day2 繞湖精華）", bikeAnchor: true, type: "bike", stay: "", note: "東橫 INN 出發繞湖騎乘、河口湖驛還車；路線與地圖見下方「河口湖腳踏車資訊」收合區", map: "東橫INN 富士河口湖大橋" },
         { time: "09:15", stayMin: 0, gapMin: 25, name: "歸還腳踏車", type: "bike", stay: "", note: "還車至租車店", map: "レンタサイクルぷーさん 河口湖" },
         { time: "09:40", stayMin: 0, gapMin: 50, name: "河口湖站 → 北口本宮", type: "bus", stay: "", note: "一般公路巴士 approx ¥570（環湖一日券不含）", map: "河口湖駅" },
         { time: "10:30", stayMin: 60, gapMin: 15, name: "北口本宮富士淺間神社", type: "sight", stay: "1 小時", note: "富士山登山口 總神社", map: "北口本宮冨士浅間神社",
@@ -368,7 +368,7 @@ const TRIP_DATA = {
         "大池公園晚間 20:00–20:20 施放煙火——不管有無下雨都要看（除非煙火取消，前一晚再確認）"
       ],
       rainItems: [
-        { time: "08:00", stayMin: 0, gapMin: 15, name: "歸還腳踏車", type: "transport", stay: "", note: "還車至租車店，後從河口湖站出發（計程車） — 計程車約 10–15 分（飯店 → 神社）；全線可刷 Suica／交通卡", map: "歸還腳踏車" },
+        { time: "08:00", stayMin: 0, gapMin: 15, name: "歸還腳踏車", bikeAnchor: true, type: "transport", stay: "", note: "還車至租車店，後從河口湖站出發（計程車） — 計程車約 10–15 分（飯店 → 神社）；全線可刷 Suica／交通卡", map: "歸還腳踏車" },
         { time: "08:15", stayMin: 60, gapMin: 15, name: "北口本宮富士淺間神社", type: "sight", stay: "1 小時", note: "① 清晨參拜／巨木參天", map: "北口本宮冨士浅間神社" },
         { time: "09:30", stayMin: 0, gapMin: 30, name: "神社 → 富士急樂園", type: "bus", stay: "", note: "② 巴士／計程車約 10 分", map: "富士急ハイランド" },
         { time: "10:00", stayMin: 300, gapMin: 0, name: "富士急樂園", type: "ticket", stay: "5 小時", note: "主題樂園／雲霄飛車遊玩；小雨正常營運，強風／雷停雲霄飛車", map: "富士急ハイランド", ticket: true },

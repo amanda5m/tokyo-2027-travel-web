@@ -608,6 +608,15 @@
     renderHero();
     renderAll();
     bindEvents();
+    const bt = document.getElementById("back-top");
+    if (bt) {
+      window.addEventListener("scroll", function () {
+        bt.classList.toggle("show", window.scrollY > 400);
+      }, { passive: true });
+      bt.addEventListener("click", function () {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+    }
     if (state.person) {
       hideGate();
       jumpToToday();

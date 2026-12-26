@@ -1200,4 +1200,6 @@ a.coupon-chip { text-decoration: none; }
 .special-collapse > summary::-webkit-details-marker { display: none; }
 .special-collapse > .special-title { margin: 0; font-size: 0.95rem; letter-spacing: normal; }
 .special-hint { font-size: 0.75rem; font-weight: 600; color: #5b7a99; }
-.special-collapse > div { background: #fff; border-top: 1px solid var(--fuji-ice); padding: 0.9rem 1rem 0.2rem; }
+.special-collapse > div { background: #fff; border-top: 1px solid var(--fuji-ice); padding: 0.9rem 1rem 0.2rem; }/* back-to-top (v0.9.24) */
+.back-top { position: fixed; right: 0.9rem; bottom: 1.1rem; z-index: 300; display: none; border: none; border-radius: 999px; background: var(--fuji-navy); color: #fff; padding: 0.55rem 0.95rem; font-size: 0.85rem; font-weight: 700; box-shadow: 0 6px 18px rgba(22,50,79,0.25); cursor: pointer; }
+.back-top.show { display: block; }
