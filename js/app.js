@@ -621,6 +621,9 @@
 
   function renderView() {
     renderTabs();
+    // v0.9.28：封面只在行程頁顯示
+    const hero = document.getElementById("hero-section");
+    if (hero) hero.style.display = (state.view === "days") ? "" : "none";
     ["days", "ledger", "packing", "certs"].forEach(v => {
       const p = document.getElementById("page-" + v);
       if (p) p.classList.toggle("active", v === state.view);
