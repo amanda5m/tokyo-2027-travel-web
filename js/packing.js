@@ -1,9 +1,10 @@
 // 打包清單（v0.9.27）：per-person 文件；分類管理＋項目 CRUD＋打勾進度
 window.TFViews = window.TFViews || {};
 window.TFViews.packing = (function () {
-  const DEF_CATS = ["證件與金錢", "電子產品", "衣物穿搭", "個人藥品／盥洗", "其他"];
+  // v0.9.32：分類只保留三類；舊預設五類移除（該分類仍有項目時保留）
+  const DEF_CATS = ["清潔用品", "隨身物品", "電器相關"];
+  const OLD_CATS = ["證件與金錢", "電子產品", "衣物穿搭", "個人藥品／盥洗", "其他"];
   // v0.9.31：預設種子清單（首次開啟自動建立；seeded 旗標避免刪除後又長回來）
-  const SEED_CATS = ["清潔用品", "隨身物品", "電器相關"];
   const SEED_ITEMS = [
     ["牙刷牙膏", "清潔用品"], ["衛生棉", "清潔用品"], ["洗面乳", "清潔用品"], ["卸妝", "清潔用品"],
     ["隱形眼鏡+清潔", "清潔用品"], ["衛生紙", "清潔用品"], ["濕紙巾", "清潔用品"], ["酒精", "清潔用品"], ["錢包(分兩帶)", "清潔用品"],
@@ -21,9 +22,15 @@ window.TFViews.packing = (function () {
     doc = await window.TFSync.pull(docId()) || blank();
     if (!doc.categories) doc.categories = DEF_CATS.slice();
     if (!doc.items) doc.items = [];
+    if (!doc.catsMigrated) {
+      doc.categories = (doc.categories || []).filter(c => OLD_CATS.indexOf(c) < 0 || doc.items.some(i => i.category === c));
+      DEF_CATS.forEach(c => { if (doc.categories.indexOf(c) < 0) doc.categories.push(c); });
+      doc.catsMigrated = true;
+      await window.TFSync.push(docId(), doc);
+    }
     if (!doc.seeded) {
       const now = new Date().toISOString();
-      SEED_CATS.forEach(c => { if (doc.categories.indexOf(c) < 0) doc.categories.push(c); });
+      DEF_CATS.forEach(c => { if (doc.categories.indexOf(c) < 0) doc.categories.push(c); });
       SEED_ITEMS.forEach((pair, i) => doc.items.push({
         id: "P" + Date.now() + "_" + i + Math.random().toString(36).slice(2, 6),
         name: pair[0], category: pair[1], qty: "", note: "", done: false, createdAt: now
