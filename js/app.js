@@ -13,7 +13,8 @@
   let state = {
     swapped: false,
     rainDays: {},  // { day1: true, ... } per-day rain mode
-    person: null   // current viewer participant id (A/B/C/D); null = gated
+    person: null,  // current viewer participant id (A/B/C/D); null = gated
+    view: "days"   // v0.9.27 外層分頁：days/ledger/packing/certs
   };
 
   function loadState() {
@@ -24,6 +25,7 @@
         state.swapped = !!parsed.swapped;
         state.rainDays = (parsed.rainDays && typeof parsed.rainDays === "object") ? parsed.rainDays : {};
         state.person = parsed.person || null;
+        if (parsed.view && ["days", "ledger", "packing", "certs"].indexOf(parsed.view) > -1) state.view = parsed.view;
       }
     } catch (e) { /* ignore */ }
   }
@@ -528,6 +530,15 @@
       );
     });
 
+    document.getElementById("tf-tabs").addEventListener("click", function (e) {
+      const b = e.target.closest(".tf-tab");
+      if (!b || b.dataset.view === state.view) return;
+      state.view = b.dataset.view;
+      saveState();
+      renderView();
+      window.scrollTo({ top: 0 });
+    });
+
     document.getElementById("gate-submit").addEventListener("click", submitGate);
     document.getElementById("gate-code").addEventListener("keydown", function (e) { if (e.key === "Enter") submitGate(); });
     document.getElementById("hero-participants").addEventListener("click", function (e) {
@@ -602,12 +613,32 @@
   }
 
   // ---------- Init ----------
+  function renderTabs() {
+    const el = document.getElementById("tf-tabs");
+    if (!el) return;
+    el.querySelectorAll(".tf-tab").forEach(b => b.classList.toggle("active", b.dataset.view === state.view));
+  }
+
+  function renderView() {
+    renderTabs();
+    ["days", "ledger", "packing", "certs"].forEach(v => {
+      const p = document.getElementById("page-" + v);
+      if (p) p.classList.toggle("active", v === state.view);
+    });
+    window.TF_PERSON = state.person;
+    if (state.view !== "days" && state.person) {
+      const fn = window.TFViews && window.TFViews[state.view];
+      if (fn) fn.render();
+    }
+  }
+
   function renderAll() {
     renderNav();
     renderDays();
     renderHotels();
     renderCoupons();
     renderSpecialRequests();
+    renderView();
   }
 
   document.addEventListener("DOMContentLoaded", function () {
@@ -616,6 +647,13 @@
     renderHero();
     renderAll();
     bindEvents();
+    // v0.9.27：外層分頁 sticky 高度 → day-nav sticky 讓位
+    function syncTabsHeight() {
+      const el = document.getElementById("tf-tabs");
+      if (el) document.documentElement.style.setProperty("--tf-tabs-h", el.offsetHeight + "px");
+    }
+    syncTabsHeight();
+    window.addEventListener("resize", syncTabsHeight);
     const bt = document.getElementById("back-top");
     if (bt) {
       window.addEventListener("scroll", function () {

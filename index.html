@@ -22,6 +22,16 @@
   </div>
 </div>
 
+<!-- 外層分頁（v0.9.27）：行程／記帳／打包／憑證 -->
+<div class="tf-tabs" id="tf-tabs">
+  <button class="tf-tab active" data-view="days" type="button">📅 行程</button>
+  <button class="tf-tab" data-view="ledger" type="button">📒 共同資金記帳</button>
+  <button class="tf-tab" data-view="packing" type="button">📦 打包清單</button>
+  <button class="tf-tab" data-view="certs" type="button">🎫 憑證集中區</button>
+  <span class="sync-chip" id="sync-chip">本地模式</span>
+</div>
+
+<div class="tf-page active" id="page-days">
 <!-- Hero -->
 <section class="hero">
   <svg class="fuji-silhouette" viewBox="0 0 1440 220" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
@@ -82,10 +92,40 @@
   <p>東京・富士 12 日自助遊 · 2027.02.14 — 02.25</p>
   <p style="margin-top:0.5rem; opacity:0.55;">富士看得見，一切都值得 🗻</p>
 </footer>
+</div><!-- /page-days -->
+
+<div class="tf-page" id="page-ledger">
+  <div class="container">
+    <p class="section-title">Shared Fund</p>
+    <h2 class="section-heading">共同資金記帳</h2>
+    <div id="ledger-root"></div>
+  </div>
+</div>
+
+<div class="tf-page" id="page-packing">
+  <div class="container">
+    <p class="section-title">Packing</p>
+    <h2 class="section-heading">打包清單</h2>
+    <div id="packing-root"></div>
+  </div>
+</div>
+
+<div class="tf-page" id="page-certs">
+  <div class="container">
+    <p class="section-title">Certificates</p>
+    <h2 class="section-heading">憑證集中區</h2>
+    <div id="certs-root"></div>
+  </div>
+</div>
 
 <button id="back-top" class="back-top" type="button" aria-label="跳到頁面最上方">⬆ Top</button>
 
 <script src="js/data.js"></script>
+<script src="js/config.js"></script>
+<script src="js/sync.js"></script>
+<script src="js/ledger.js"></script>
+<script src="js/packing.js"></script>
+<script src="js/certs.js"></script>
 <script src="js/app.js"></script>
 </body>
 </html>
